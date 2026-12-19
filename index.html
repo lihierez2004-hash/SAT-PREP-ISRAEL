@@ -283,6 +283,30 @@ select,input[type=number]{
 .shared-prep .links{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
 @media (max-width:820px){.prep-grid{grid-template-columns:1fr} .prep-body{padding:20px} .prep-head{padding:22px 20px 18px}}
 
+
+/* dictionary */
+.dict-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.dict-search{flex:1 1 260px;min-height:52px;border:1.5px solid #9a9a9a;border-radius:999px;padding:10px 20px;background:#fff;color:var(--ink)}
+.dict-filters{display:flex;flex-wrap:wrap;gap:8px}
+.dict-filters button,.dict-toggle{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:9px 20px;font-weight:700}
+.dict-filters button[aria-pressed="true"],.dict-toggle[aria-pressed="true"]{background:var(--royal);border-color:var(--royal);color:#fff}
+.dict-count{color:var(--muted);font-weight:700;margin-bottom:18px}
+.dict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dict-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;cursor:pointer}
+.dict-card:hover{border-color:var(--blue)}
+.dict-top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.dict-en{font-size:1.22rem;font-weight:800;color:var(--deep);text-align:left}
+.dict-tag{flex:0 0 auto;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px}
+.dict-tag.reading{background:#e9ebfb;color:var(--royal)}
+.dict-tag.math{background:#e0f2fa;color:#006b8f}
+.dict-he{margin-top:6px;color:var(--muted);font-size:1.02rem}
+.dict.hide-he .dict-card:not(.revealed) .dict-he{visibility:hidden}
+.dict.hide-he .dict-card:not(.revealed)::after{content:"לחצו לחשיפת התרגום";color:var(--blue);font-weight:700;font-size:.9rem}
+.dict-empty{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center;color:var(--muted);font-weight:700}
+.dict-empty.show{display:block}
+@media (max-width:900px){.dict-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.dict-grid{grid-template-columns:1fr}}
+
 /* faq: ruled rows */
 details{border-top:1px solid var(--line); padding:2px 4px}
 details:last-of-type{border-bottom:1px solid var(--line)}
@@ -355,6 +379,7 @@ footer a{color:#8fd8f8}
     <a href="#howlong"><b>4</b> כמה זמן ללמוד מראש</a>
     <a href="#steps"><b>5</b> צעדים ראשונים</a>
     <a href="#where"><b>6</b> איפה ללמוד כל דבר</a>
+    <a href="#dictionary"><b>7</b> מילון SAT</a>
   </div>
 </nav>
 
@@ -822,6 +847,134 @@ footer a{color:#8fd8f8}
   </div>
 </section>
 
+
+<!-- 7 -->
+<section id="dictionary" class="dict">
+  <div class="sec-head">
+    <div class="sec-num">7</div>
+    <div>
+      <h2>מילון SAT</h2>
+      <p>המילים שחוזרות שוב ושוב בבחינה — גם ב־Reading and Writing וגם בשאלות המתמטיקה, שבהן לפעמים הקושי הוא לא החישוב אלא להבין מה בכלל שואלים. חפשו מילה באנגלית או בעברית, סננו לפי חלק, או הסתירו את התרגומים ובחנו את עצמכם: לחיצה על כרטיס חושפת את התרגום.</p>
+    </div>
+  </div>
+  <div class="dict-tools">
+    <input class="dict-search" id="dict-search" type="search" placeholder="חיפוש מילה באנגלית או בעברית…" aria-label="חיפוש במילון SAT">
+    <div class="dict-filters" role="group" aria-label="סינון לפי חלק">
+      <button type="button" data-filter="all" aria-pressed="true">הכול</button>
+      <button type="button" data-filter="reading" aria-pressed="false">רידינג</button>
+      <button type="button" data-filter="math" aria-pressed="false">מתמטיקה</button>
+    </div>
+    <button type="button" class="dict-toggle" id="dict-hide" aria-pressed="false">הסתרת תרגומים</button>
+  </div>
+  <p class="dict-count" id="dict-count" aria-live="polite"></p>
+  <div class="dict-grid" id="dict-grid">
+      <article class="dict-card" data-cat="reading" data-search="ambiguous דו־משמעי, לא ברור" tabindex="0" role="button" aria-label="ambiguous — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">ambiguous</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">דו־משמעי, לא ברור</p></article>
+      <article class="dict-card" data-cat="reading" data-search="analyze לנתח" tabindex="0" role="button" aria-label="analyze — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">analyze</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לנתח</p></article>
+      <article class="dict-card" data-cat="reading" data-search="assert לטעון, להצהיר בביטחון" tabindex="0" role="button" aria-label="assert — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">assert</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לטעון, להצהיר בביטחון</p></article>
+      <article class="dict-card" data-cat="reading" data-search="assumption הנחה" tabindex="0" role="button" aria-label="assumption — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">assumption</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">הנחה</p></article>
+      <article class="dict-card" data-cat="reading" data-search="bias הטיה, דעה קדומה" tabindex="0" role="button" aria-label="bias — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">bias</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">הטיה, דעה קדומה</p></article>
+      <article class="dict-card" data-cat="reading" data-search="claim טענה" tabindex="0" role="button" aria-label="claim — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">claim</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">טענה</p></article>
+      <article class="dict-card" data-cat="reading" data-search="coherent עקבי וברור, קוהרנטי" tabindex="0" role="button" aria-label="coherent — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">coherent</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">עקבי וברור, קוהרנטי</p></article>
+      <article class="dict-card" data-cat="reading" data-search="compelling משכנע, מרתק" tabindex="0" role="button" aria-label="compelling — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">compelling</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">משכנע, מרתק</p></article>
+      <article class="dict-card" data-cat="reading" data-search="contradict לסתור" tabindex="0" role="button" aria-label="contradict — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">contradict</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לסתור</p></article>
+      <article class="dict-card" data-cat="reading" data-search="convey להעביר (רעיון או מסר)" tabindex="0" role="button" aria-label="convey — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">convey</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להעביר (רעיון או מסר)</p></article>
+      <article class="dict-card" data-cat="reading" data-search="crucial קריטי, חיוני" tabindex="0" role="button" aria-label="crucial — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">crucial</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">קריטי, חיוני</p></article>
+      <article class="dict-card" data-cat="reading" data-search="deduce להסיק באופן לוגי" tabindex="0" role="button" aria-label="deduce — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">deduce</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להסיק באופן לוגי</p></article>
+      <article class="dict-card" data-cat="reading" data-search="depict לתאר, להציג" tabindex="0" role="button" aria-label="depict — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">depict</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לתאר, להציג</p></article>
+      <article class="dict-card" data-cat="reading" data-search="derive לגזור, להפיק מ־" tabindex="0" role="button" aria-label="derive — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">derive</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לגזור, להפיק מ־</p></article>
+      <article class="dict-card" data-cat="reading" data-search="distinct מובחן, שונה בבירור" tabindex="0" role="button" aria-label="distinct — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">distinct</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">מובחן, שונה בבירור</p></article>
+      <article class="dict-card" data-cat="reading" data-search="elaborate להרחיב, לפרט" tabindex="0" role="button" aria-label="elaborate — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">elaborate</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להרחיב, לפרט</p></article>
+      <article class="dict-card" data-cat="reading" data-search="emphasize להדגיש" tabindex="0" role="button" aria-label="emphasize — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">emphasize</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להדגיש</p></article>
+      <article class="dict-card" data-cat="reading" data-search="evaluate להעריך, לשפוט" tabindex="0" role="button" aria-label="evaluate — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">evaluate</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להעריך, לשפוט</p></article>
+      <article class="dict-card" data-cat="reading" data-search="evidence ראיות, הוכחות" tabindex="0" role="button" aria-label="evidence — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">evidence</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">ראיות, הוכחות</p></article>
+      <article class="dict-card" data-cat="reading" data-search="exemplify להדגים, לשמש דוגמה" tabindex="0" role="button" aria-label="exemplify — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">exemplify</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להדגים, לשמש דוגמה</p></article>
+      <article class="dict-card" data-cat="reading" data-search="explicit מפורש, גלוי" tabindex="0" role="button" aria-label="explicit — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">explicit</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">מפורש, גלוי</p></article>
+      <article class="dict-card" data-cat="reading" data-search="imply לרמוז, להשתמע" tabindex="0" role="button" aria-label="imply — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">imply</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לרמוז, להשתמע</p></article>
+      <article class="dict-card" data-cat="reading" data-search="infer להסיק מתוך רמזים" tabindex="0" role="button" aria-label="infer — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">infer</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להסיק מתוך רמזים</p></article>
+      <article class="dict-card" data-cat="reading" data-search="integrate לשלב" tabindex="0" role="button" aria-label="integrate — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">integrate</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לשלב</p></article>
+      <article class="dict-card" data-cat="reading" data-search="interpret לפרש" tabindex="0" role="button" aria-label="interpret — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">interpret</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לפרש</p></article>
+      <article class="dict-card" data-cat="reading" data-search="irony אירוניה" tabindex="0" role="button" aria-label="irony — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">irony</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">אירוניה</p></article>
+      <article class="dict-card" data-cat="reading" data-search="literal מילולי, כפשוטו" tabindex="0" role="button" aria-label="literal — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">literal</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">מילולי, כפשוטו</p></article>
+      <article class="dict-card" data-cat="reading" data-search="metaphor מטאפורה, דימוי" tabindex="0" role="button" aria-label="metaphor — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">metaphor</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">מטאפורה, דימוי</p></article>
+      <article class="dict-card" data-cat="reading" data-search="nuance הבדל דק, ניואנס" tabindex="0" role="button" aria-label="nuance — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">nuance</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">הבדל דק, ניואנס</p></article>
+      <article class="dict-card" data-cat="reading" data-search="objective אובייקטיבי; מטרה" tabindex="0" role="button" aria-label="objective — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">objective</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">אובייקטיבי; מטרה</p></article>
+      <article class="dict-card" data-cat="reading" data-search="perspective נקודת מבט" tabindex="0" role="button" aria-label="perspective — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">perspective</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">נקודת מבט</p></article>
+      <article class="dict-card" data-cat="reading" data-search="plausible סביר, מתקבל על הדעת" tabindex="0" role="button" aria-label="plausible — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">plausible</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">סביר, מתקבל על הדעת</p></article>
+      <article class="dict-card" data-cat="reading" data-search="precise מדויק" tabindex="0" role="button" aria-label="precise — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">precise</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">מדויק</p></article>
+      <article class="dict-card" data-cat="reading" data-search="premise הנחת יסוד" tabindex="0" role="button" aria-label="premise — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">premise</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">הנחת יסוד</p></article>
+      <article class="dict-card" data-cat="reading" data-search="prevalent נפוץ, שכיח" tabindex="0" role="button" aria-label="prevalent — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">prevalent</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">נפוץ, שכיח</p></article>
+      <article class="dict-card" data-cat="reading" data-search="relevant רלוונטי, נוגע לעניין" tabindex="0" role="button" aria-label="relevant — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">relevant</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">רלוונטי, נוגע לעניין</p></article>
+      <article class="dict-card" data-cat="reading" data-search="rhetoric רטוריקה, אמנות השכנוע" tabindex="0" role="button" aria-label="rhetoric — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">rhetoric</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">רטוריקה, אמנות השכנוע</p></article>
+      <article class="dict-card" data-cat="reading" data-search="skeptical ספקן, מטיל ספק" tabindex="0" role="button" aria-label="skeptical — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">skeptical</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">ספקן, מטיל ספק</p></article>
+      <article class="dict-card" data-cat="reading" data-search="subtle עדין, דק, לא בולט" tabindex="0" role="button" aria-label="subtle — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">subtle</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">עדין, דק, לא בולט</p></article>
+      <article class="dict-card" data-cat="reading" data-search="tone טון, נימת הכתיבה" tabindex="0" role="button" aria-label="tone — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">tone</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">טון, נימת הכתיבה</p></article>
+      <article class="dict-card" data-cat="reading" data-search="undermine לערער, להחליש" tabindex="0" role="button" aria-label="undermine — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">undermine</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לערער, להחליש</p></article>
+      <article class="dict-card" data-cat="reading" data-search="valid תקף, מוצדק" tabindex="0" role="button" aria-label="valid — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">valid</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">תקף, מוצדק</p></article>
+      <article class="dict-card" data-cat="reading" data-search="whereas בעוד ש־, ואילו" tabindex="0" role="button" aria-label="whereas — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">whereas</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">בעוד ש־, ואילו</p></article>
+      <article class="dict-card" data-cat="reading" data-search="consequently כתוצאה מכך, לכן" tabindex="0" role="button" aria-label="consequently — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">consequently</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">כתוצאה מכך, לכן</p></article>
+      <article class="dict-card" data-cat="reading" data-search="nevertheless למרות זאת, בכל זאת" tabindex="0" role="button" aria-label="nevertheless — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">nevertheless</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">למרות זאת, בכל זאת</p></article>
+      <article class="dict-card" data-cat="reading" data-search="furthermore יתרה מזאת, בנוסף" tabindex="0" role="button" aria-label="furthermore — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">furthermore</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">יתרה מזאת, בנוסף</p></article>
+      <article class="dict-card" data-cat="reading" data-search="in contrast לעומת זאת" tabindex="0" role="button" aria-label="in contrast — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">in contrast</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לעומת זאת</p></article>
+      <article class="dict-card" data-cat="reading" data-search="therefore לכן, לפיכך" tabindex="0" role="button" aria-label="therefore — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">therefore</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לכן, לפיכך</p></article>
+      <article class="dict-card" data-cat="math" data-search="integer מספר שלם" tabindex="0" role="button" aria-label="integer — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">integer</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מספר שלם</p></article>
+      <article class="dict-card" data-cat="math" data-search="fraction שבר" tabindex="0" role="button" aria-label="fraction — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">fraction</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">שבר</p></article>
+      <article class="dict-card" data-cat="math" data-search="numerator מונה — החלק העליון בשבר" tabindex="0" role="button" aria-label="numerator — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">numerator</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מונה — החלק העליון בשבר</p></article>
+      <article class="dict-card" data-cat="math" data-search="denominator מכנה — החלק התחתון בשבר" tabindex="0" role="button" aria-label="denominator — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">denominator</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מכנה — החלק התחתון בשבר</p></article>
+      <article class="dict-card" data-cat="math" data-search="decimal מספר עשרוני" tabindex="0" role="button" aria-label="decimal — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">decimal</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מספר עשרוני</p></article>
+      <article class="dict-card" data-cat="math" data-search="percent אחוז" tabindex="0" role="button" aria-label="percent — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">percent</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">אחוז</p></article>
+      <article class="dict-card" data-cat="math" data-search="ratio יחס" tabindex="0" role="button" aria-label="ratio — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">ratio</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">יחס</p></article>
+      <article class="dict-card" data-cat="math" data-search="proportion פרופורציה, שוויון בין יחסים" tabindex="0" role="button" aria-label="proportion — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">proportion</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">פרופורציה, שוויון בין יחסים</p></article>
+      <article class="dict-card" data-cat="math" data-search="equation משוואה" tabindex="0" role="button" aria-label="equation — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">equation</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">משוואה</p></article>
+      <article class="dict-card" data-cat="math" data-search="inequality אי־שוויון" tabindex="0" role="button" aria-label="inequality — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">inequality</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">אי־שוויון</p></article>
+      <article class="dict-card" data-cat="math" data-search="variable משתנה" tabindex="0" role="button" aria-label="variable — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">variable</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">משתנה</p></article>
+      <article class="dict-card" data-cat="math" data-search="coefficient מקדם" tabindex="0" role="button" aria-label="coefficient — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">coefficient</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מקדם</p></article>
+      <article class="dict-card" data-cat="math" data-search="constant קבוע" tabindex="0" role="button" aria-label="constant — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">constant</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">קבוע</p></article>
+      <article class="dict-card" data-cat="math" data-search="term איבר בביטוי" tabindex="0" role="button" aria-label="term — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">term</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">איבר בביטוי</p></article>
+      <article class="dict-card" data-cat="math" data-search="expression ביטוי" tabindex="0" role="button" aria-label="expression — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">expression</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">ביטוי</p></article>
+      <article class="dict-card" data-cat="math" data-search="solve לפתור" tabindex="0" role="button" aria-label="solve — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">solve</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">לפתור</p></article>
+      <article class="dict-card" data-cat="math" data-search="solution פתרון" tabindex="0" role="button" aria-label="solution — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">solution</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">פתרון</p></article>
+      <article class="dict-card" data-cat="math" data-search="factor גורם; לפרק לגורמים" tabindex="0" role="button" aria-label="factor — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">factor</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">גורם; לפרק לגורמים</p></article>
+      <article class="dict-card" data-cat="math" data-search="multiple כפולה" tabindex="0" role="button" aria-label="multiple — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">multiple</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">כפולה</p></article>
+      <article class="dict-card" data-cat="math" data-search="prime number מספר ראשוני" tabindex="0" role="button" aria-label="prime number — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">prime number</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מספר ראשוני</p></article>
+      <article class="dict-card" data-cat="math" data-search="remainder שארית" tabindex="0" role="button" aria-label="remainder — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">remainder</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">שארית</p></article>
+      <article class="dict-card" data-cat="math" data-search="exponent חזקה, מעריך" tabindex="0" role="button" aria-label="exponent — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">exponent</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">חזקה, מעריך</p></article>
+      <article class="dict-card" data-cat="math" data-search="square root שורש ריבועי" tabindex="0" role="button" aria-label="square root — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">square root</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">שורש ריבועי</p></article>
+      <article class="dict-card" data-cat="math" data-search="linear ליניארי, קווי" tabindex="0" role="button" aria-label="linear — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">linear</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">ליניארי, קווי</p></article>
+      <article class="dict-card" data-cat="math" data-search="quadratic ריבועי" tabindex="0" role="button" aria-label="quadratic — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">quadratic</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">ריבועי</p></article>
+      <article class="dict-card" data-cat="math" data-search="polynomial פולינום" tabindex="0" role="button" aria-label="polynomial — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">polynomial</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">פולינום</p></article>
+      <article class="dict-card" data-cat="math" data-search="function פונקציה" tabindex="0" role="button" aria-label="function — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">function</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">פונקציה</p></article>
+      <article class="dict-card" data-cat="math" data-search="domain תחום ההגדרה" tabindex="0" role="button" aria-label="domain — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">domain</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">תחום ההגדרה</p></article>
+      <article class="dict-card" data-cat="math" data-search="range טווח הערכים; טווח סטטיסטי" tabindex="0" role="button" aria-label="range — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">range</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">טווח הערכים; טווח סטטיסטי</p></article>
+      <article class="dict-card" data-cat="math" data-search="slope שיפוע" tabindex="0" role="button" aria-label="slope — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">slope</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">שיפוע</p></article>
+      <article class="dict-card" data-cat="math" data-search="intercept נקודת חיתוך עם ציר" tabindex="0" role="button" aria-label="intercept — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">intercept</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">נקודת חיתוך עם ציר</p></article>
+      <article class="dict-card" data-cat="math" data-search="coordinate קואורדינטה" tabindex="0" role="button" aria-label="coordinate — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">coordinate</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">קואורדינטה</p></article>
+      <article class="dict-card" data-cat="math" data-search="parallel מקביל" tabindex="0" role="button" aria-label="parallel — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">parallel</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מקביל</p></article>
+      <article class="dict-card" data-cat="math" data-search="perpendicular מאונך, ניצב" tabindex="0" role="button" aria-label="perpendicular — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">perpendicular</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מאונך, ניצב</p></article>
+      <article class="dict-card" data-cat="math" data-search="angle זווית" tabindex="0" role="button" aria-label="angle — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">angle</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">זווית</p></article>
+      <article class="dict-card" data-cat="math" data-search="triangle משולש" tabindex="0" role="button" aria-label="triangle — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">triangle</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">משולש</p></article>
+      <article class="dict-card" data-cat="math" data-search="hypotenuse יתר במשולש ישר־זווית" tabindex="0" role="button" aria-label="hypotenuse — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">hypotenuse</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">יתר במשולש ישר־זווית</p></article>
+      <article class="dict-card" data-cat="math" data-search="radius רדיוס" tabindex="0" role="button" aria-label="radius — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">radius</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">רדיוס</p></article>
+      <article class="dict-card" data-cat="math" data-search="diameter קוטר" tabindex="0" role="button" aria-label="diameter — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">diameter</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">קוטר</p></article>
+      <article class="dict-card" data-cat="math" data-search="circumference היקף מעגל" tabindex="0" role="button" aria-label="circumference — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">circumference</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">היקף מעגל</p></article>
+      <article class="dict-card" data-cat="math" data-search="area שטח" tabindex="0" role="button" aria-label="area — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">area</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">שטח</p></article>
+      <article class="dict-card" data-cat="math" data-search="volume נפח" tabindex="0" role="button" aria-label="volume — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">volume</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">נפח</p></article>
+      <article class="dict-card" data-cat="math" data-search="perimeter היקף" tabindex="0" role="button" aria-label="perimeter — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">perimeter</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">היקף</p></article>
+      <article class="dict-card" data-cat="math" data-search="congruent חופף" tabindex="0" role="button" aria-label="congruent — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">congruent</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">חופף</p></article>
+      <article class="dict-card" data-cat="math" data-search="similar דומה (בגיאומטריה)" tabindex="0" role="button" aria-label="similar — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">similar</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">דומה (בגיאומטריה)</p></article>
+      <article class="dict-card" data-cat="math" data-search="probability הסתברות" tabindex="0" role="button" aria-label="probability — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">probability</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">הסתברות</p></article>
+      <article class="dict-card" data-cat="math" data-search="mean / average ממוצע" tabindex="0" role="button" aria-label="mean / average — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">mean / average</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">ממוצע</p></article>
+      <article class="dict-card" data-cat="math" data-search="median חציון" tabindex="0" role="button" aria-label="median — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">median</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">חציון</p></article>
+      <article class="dict-card" data-cat="math" data-search="mode שכיח" tabindex="0" role="button" aria-label="mode — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">mode</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">שכיח</p></article>
+      <article class="dict-card" data-cat="math" data-search="at least לפחות" tabindex="0" role="button" aria-label="at least — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">at least</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">לפחות</p></article>
+      <article class="dict-card" data-cat="math" data-search="at most לכל היותר" tabindex="0" role="button" aria-label="at most — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">at most</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">לכל היותר</p></article>
+      <article class="dict-card" data-cat="math" data-search="consecutive עוקבים, רצופים" tabindex="0" role="button" aria-label="consecutive — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">consecutive</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">עוקבים, רצופים</p></article>
+      <article class="dict-card" data-cat="math" data-search="random אקראי" tabindex="0" role="button" aria-label="random — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">random</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">אקראי</p></article>
+      <article class="dict-card" data-cat="math" data-search="estimate להעריך; אומדן" tabindex="0" role="button" aria-label="estimate — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">estimate</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">להעריך; אומדן</p></article>
+  </div>
+  <p class="dict-empty" id="dict-empty">לא נמצאה מילה כזו במילון. נסו חיפוש קצר יותר.</p>
+  <div class="note"><b>איך לומדים מילים ל־SAT?</b> לא ברשימות בעל־פה, אלא בתוך משפט: כל מילה חדשה שפוגשים בשאלת תרגול נכנסת למחברת עם המשפט שבה הופיעה. בבחינה עצמה, משמעות המילה כמעט תמיד ניתנת להבנה מההקשר — המילון כאן הוא רשת ביטחון, לא תחליף לקריאה.</div>
+</section>
+
 <!-- FAQ -->
 <section id="faq">
   <div class="sec-head">
@@ -1014,6 +1167,51 @@ footer a{color:#8fd8f8}
   goal.addEventListener("input", renderPlan);
   hours.addEventListener("change", renderPlan);
   renderPlan();
+
+  /* --- SAT dictionary: search, filter, hide translations --- */
+  var dictSection = document.getElementById("dictionary");
+  if(dictSection){
+    var dictCards = Array.prototype.slice.call(dictSection.querySelectorAll(".dict-card"));
+    var dictSearch = document.getElementById("dict-search");
+    var dictCount = document.getElementById("dict-count");
+    var dictEmpty = document.getElementById("dict-empty");
+    var dictFilter = "all";
+    function renderDict(){
+      var q = dictSearch.value.trim().toLowerCase();
+      var shown = 0;
+      dictCards.forEach(function(card){
+        var ok = (dictFilter === "all" || card.getAttribute("data-cat") === dictFilter) &&
+                 (!q || card.getAttribute("data-search").indexOf(q) !== -1);
+        card.style.display = ok ? "" : "none";
+        if(ok) shown++;
+      });
+      dictCount.textContent = "מציג " + shown + " מתוך " + dictCards.length + " מילים";
+      dictEmpty.classList.toggle("show", shown === 0);
+    }
+    dictSearch.addEventListener("input", renderDict);
+    dictSection.querySelectorAll("[data-filter]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        dictSection.querySelectorAll("[data-filter]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+        btn.setAttribute("aria-pressed","true");
+        dictFilter = btn.getAttribute("data-filter");
+        renderDict();
+      });
+    });
+    var hideBtn = document.getElementById("dict-hide");
+    hideBtn.addEventListener("click", function(){
+      var hide = hideBtn.getAttribute("aria-pressed") !== "true";
+      hideBtn.setAttribute("aria-pressed", hide ? "true" : "false");
+      hideBtn.textContent = hide ? "הצגת תרגומים" : "הסתרת תרגומים";
+      dictSection.classList.toggle("hide-he", hide);
+      if(!hide) dictCards.forEach(function(c){ c.classList.remove("revealed"); });
+    });
+    dictCards.forEach(function(card){
+      function reveal(){ if(dictSection.classList.contains("hide-he")) card.classList.toggle("revealed"); }
+      card.addEventListener("click", reveal);
+      card.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); reveal(); } });
+    });
+    renderDict();
+  }
 })();
 </script>
 </body>
