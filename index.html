@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>אתר SAT לישראלים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2fb; --surface:#ffffff; --surface2:#e3eafb; --ink:#121a2e; --muted:#4c5872;
+  --line:#c9d4ee; --blue:#2449d8; --blue-ink:#ffffff; --coral:#e8492f; --mint:#0d7a5f;
+  --amber:#b26a00; --chip:#dbe5ff; --shadow:0 18px 45px rgba(24,45,110,.14);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1222; --surface:#151e35; --surface2:#1c2947; --ink:#eef2ff; --muted:#aebadd;
+    --line:#2e3d63; --blue:#7d9bff; --blue-ink:#0c1222; --coral:#ff7a5c; --mint:#4cc9a6;
+    --amber:#ffb84d; --chip:#24335c; --shadow:0 18px 45px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Assistant",system-ui,sans-serif; font-size:17px; line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3{font-family:"Frank Ruhl Libre",serif; line-height:1.15; margin:0}
+p{margin:0}
+a{color:var(--blue); font-weight:700}
+button,input,select{font:inherit}
+button{min-height:44px; cursor:pointer}
+.wrap{max-width:1080px; margin:0 auto; padding:0 18px}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 30px}
+.hero-grid{display:grid; grid-template-columns:1.25fr .85fr; gap:28px; align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem); font-weight:900}
+.hero h1 .accent{color:var(--blue)}
+.hero h1 .accent2{color:var(--coral)}
+.lede{font-size:1.18rem; color:var(--muted); margin-top:16px; max-width:36em}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px}
+.btn{
+  display:inline-flex; align-items:center; min-height:48px; padding:10px 22px; border-radius:999px;
+  background:var(--blue); color:var(--blue-ink); text-decoration:none; font-weight:800; border:2px solid var(--blue);
+}
+.btn.ghost{background:transparent; color:var(--blue)}
+.scorecard{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:24px;
+}
+.scorecard .big{font-family:"Frank Ruhl Libre",serif; font-size:3.4rem; font-weight:900; line-height:1}
+.scorecard .big small{font-size:1.2rem; color:var(--muted); font-weight:500}
+.bar{height:12px; border-radius:99px; background:var(--surface2); overflow:hidden; margin:14px 0 6px; direction:ltr}
+.bar i{display:block; height:100%; width:72%; background:linear-gradient(90deg,var(--blue),var(--coral)); border-radius:99px}
+.bar-labels{display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; direction:ltr}
+.stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:18px; text-align:center}
+.stat{background:var(--surface2); border-radius:14px; padding:12px 6px}
+.stat b{display:block; font-size:1.25rem; line-height:1.2}
+.stat span{font-size:.85rem; color:var(--muted)}
+
+/* ---------- nav ---------- */
+nav.cats{
+  position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); border-block:1px solid var(--line);
+}
+nav.cats .wrap{display:flex; flex-wrap:wrap; gap:8px; padding-block:10px}
+nav.cats a{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; min-height:40px;
+  padding:6px 14px; border-radius:999px; background:var(--surface); border:1px solid var(--line);
+  color:var(--ink); text-decoration:none; font-weight:700; font-size:.95rem;
+}
+nav.cats a b{color:var(--coral)}
+
+/* ---------- sections ---------- */
+section{padding:52px 0 8px; scroll-margin-top:76px}
+.sec-head{display:flex; gap:16px; align-items:flex-start; margin-bottom:22px}
+.sec-num{
+  flex:0 0 auto; width:52px; height:52px; border-radius:16px; display:grid; place-items:center;
+  background:var(--blue); color:var(--blue-ink); font-family:"Frank Ruhl Libre",serif;
+  font-size:1.6rem; font-weight:900;
+}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.4rem); font-weight:900}
+.sec-head p{color:var(--muted); margin-top:6px; max-width:44em}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.card h3{font-size:1.3rem; margin-bottom:10px}
+.card p+p{margin-top:10px}
+ul.ticks{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+ul.ticks li{padding-inline-start:28px; position:relative}
+ul.ticks li::before{
+  content:""; position:absolute; inset-inline-start:2px; top:.55em; width:14px; height:8px;
+  border-inline-start:3px solid var(--mint); border-bottom:3px solid var(--mint); transform:rotate(-45deg);
+}
+ul.cross li::before{border-color:var(--coral); transform:none; width:12px; height:3px; top:.7em; background:var(--coral); border:none}
+.note{
+  border:1px dashed var(--amber); color:var(--ink); background:color-mix(in srgb, var(--amber) 9%, var(--surface));
+  border-radius:14px; padding:14px 18px; margin-top:18px;
+}
+.note b{color:var(--amber)}
+
+/* comparison table */
+.table-wrap{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+table{width:100%; border-collapse:collapse}
+th,td{padding:13px 16px; text-align:right; vertical-align:top; border-bottom:1px solid var(--line)}
+thead th{background:var(--surface2); font-size:1.05rem}
+tbody th{font-weight:800; white-space:nowrap; color:var(--muted)}
+tr:last-child th,tr:last-child td{border-bottom:none}
+td .sat{font-weight:800; color:var(--blue)}
+
+/* interactive panels */
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow)}
+.panel h3{font-size:1.4rem; margin-bottom:6px}
+.panel .sub{color:var(--muted); margin-bottom:18px}
+.q{margin-bottom:18px}
+.q p{font-weight:800; margin-bottom:8px}
+.opts{display:flex; flex-wrap:wrap; gap:8px}
+.opts button{
+  border:1.5px solid var(--line); background:var(--surface2); color:var(--ink);
+  border-radius:999px; padding:8px 18px; font-weight:700;
+}
+.opts button[aria-pressed="true"]{background:var(--blue); border-color:var(--blue); color:var(--blue-ink)}
+.result{
+  margin-top:18px; border-radius:14px; padding:16px 18px; background:var(--chip);
+  font-weight:600; display:none;
+}
+.result.show{display:block}
+.result b{font-size:1.1rem}
+
+label.field{display:block; font-weight:800; margin-bottom:14px}
+label.field span{display:flex; justify-content:space-between; align-items:baseline}
+label.field output{font-family:"Frank Ruhl Libre",serif; font-size:1.5rem; color:var(--blue)}
+input[type=range]{width:100%; accent-color:var(--blue); height:36px}
+select,input[type=number]{
+  width:100%; min-height:48px; border:1.5px solid var(--line); border-radius:12px;
+  background:var(--surface2); color:var(--ink); padding:8px 12px; margin-top:6px;
+}
+.conv-out{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:8px}
+.conv-out .stat b{font-size:1.9rem; color:var(--blue)}
+
+/* universities */
+.uni-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+.uni{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+.uni h3{font-size:1.25rem}
+.uni .tag{
+  display:inline-block; margin:8px 0 10px; padding:2px 12px; border-radius:999px;
+  background:var(--chip); font-size:.85rem; font-weight:800; color:var(--blue);
+}
+.uni p{color:var(--muted); font-size:.96rem}
+
+/* exam structure */
+.modules{display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; gap:10px; align-items:stretch; direction:rtl}
+.module{border-radius:16px; padding:18px 14px; text-align:center; border:1px solid var(--line); background:var(--surface)}
+.module.rw{background:color-mix(in srgb, var(--blue) 12%, var(--surface))}
+.module.math{background:color-mix(in srgb, var(--coral) 12%, var(--surface))}
+.module b{display:block; font-size:1.05rem}
+.module .mins{font-family:"Frank Ruhl Libre",serif; font-size:2rem; font-weight:900; line-height:1.1}
+.module span{color:var(--muted); font-size:.9rem}
+.arrow{align-self:center; color:var(--muted); font-size:1.3rem}
+.break-chip{
+  text-align:center; margin:14px auto 0; width:fit-content; padding:6px 20px; border-radius:999px;
+  background:var(--surface2); font-weight:800;
+}
+.domains{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px}
+.domains h3{margin-bottom:12px}
+.domains ol{margin:0; padding-inline-start:22px; display:grid; gap:8px}
+.domains li b{display:block}
+.domains li span{color:var(--muted); font-size:.95rem}
+
+/* timeline tiers */
+.tier{position:relative; padding-top:6px}
+.tier .when{font-family:"Frank Ruhl Libre",serif; font-size:1.9rem; font-weight:900; color:var(--blue)}
+.tier:nth-child(2) .when{color:var(--mint)}
+.tier:nth-child(3) .when{color:var(--coral)}
+.tier h3{margin:4px 0 8px}
+.tier p{color:var(--muted)}
+
+/* steps */
+.steps{list-style:none; margin:0; padding:0; display:grid; gap:14px; counter-reset:step}
+.steps li{
+  counter-increment:step; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius); padding:20px 20px 20px 20px; padding-inline-start:84px; position:relative;
+}
+.steps li::before{
+  content:counter(step); position:absolute; inset-inline-start:20px; top:18px;
+  width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
+  background:var(--surface2); color:var(--blue); font-family:"Frank Ruhl Libre",serif;
+  font-size:1.4rem; font-weight:900;
+}
+.steps h3{font-size:1.2rem; margin-bottom:4px}
+.steps p{color:var(--muted)}
+
+/* coming soon */
+.soon{
+  border:2px dashed var(--line); border-radius:var(--radius); padding:34px 24px; text-align:center;
+  background:var(--surface);
+}
+.soon h3{font-size:1.5rem; margin-bottom:8px}
+.soon p{color:var(--muted); max-width:34em; margin:0 auto}
+.soon .slots{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:18px}
+.soon .slots span{padding:6px 16px; border-radius:999px; background:var(--surface2); font-weight:700; font-size:.92rem}
+
+/* faq */
+details{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:4px 20px; margin-bottom:12px}
+summary{font-weight:800; padding:14px 0; cursor:pointer; min-height:44px}
+details p{padding-bottom:16px; color:var(--muted)}
+
+footer{margin-top:64px; border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:.94rem}
+footer ul{margin:10px 0 0; padding-inline-start:20px; display:grid; gap:6px}
+
+@media (max-width:820px){
+  .hero-grid,.grid2,.grid3,.domains{grid-template-columns:1fr}
+  .modules{grid-template-columns:1fr 1fr}
+  .arrow{display:none}
+  .conv-out{grid-template-columns:1fr}
+  tbody th{white-space:normal}
+  th,td{padding:11px 12px}
+  .steps li{padding-inline-start:74px}
+  section{padding-top:42px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>ה־<span class="accent">SAT</span> יכול לפתוח לכם דלתות <span class="accent2">בארץ ובעולם</span></h1>
+      <p class="lede">מדריך בעברית לישראלים ששוקלים לגשת ל־SAT במקום לפסיכומטרי, או בנוסף אליו — כדי להתקבל לאוניברסיטה בישראל, או ללמוד בחו״ל. מה ההבדל, איפה הציון מתקבל, איך הבחינה בנויה, וכמה זמן באמת צריך ללמוד.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#why">למה SAT על פסיכומטרי?</a>
+        <a class="btn ghost" href="#steps">איך מתחילים ללמוד</a>
+      </div>
+    </div>
+    <div class="scorecard" aria-label="סולם הציונים של ה־SAT">
+      <div class="big">1600<small> / ציון מקסימלי</small></div>
+      <div class="bar" aria-hidden="true"><i></i></div>
+      <div class="bar-labels"><span>400</span><span>1000</span><span>1600</span></div>
+      <div class="stat-row">
+        <div class="stat"><b>2:14</b><span>שעות בחינה</span></div>
+        <div class="stat"><b>98</b><span>שאלות</span></div>
+        <div class="stat"><b>יום ראשון</b><span>המועד בישראל</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="cats" aria-label="קטגוריות המדריך">
+  <div class="wrap">
+    <a href="#why"><b>1</b> למה SAT על פסיכומטרי</a>
+    <a href="#israel"><b>2</b> להגיש SAT בארץ</a>
+    <a href="#structure"><b>3</b> מבנה הבחינה ורקע</a>
+    <a href="#howlong"><b>4</b> כמה זמן ללמוד מראש</a>
+    <a href="#steps"><b>5</b> צעדים ראשונים</a>
+    <a href="#where"><b>6</b> איפה ללמוד כל דבר</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="why">
+  <div class="sec-head">
+    <div class="sec-num">1</div>
+    <div>
+      <h2>למה SAT על פסיכומטרי?</h2>
+      <p>אין בחינה אחת ש״קלה יותר״ לכולם. השאלה היא איזו בחינה משחקת לחוזקות שלכם: באיזו שפה אתם קוראים מהר יותר, האם חיבור בעברית הוא חוזקה או מכשול, והאם אתם רוצים להשאיר פתח גם ללימודים בחו״ל.</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>SAT</th><th>פסיכומטרי (המתכונת החדשה, מדצמבר 2026)</th></tr></thead>
+      <tbody>
+        <tr><th>שפה</th><td><span class="sat">כולה באנגלית</span> — קריאה, כתיבה ומתמטיקה</td><td>עברית (או שפות נוספות), בלי פרק אנגלית</td></tr>
+        <tr><th>מבנה</th><td>2 חלקים: Reading and Writing ו־Math, כל אחד ב־2 מודולים</td><td>מטלת כתיבה + 5 פרקים: מילולי וכמותי (אחד ניסיוני)</td></tr>
+        <tr><th>זמן</th><td>שעתיים ו־14 דקות + הפסקה של 10 דקות</td><td>כ־2 שעות ו־10 דקות, בלי הפסקות</td></tr>
+        <tr><th>חיבור</th><td><span class="sat">אין חיבור</span> — רק שאלות בחירה ומעט שאלות פתוחות במתמטיקה</td><td>חיבור של 30 דקות, שווה 25% מהציון המילולי</td></tr>
+        <tr><th>מחשבון</th><td><span class="sat">יש</span> — מחשבון Desmos מובנה לכל חלק המתמטיקה</td><td>אין מחשבון</td></tr>
+        <tr><th>פורמט</th><td>דיגיטלי, באפליקציית Bluebook, ואדפטיבי: המודול השני מתאים את רמתו לביצועים בראשון</td><td>חוברת מודפסת וגיליון תשובות</td></tr>
+        <tr><th>סולם ציונים</th><td>400–1600 (200–800 לכל חלק)</td><td>200–800</td></tr>
+        <tr><th>מועדים</th><td>8 מועדים בשנה; בישראל נבחנים ביום ראשון</td><td>מספר מועדים בשנה בישראל בלבד</td></tr>
+        <tr><th>שימוש נוסף</th><td><span class="sat">מתקבל באוניברסיטאות בארץ ובעולם</span>, ובחלק מהמוסדות גם קובע רמת אנגלית</td><td>קבלה למוסדות בישראל; האנגלית נבחנת בנפרד באמירנ״ט</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2" style="margin-top:18px">
+    <div class="card">
+      <h3>SAT כנראה יתאים לכם אם…</h3>
+      <ul class="ticks">
+        <li>האנגלית שלכם חזקה — אתם קוראים ספרים, רואים סדרות בלי כתוביות, או למדתם באנגלית.</li>
+        <li>אתם שוקלים גם לימודים בחו״ל, או תוכנית בינלאומית באנגלית בארץ.</li>
+        <li>חיבור בעברית תחת לחץ זמן הוא נקודת החולשה שלכם.</li>
+        <li>אתם מעדיפים בחינה קצרה ודיגיטלית, עם מחשבון, ובלי הפתעות של סדר פרקים.</li>
+        <li>אתם גרים בחו״ל בתקופה שלפני הלימודים — אפשר להיבחן כמעט בכל מדינה.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>פסיכומטרי כנראה יתאים לכם אם…</h3>
+      <ul class="ticks cross">
+        <li>אתם מכוונים לרפואה או לרפואת שיניים בתל אביב או באוניברסיטה העברית — שם SAT לא מתקבל.</li>
+        <li>העברית שלכם חזקה מהאנגלית, במיוחד בקריאה מהירה.</li>
+        <li>אתם נרשמים לחוג או למוסד שלא מפרסם מדיניות SAT ברורה.</li>
+        <li>אתם רוצים את המסלול המוכר, עם קורסים וספרים בעברית בכל פינה.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:18px" id="fit-checker">
+    <h3>בדיקה מהירה: איזו בחינה מתאימה לכם?</h3>
+    <p class="sub">שלוש שאלות, ותקבלו כיוון ראשוני. זו לא החלטה סופית — אבל נקודת פתיחה טובה.</p>
+    <div class="q" data-q="lang">
+      <p>באיזו שפה אתם קוראים מהר ובביטחון רב יותר?</p>
+      <div class="opts">
+        <button type="button" data-v="sat" aria-pressed="false">אנגלית, או שווה בשווה</button>
+        <button type="button" data-v="psy" aria-pressed="false">עברית, בפער ברור</button>
+      </div>
+    </div>
+    <div class="q" data-q="goal">
+      <p>לאן אתם מכוונים?</p>
+      <div class="opts">
+        <button type="button" data-v="sat" aria-pressed="false">אולי גם חו״ל / תוכנית באנגלית</button>
+        <button type="button" data-v="psy" aria-pressed="false">רק ישראל, בעברית</button>
+        <button type="button" data-v="med" aria-pressed="false">רפואה / רפואת שיניים</button>
+      </div>
+    </div>
+    <div class="q" data-q="essay">
+      <p>איך אתם עם כתיבת חיבור בעברית ב־30 דקות?</p>
+      <div class="opts">
+        <button type="button" data-v="sat" aria-pressed="false">מעדיף/ה לוותר עליו</button>
+        <button type="button" data-v="psy" aria-pressed="false">דווקא נקודת חוזק</button>
+      </div>
+    </div>
+    <div class="result" id="fit-result" role="status"></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="israel">
+  <div class="sec-head">
+    <div class="sec-num">2</div>
+    <div>
+      <h2>למה אפשר להגיש SAT בארץ?</h2>
+      <p>כי אוניברסיטאות בישראל מכירות ב־SAT כתחליף לפסיכומטרי וממירות את הציון לסולם הפסיכומטרי (200–800), ואז משקללות אותו עם הבגרות כמו כל ציון אחר. אין טבלת המרה ארצית אחת — כל מוסד ממיר בדרך שלו, ולכן אותו ציון SAT יכול להיות שווה קצת אחרת בכל מקום.</p>
+    </div>
+  </div>
+
+  <div class="uni-grid">
+    <article class="uni">
+      <h3>הטכניון</h3><span class="tag">נוסחה מפורסמת</span>
+      <p>מתמטיקה מקבלת משקל של 67% וקריאה וכתיבה 33%. אם יש כמה ציונים תקפים — או גם פסיכומטרי — נספר הגבוה מביניהם.</p>
+    </article>
+    <article class="uni">
+      <h3>האוניברסיטה העברית</h3><span class="tag">שלוש נוסחאות</span>
+      <p>רב־תחומי: 50/50 בין החלקים. בדגש כמותי המתמטיקה שווה 67%, בדגש מילולי האנגלית שווה 67%. לא לרפואה, רפואת שיניים ותוכניות מיוחדות מסוימות.</p>
+    </article>
+    <article class="uni">
+      <h3>אוניברסיטת תל אביב</h3><span class="tag">חוץ מרפואה</span>
+      <p>מקבלת SAT לכל היחידות חוץ מרפואה ורפואת שיניים. ההמרה נעשית ביחידה לשקילות תעודות, בלי נוסחה מפורסמת — האוניברסיטה עצמה ממליצה על הפסיכומטרי.</p>
+    </article>
+    <article class="uni">
+      <h3>אוניברסיטת חיפה</h3><span class="tag">נוסחה מפורסמת</span>
+      <p>רב־תחומי 50/50, בדגש כמותי 67% למתמטיקה. מי שיש לו גם פסיכומטרי — נספר הגבוה מבין השניים. רמת האנגלית נקבעת גם לפי חלק הקריאה והכתיבה.</p>
+    </article>
+    <article class="uni">
+      <h3>אוניברסיטת בן־גוריון</h3><span class="tag">נספר הגבוה</span>
+      <p>מקבלת SAT וממירה לפי שני החלקים. בבית הספר לרפואה נדרש פסיכומטרי 660 או SAT של 1360 לפחות.</p>
+    </article>
+    <article class="uni">
+      <h3>בר־אילן ורייכמן</h3><span class="tag">לפי מסלול</span>
+      <p>בר־אילן מפרסמת טבלת המרה, בעיקר לבעלי תעודות מחו״ל. בבית הספר הבינלאומי של רייכמן, שבו לומדים באנגלית, SAT אופציונלי — ובמדעי המחשב הוא חובה (או ACT).</p>
+    </article>
+  </div>
+
+  <div class="note"><b>לפני שמוותרים על הפסיכומטרי:</b> בדקו בעמוד הרשמי של החוג עצמו שה־SAT מתקבל למסלול שלכם, עד איזה מועד אפשר להיבחן, ולאן שולחים את הציון. המדיניות משתנה בין מוסדות ובין שנים.</div>
+
+  <div class="panel" style="margin-top:18px">
+    <h3>מחשבון המרה: כמה הציון שלכם שווה בארץ?</h3>
+    <p class="sub">הזיזו את הסליידרים לציוני החלקים שלכם וראו את ההמרה לפי הנוסחאות המפורסמות. שימו לב כמה המשקל של המתמטיקה משנה את התוצאה.</p>
+    <div class="grid2">
+      <div>
+        <label class="field"><span>Reading and Writing <output id="rw-out">640</output></span>
+          <input type="range" id="rw" min="200" max="800" step="10" value="640">
+        </label>
+        <label class="field"><span>Math <output id="math-out">730</output></span>
+          <input type="range" id="math" min="200" max="800" step="10" value="730">
+        </label>
+        <p style="color:var(--muted)">ציון SAT כולל: <b id="total-out" style="color:var(--ink)">1370</b></p>
+      </div>
+      <div class="conv-out" style="grid-template-columns:1fr">
+        <div class="stat"><b id="conv-tech">700</b><span>הטכניון (67% מתמטיקה)</span></div>
+        <div class="stat"><b id="conv-general">685</b><span>רב־תחומי 50/50 (העברית, חיפה)</span></div>
+        <div class="stat"><b id="conv-verbal">670</b><span>דגש מילולי (67% אנגלית)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="structure">
+  <div class="sec-head">
+    <div class="sec-num">3</div>
+    <div>
+      <h2>מבנה הבחינה ורקע</h2>
+      <p>ה־SAT היא בחינת הקבלה לאוניברסיטאות של College Board האמריקאי. מאז 2023 (בחו״ל) היא דיגיטלית לגמרי: נבחנים באפליקציית Bluebook על לפטופ או טאבלט, הבחינה קצרה מבעבר, והיא אדפטיבית — רמת הקושי של החצי השני בכל חלק נקבעת לפי הביצועים בחצי הראשון.</p>
+    </div>
+  </div>
+
+  <div class="modules" aria-label="ארבעת המודולים של הבחינה">
+    <div class="module rw"><b>Reading and Writing · מודול 1</b><div class="mins">32</div><span>דקות · 27 שאלות</span></div>
+    <div class="arrow" aria-hidden="true">←</div>
+    <div class="module rw"><b>Reading and Writing · מודול 2</b><div class="mins">32</div><span>דקות · 27 שאלות · אדפטיבי</span></div>
+    <div class="arrow" aria-hidden="true">←</div>
+    <div class="module math"><b>Math · מודול 1</b><div class="mins">35</div><span>דקות · 22 שאלות</span></div>
+    <div class="arrow" aria-hidden="true">←</div>
+    <div class="module math"><b>Math · מודול 2</b><div class="mins">35</div><span>דקות · 22 שאלות · אדפטיבי</span></div>
+  </div>
+  <div class="break-chip">בין שני החלקים: הפסקה של 10 דקות</div>
+
+  <div class="domains">
+    <div class="card">
+      <h3>Reading and Writing — 54 שאלות, 64 דקות</h3>
+      <p style="color:var(--muted); margin-bottom:12px">כל שאלה מגיעה עם קטע קצר משלה (25–150 מילים) ושאלה אחת עליו. בערך 71 שניות לשאלה.</p>
+      <ol>
+        <li><b>Craft and Structure</b><span>משמעות מילים בהקשר, מבנה ומטרה של טקסט, קשר בין שני טקסטים.</span></li>
+        <li><b>Information and Ideas</b><span>רעיון מרכזי, פרטים, ראיות מטקסט ומגרפים, והסקת מסקנות.</span></li>
+        <li><b>Standard English Conventions</b><span>דקדוק, פיסוק ומבנה משפט — החלק הכי ״למד״ בבחינה.</span></li>
+        <li><b>Expression of Ideas</b><span>שיפור ניסוח, מילות קישור ומעברים בין רעיונות.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Math — 44 שאלות, 70 דקות</h3>
+      <p style="color:var(--muted); margin-bottom:12px">כ־75% שאלות בחירה והשאר תשובה פתוחה שמקלידים. בערך 95 שניות לשאלה, עם מחשבון Desmos לאורך כל החלק.</p>
+      <ol>
+        <li><b>Algebra</b><span>משוואות ליניאריות, מערכות משוואות, אי־שוויונים ופונקציות.</span></li>
+        <li><b>Advanced Math</b><span>משוואות ריבועיות, חזקות ושורשים, פונקציות לא ליניאריות.</span></li>
+        <li><b>Problem Solving and Data Analysis</b><span>אחוזים, יחסים, הסתברות, סטטיסטיקה וקריאת גרפים.</span></li>
+        <li><b>Geometry and Trigonometry</b><span>שטחים ונפחים, זוויות, משולשים וטריגונומטריה בסיסית.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:18px">
+    <div class="card">
+      <h3>איך מחשבים ציון?</h3>
+      <p>כל חלק מקבל 200–800, והסכום הוא 400–1600. הציון לא נספר רק לפי מספר התשובות הנכונות — גם רמת הקושי של השאלות שעניתם עליהן נכון משפיעה. אין הורדת נקודות על טעות, אז תמיד כדאי לנחש.</p>
+    </div>
+    <div class="card">
+      <h3>מה זה ״אדפטיבי״?</h3>
+      <p>המודול הראשון בכל חלק מכיל תמהיל של שאלות קלות, בינוניות וקשות. לפי הביצועים בו, המודול השני יהיה קשה יותר או קל יותר בממוצע — וזה גם קובע את תקרת הציון בחלק. לכן חשוב לא לזלזל במודול הראשון.</p>
+    </div>
+    <div class="card">
+      <h3>כלי הבחינה</h3>
+      <p>ב־Bluebook יש שעון לכל מודול, סימון שאלות לחזרה, מחיקת תשובות, הדגשה בטקסט ומחשבון Desmos. בכל מודול יש גם 2 שאלות ניסיוניות שלא נספרות בציון — אי אפשר לדעת אילו, אז עונים על הכול.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="howlong">
+  <div class="sec-head">
+    <div class="sec-num">4</div>
+    <div>
+      <h2>כמה זמן מומלץ ללמוד מראש?</h2>
+      <p>זה תלוי בעיקר בשני דברים: מאיזה ציון אתם מתחילים, ולאיזה ציון אתם צריכים להגיע. ככלל אצבע, רוב הלומדים צריכים בין חודשיים לשלושה של למידה עקבית — אבל מי שבונה בסיס באנגלית או במתמטיקה צריך יותר.</p>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <article class="card tier">
+      <div class="when">4–6 שבועות</div>
+      <h3>חידוד אחרון</h3>
+      <p>מתאים אם כבר עשיתם מבחן אבחון והציון קרוב ליעד (פער של עד כ־50 נקודות), או אם אתם ניגשים שוב ורק סוגרים חורים. הדגש: סימולציות מלאות, ניהול זמן וניתוח טעויות.</p>
+    </article>
+    <article class="card tier">
+      <div class="when">2–3 חודשים</div>
+      <h3>המסלול הסטנדרטי</h3>
+      <p>מתאים לרוב האנשים: פער של 50–150 נקודות מהיעד, עם 5–10 שעות למידה בשבוע. מספיק זמן ללמוד את כל סוגי השאלות, לתרגל לפי תחומים ולעשות כמה סימולציות מלאות.</p>
+    </article>
+    <article class="card tier">
+      <div class="when">4–6 חודשים</div>
+      <h3>בניית בסיס</h3>
+      <p>מתאים אם הפער גדול מ־150 נקודות, אם האנגלית צריכה חיזוק משמעותי, או אם המתמטיקה לא נגעה בכם מאז התיכון. כאן לומדים גם את החומר עצמו, לא רק את הבחינה.</p>
+    </article>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <h3>מתכנן למידה אישי</h3>
+    <p class="sub">הערכה גסה לפי הפער בין הציון הנוכחי ליעד. את הציון הנוכחי מגלים ממבחן אבחון אחד ב־Bluebook — לא מניחוש.</p>
+    <div class="grid2">
+      <div>
+        <label class="field"><span>ציון נוכחי (אבחון) <output id="cur-out">1200</output></span>
+          <input type="range" id="cur" min="400" max="1600" step="10" value="1200">
+        </label>
+        <label class="field"><span>ציון יעד <output id="goal-out">1400</output></span>
+          <input type="range" id="goal" min="400" max="1600" step="10" value="1400">
+        </label>
+        <label class="field">שעות למידה בשבוע
+          <select id="hours">
+            <option value="4">כ־4 שעות</option>
+            <option value="7" selected>כ־7 שעות</option>
+            <option value="10">כ־10 שעות</option>
+            <option value="15">כ־15 שעות</option>
+          </select>
+        </label>
+      </div>
+      <div class="result show" id="plan-result" role="status" style="margin-top:0; align-self:start"></div>
+    </div>
+  </div>
+
+  <div class="note"><b>טיפ תכנון:</b> קבעו את מועד הבחינה כך שיישאר מקום לניסיון שני. College Board ממליץ לגשת לפחות פעמיים, ובזכות Score Choice אתם בוחרים אילו ציונים לשלוח. בישראל המקומות במרכזי הבחינה נגמרים מוקדם — הירשמו ברגע שידוע המועד.</div>
+</section>
+
+<!-- 5 -->
+<section id="steps">
+  <div class="sec-head">
+    <div class="sec-num">5</div>
+    <div>
+      <h2>צעדים ראשונים להתחלת הלמידה</h2>
+      <p>בסדר הזה בדיוק. הצעד הראשון הוא לא לקנות ספר — הוא לדעת לאן אתם מכוונים ומאיפה אתם מתחילים.</p>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <h3>הגדירו יעד: מוסד, חוג וציון</h3>
+      <p>בדקו באתר האוניברסיטה או החוג שה־SAT מתקבל, איך ממירים אותו, ומה הציון שצריך כדי להתקבל עם הבגרות שלכם. אם מכוונים לחו״ל, בדקו את טווח הציונים של המתקבלים. היעד הזה קובע כמה ללמוד.</p>
+    </li>
+    <li>
+      <h3>עשו מבחן אבחון מלא ב־Bluebook</h3>
+      <p>התקינו את אפליקציית Bluebook של College Board ועשו מבחן תרגול רשמי אחד, בתנאי בחינה: בלי הפסקות נוספות ובלי טלפון. הציון שתקבלו הוא נקודת ההתחלה האמיתית שלכם, והפירוט לפי תחומים מראה איפה החורים.</p>
+    </li>
+    <li>
+      <h3>פתחו חשבון ב־College Board והירשמו למועד</h3>
+      <p>ההרשמה היא באתר College Board, עם השם באנגלית בדיוק כמו בתעודה המזהה שתביאו לבחינה. בישראל נבחנים ביום ראשון, במרכזי בחינה בבתי ספר בינלאומיים, והמקומות מתמלאים מהר — אל תחכו לדדליין. המחיר מחוץ לארה״ב הוא כ־111 דולר.</p>
+    </li>
+    <li>
+      <h3>בנו תוכנית לפי תחומים, לא לפי ״פרקים״</h3>
+      <p>מהאבחון, סמנו את התחומים החלשים בכל חלק (למשל דקדוק, או פונקציות ריבועיות) ותקפו אותם אחד־אחד: ללמוד את הכלל, לתרגל שאלות מאותו סוג, ורק אז לעבור הלאה.</p>
+    </li>
+    <li>
+      <h3>תרגלו עם החומרים הרשמיים החינמיים</h3>
+      <p>הקורס הרשמי של Khan Academy, שנבנה עם College Board, מכסה כל מיומנות בבחינה בשלוש רמות, עם סרטונים ותרגול. בנק השאלות הרשמי (Student Question Bank) נותן שאלות אמיתיות לפי מיומנות ורמת קושי. את מבחני התרגול המלאים שומרים כתחנות בדיקה.</p>
+    </li>
+    <li>
+      <h3>נהלו מחברת טעויות</h3>
+      <p>על כל שאלה שפספסתם, רשמו למה: לא ידעתי את החומר, קראתי לא נכון, נגמר הזמן, או טעות חישוב. רוב השיפור מגיע מלסגור דפוסי טעויות שחוזרים, לא מעוד מאה שאלות אקראיות.</p>
+    </li>
+    <li>
+      <h3>סימולציה מלאה כל שבוע־שבועיים</h3>
+      <p>אותו מכשיר, אותה שעה, אותה הפסקה של 10 דקות. אחרי כל סימולציה, חזרו למחברת הטעויות ועדכנו את התוכנית. בשבוע האחרון מורידים עומס — מגיעים לבחינה רעננים, עם מכשיר טעון ותעודה מזהה.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- 6 -->
+<section id="where">
+  <div class="sec-head">
+    <div class="sec-num">6</div>
+    <div>
+      <h2>איפה ללמוד כל דבר</h2>
+      <p>החלק הזה יתמלא בהמשך, תחום אחרי תחום: איפה לומדים כל סוג שאלה, מה עובד ומה בזבוז זמן.</p>
+    </div>
+  </div>
+  <div class="soon">
+    <h3>בקרוב — מפת הלמידה המלאה</h3>
+    <p>לכל תחום בבחינה יתווסף כאן המקור המומלץ ללמוד אותו: שיעורים, תרגול, וסדר העדיפויות לפי כמה נקודות הוא שווה.</p>
+    <div class="slots" aria-label="תחומים שייכללו">
+      <span>אוצר מילים בהקשר</span><span>דקדוק ופיסוק</span><span>הבנת הנקרא</span>
+      <span>אלגברה</span><span>מתמטיקה מתקדמת</span><span>נתונים והסתברות</span><span>גיאומטריה וטריגו</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="sec-head">
+    <div class="sec-num" aria-hidden="true">?</div>
+    <div><h2>שאלות נפוצות</h2></div>
+  </div>
+  <details>
+    <summary>מתי נבחנים ב־SAT בישראל?</summary>
+    <p>בישראל הבחינה מתקיימת ביום ראשון, יום אחרי מועד השבת בשאר העולם. המועדים הקרובים: 7 במרץ, 2 במאי ו־6 ביוני 2027, ובסתיו 2027 עוד חמישה מועדים. שימו לב שכלי החיפוש הפומבי של College Board מציג מרכזי בחינה של יום שבת — את מרכזי יום ראשון רואים בתוך תהליך ההרשמה עצמו.</p>
+  </details>
+  <details>
+    <summary>כמה פעמים אפשר לגשת?</summary>
+    <p>אין הגבלה רשמית, ורוב התלמידים ניגשים פעמיים־שלוש. בזכות Score Choice אתם בוחרים אילו מועדים לשלוח למוסדות, וחלק מהאוניברסיטאות בחו״ל עושות Superscore — לוקחות את החלק הגבוה מכל מועד. בארץ, לעומת זאת, בדרך כלל נספר מועד אחד שלם.</p>
+  </details>
+  <details>
+    <summary>האם ציון SAT נותן פטור מאנגלית באוניברסיטה?</summary>
+    <p>בחלק מהמוסדות ציון גבוה בחלק הקריאה והכתיבה קובע את רמת האנגלית או נותן פטור, בלי צורך באמירנ״ט. הסף משתנה ממוסד למוסד, אז בדקו באתר המוסד שלכם.</p>
+  </details>
+  <details>
+    <summary>מה צריך להביא ביום הבחינה?</summary>
+    <p>מכשיר עם Bluebook מותקן וטעון (לפטופ, טאבלט או Chromebook של בית הספר), אישור הרשמה (Admission Ticket) ותעודה מזהה עם תמונה, עם שם זהה בדיוק לשם בהרשמה. מי שאין לו מכשיר יכול לבקש השאלה מ־College Board לפחות 30 יום מראש.</p>
+  </details>
+  <details>
+    <summary>אפשר להגיש גם SAT וגם פסיכומטרי?</summary>
+    <p>במוסדות רבים כן — ובחלקם, כמו הטכניון וחיפה, נספר הגבוה מבין השניים. זה אומר ש־SAT טוב לא יכול להזיק אם כבר יש לכם פסיכומטרי, אבל בדקו את המדיניות של המוסד שלכם לפני שמשלמים על עוד בחינה.</p>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>המידע באתר נבדק בדצמבר 2026 מול מקורות רשמיים ומדריכים עדכניים. מדיניות קבלה, נוסחאות המרה ומועדי בחינה משתנים — לפני החלטה, בדקו באתר המוסד ובאתר College Board.</p>
+    <ul>
+      <li><a href="https://satsuite.collegeboard.org/practice/khan-academy" target="_blank" rel="noopener">College Board — תרגול רשמי ב־Khan Academy</a></li>
+      <li><a href="https://usacademy.co.il/sat-%d7%91%d7%9e%d7%a7%d7%95%d7%9d-%d7%a4%d7%a1%d7%99%d7%9b%d7%95%d7%9e%d7%98%d7%a8%d7%99/" target="_blank" rel="noopener">SAT במקום פסיכומטרי — איפה מקבלים ואיך ממירים</a></li>
+      <li><a href="https://usacademy.co.il/מועדי-sat-בישראל" target="_blank" rel="noopener">מועדי SAT בישראל 2026–2027</a></li>
+      <li><a href="https://yaadpsycho.co.il/guides/psychometric-or-sat" target="_blank" rel="noopener">מה עדיף, פסיכומטרי או SAT?</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* --- fit checker --- */
+  var answers = {};
+  var result = document.getElementById("fit-result");
+  document.querySelectorAll("#fit-checker .q").forEach(function(q){
+    q.querySelectorAll("button").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        q.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+        btn.setAttribute("aria-pressed","true");
+        answers[q.getAttribute("data-q")] = btn.getAttribute("data-v");
+        renderFit();
+      });
+    });
+  });
+  function renderFit(){
+    if(!answers.lang || !answers.goal || !answers.essay) return;
+    var html;
+    if(answers.goal === "med"){
+      html = "<b>הכיוון: פסיכומטרי.</b> לרפואה ולרפואת שיניים בתל אביב ובעברית SAT לא מתקבל, אז אין טעם להתלבט — אלא אם אתם שוקלים גם לימודי רפואה בחו״ל, ואז SAT חוזר לתמונה.";
+    } else {
+      var sat = 0, psy = 0;
+      [answers.lang, answers.goal, answers.essay].forEach(function(v){
+        if(v === "sat") sat++; else psy++;
+      });
+      if(sat >= 2){
+        html = "<b>הכיוון: SAT.</b> החוזקות והמטרות שלכם מתאימות לבחינה באנגלית, בלי חיבור ועם מחשבון. הצעד הבא: מבחן אבחון אחד ב־Bluebook כדי לראות מאיפה מתחילים — ולקרוא את פרק 2 כדי לוודא שהמוסד שלכם מקבל את הציון.";
+      } else {
+        html = "<b>הכיוון: פסיכומטרי.</b> לפי התשובות, העברית והחיבור הם חוזקות שלכם והיעד הוא ישראל בלבד. אם בכל זאת תרצו להשאיר פתח לחו״ל, אפשר לגשת ל־SAT בנוסף — בחלק מהמוסדות נספר הגבוה מבין השניים.";
+      }
+    }
+    result.innerHTML = html;
+    result.classList.add("show");
+  }
+
+  /* --- conversion calculator --- */
+  var rw = document.getElementById("rw"), math = document.getElementById("math");
+  function renderConv(){
+    var r = +rw.value, m = +math.value;
+    document.getElementById("rw-out").textContent = r;
+    document.getElementById("math-out").textContent = m;
+    document.getElementById("total-out").textContent = r + m;
+    document.getElementById("conv-tech").textContent = Math.round(m*0.67 + r*0.33);
+    document.getElementById("conv-general").textContent = Math.round((m + r)/2);
+    document.getElementById("conv-verbal").textContent = Math.round(r*0.67 + m*0.33);
+  }
+  rw.addEventListener("input", renderConv);
+  math.addEventListener("input", renderConv);
+  renderConv();
+
+  /* --- study planner --- */
+  var cur = document.getElementById("cur"), goal = document.getElementById("goal"),
+      hours = document.getElementById("hours"), plan = document.getElementById("plan-result");
+  function renderPlan(){
+    var c = +cur.value, g = +goal.value, h = +hours.value;
+    document.getElementById("cur-out").textContent = c;
+    document.getElementById("goal-out").textContent = g;
+    var gap = g - c, html;
+    if(gap <= 0){
+      html = "<b>אתם כבר ביעד.</b> אם הציון הזה ממבחן אבחון בתנאי בחינה, נשאר רק לשמור על הכושר: סימולציה אחת בשבועיים האחרונים, וזהו.";
+    } else {
+      var needHours = Math.max(20, Math.round(gap * 0.5));
+      var weeks = Math.max(3, Math.ceil(needHours / h));
+      var months = (weeks / 4.33);
+      var when = new Date(Date.now() + weeks * 7 * 24 * 3600 * 1000);
+      var whenStr = when.toLocaleDateString("he-IL", {day:"numeric", month:"long", year:"numeric"});
+      var pace = weeks <= 6 ? "זה קצב של חידוד אחרון — מתאים אם הבסיס כבר קיים."
+               : weeks <= 14 ? "זה המסלול הסטנדרטי של רוב הלומדים."
+               : "זה מסלול של בניית בסיס — שווה לשקול יותר שעות בשבוע, או יעד ביניים.";
+      html = "<b>פער של " + gap + " נקודות</b> ≈ כ־" + needHours + " שעות למידה ממוקדת.<br>" +
+             "בקצב של " + h + " שעות בשבוע: <b>כ־" + weeks + " שבועות</b>" +
+             (months >= 1.5 ? " (כ־" + months.toFixed(1).replace(".0","") + " חודשים)" : "") +
+             ", כלומר להיות מוכנים בסביבות <b>" + whenStr + "</b>.<br>" + pace +
+             "<br><span style=\"color:var(--muted)\">הערכה גסה — הקצב האמיתי מתבהר אחרי שבועיים־שלושה של למידה וסימולציה שנייה.</span>";
+    }
+    plan.innerHTML = html;
+  }
+  cur.addEventListener("input", renderPlan);
+  goal.addEventListener("input", renderPlan);
+  hours.addEventListener("change", renderPlan);
+  renderPlan();
+})();
+</script>
+</body>
+</html>
