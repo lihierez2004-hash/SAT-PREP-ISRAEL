@@ -204,12 +204,83 @@ select,input[type=number]{
 .steps h3{font-size:1.3rem; margin-bottom:4px}
 .steps p{color:var(--muted); max-width:52em}
 
-/* coming soon */
-.soon{background:#ffffff; border:1px solid var(--line); border-radius:var(--radius); padding:40px 26px; text-align:center}
-.soon h3{font-size:1.6rem; margin-bottom:8px}
-.soon p{color:var(--muted); max-width:34em; margin:0 auto}
-.soon .slots{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:22px}
-.soon .slots span{padding:8px 18px; border-radius:999px; border:1.5px solid var(--ink); font-weight:700; font-size:.92rem}
+/* purpose strip */
+.purpose{background:#fff4d6; border-bottom:1px solid #e8d9a8; padding:26px 0}
+.purpose .wrap{display:grid; grid-template-columns:auto 1fr; gap:8px 28px; align-items:start}
+.purpose .mark{font-size:2rem; font-weight:800; line-height:1.1; color:#7a5200; white-space:nowrap}
+.purpose p{font-size:1.08rem; max-width:58em}
+.purpose p b{color:#5c3e00}
+.purpose .free{display:inline-block; margin-top:8px; font-weight:800; color:var(--deep)}
+@media (max-width:820px){.purpose .wrap{grid-template-columns:1fr} .purpose .mark{font-size:1.5rem}}
+
+/* quiz */
+.quiz-progress{display:flex; align-items:center; gap:14px; margin-bottom:22px; font-weight:800; color:var(--muted)}
+.quiz-progress .track{flex:1; height:10px; border-radius:99px; background:#e3e3e3; overflow:hidden}
+.quiz-progress .track i{display:block; height:100%; width:0; background:var(--royal); border-radius:99px; transition:width .35s ease}
+.q-num{color:var(--blue); font-weight:800}
+.opts button{text-align:right}
+.quiz-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:8px}
+.btn-solid{min-height:52px; padding:11px 30px; border-radius:999px; border:2px solid var(--royal); background:var(--royal); color:#fff; font-weight:800}
+.btn-solid:disabled{background:#c9c9c9; border-color:#c9c9c9; cursor:not-allowed}
+.btn-line{min-height:52px; padding:11px 26px; border-radius:999px; border:2px solid var(--ink); background:#fff; color:var(--ink); font-weight:800}
+.score-result{margin-top:24px; border:2px solid var(--royal); border-radius:var(--radius); padding:26px; background:#f7faff; display:none}
+.score-result.show{display:block}
+.score-top{display:grid; grid-template-columns:auto 1fr; gap:10px 30px; align-items:center}
+.score-big{font-size:4.6rem; font-weight:800; line-height:1; color:var(--royal)}
+.score-big small{font-size:1.3rem; color:var(--muted); font-weight:700}
+.score-verdict{font-size:1.45rem; font-weight:800; line-height:1.3}
+.score-result>p{margin-top:14px; color:var(--muted); max-width:52em}
+.score-meter{height:14px; border-radius:99px; margin:20px 0 6px; direction:ltr; position:relative;
+  background:linear-gradient(90deg,#b3261e 0%,#e07b00 38%,#f2c200 52%,#2e9e5b 72%,#0057b8 100%)}
+.score-meter i{position:absolute; top:-5px; width:6px; height:24px; border-radius:3px; background:#111; transform:translateX(-50%)}
+.meter-labels{display:flex; justify-content:space-between; color:var(--muted); font-size:.88rem; font-weight:700; direction:ltr}
+.score-result{scroll-margin-top:130px}
+.breakdown{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:22px}
+.breakdown .bd{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px}
+.breakdown .bd b{display:flex; justify-content:space-between; gap:8px}
+.breakdown .bd b span{color:var(--royal)}
+.bd-bar{height:8px; border-radius:99px; background:#e3e3e3; overflow:hidden; margin-top:10px; direction:ltr}
+.bd-bar i{display:block; height:100%; background:var(--royal); border-radius:99px}
+.breakdown .bd p{color:var(--muted); font-size:.92rem; margin-top:8px}
+.score-warn{margin-top:18px; background:#fff4d6; border-radius:var(--radius); padding:14px 18px; font-weight:700}
+.score-next{margin-top:18px; font-weight:700}
+@media (max-width:820px){.score-top{grid-template-columns:1fr} .breakdown{grid-template-columns:1fr} .score-big{font-size:3.6rem}}
+
+/* prep tracks: math vs english */
+.prep-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start}
+.prep-track{background:#ffffff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+.prep-head{padding:26px 26px 20px; color:#fff}
+.prep-head.eng{background:linear-gradient(110deg,var(--royal),#4a5fd9)}
+.prep-head.math{background:linear-gradient(110deg,#006b8f,var(--teal))}
+.prep-head .kicker{font-weight:800; letter-spacing:.1em; font-size:.88rem; opacity:.85}
+.prep-head h3{font-size:1.9rem; margin:4px 0 6px}
+.prep-head p{color:#e6efff; font-size:.98rem}
+.prep-body{padding:22px 26px 26px}
+.prep-body h4{margin:22px 0 10px; font-size:1.08rem}
+.prep-body h4:first-child{margin-top:0}
+.prep-domains{list-style:none; margin:0; padding:0; counter-reset:dom}
+.prep-domains li{counter-increment:dom; position:relative; padding:12px 0 12px 4px; padding-inline-start:44px; border-top:1px solid var(--line)}
+.prep-domains li:first-child{border-top:none; padding-top:2px}
+.prep-domains li::before{content:counter(dom); position:absolute; inset-inline-start:4px; top:12px;
+  width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+  background:var(--chip); color:var(--deep); font-weight:800; font-size:.92rem}
+.prep-domains li:first-child::before{top:2px}
+.prep-domains b{display:block}
+.prep-domains span{color:var(--muted); font-size:.95rem}
+.prep-domains .why{color:var(--blue); font-weight:700; font-size:.9rem}
+.resource{display:block; border:1.5px solid var(--ink); border-radius:var(--radius); padding:14px 18px; margin-top:12px; text-decoration:none; color:var(--ink)}
+.resource:hover{background:var(--band)}
+.resource b{display:flex; justify-content:space-between; gap:10px; font-size:1.05rem}
+.resource b .free-tag{color:var(--mint); white-space:nowrap}
+.resource span{color:var(--muted); font-size:.95rem; font-weight:400}
+.routine{background:var(--band); border-radius:var(--radius); padding:16px 20px; margin-top:14px}
+.routine b{display:block; margin-bottom:6px}
+.routine p{color:var(--muted); font-size:.97rem}
+.shared-prep{margin-top:22px; background:var(--deep); color:#fff; border-radius:var(--radius); padding:28px}
+.shared-prep h3{font-size:1.5rem; margin-bottom:8px}
+.shared-prep p{color:#d7ecfa; max-width:56em}
+.shared-prep .links{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
+@media (max-width:820px){.prep-grid{grid-template-columns:1fr} .prep-body{padding:20px} .prep-head{padding:22px 20px 18px}}
 
 /* faq: ruled rows */
 details{border-top:1px solid var(--line); padding:2px 4px}
@@ -248,8 +319,8 @@ footer a{color:#8fd8f8}
       <h1>ה־<span class="accent">SAT</span> יכול לפתוח לכם דלתות <span class="accent2">בארץ ובעולם</span></h1>
       <p class="lede">מדריך בעברית לישראלים ששוקלים לגשת ל־SAT במקום לפסיכומטרי, או בנוסף אליו — כדי להתקבל לאוניברסיטה בישראל, או ללמוד בחו״ל. מה ההבדל, איפה הציון מתקבל, איך הבחינה בנויה, וכמה זמן באמת צריך ללמוד.</p>
       <div class="hero-cta">
-        <a class="btn" href="#why">למה SAT על פסיכומטרי?</a>
-        <a class="btn ghost" href="#steps">איך מתחילים ללמוד</a>
+        <a class="btn" href="#fit-checker">השאלון: SAT או פסיכומטרי?</a>
+        <a class="btn ghost" href="#where">למקורות הלמידה החינמיים</a>
       </div>
     </div>
     <div class="scorecard" aria-label="סולם הציונים של ה־SAT">
@@ -264,6 +335,16 @@ footer a{color:#8fd8f8}
     </div>
   </div>
 </header>
+
+<div class="purpose">
+  <div class="wrap">
+    <div class="mark">רגע, לפני שמתחילים</div>
+    <div>
+      <p><b>האתר הזה לא מלמד אתכם ל־SAT — הוא מכוון אתכם.</b> לא תמצאו כאן שיעורים, תרגילים או קורס, וגם לא צריך לשלם לאף אחד כדי להתכונן כמו שצריך: החומרים הכי טובים ל־SAT הם הרשמיים של College Board ושל Khan Academy, והם חינמיים לגמרי. התפקיד של האתר הוא לעשות סדר — לעזור לכם להחליט אם SAT בכלל מתאים לכם, להבין איך הבחינה עובדת ואיפה הציון מתקבל בארץ, ולשלוח אתכם בדיוק למקור הנכון לכל דבר, במקום שתטבעו בין קורסים בתשלום והמלצות סותרות.</p>
+      <span class="free">כל מקור למידה שמקושר מכאן הוא חינמי. אם משהו עולה כסף — הוא לא מופיע כאן.</span>
+    </div>
+  </div>
+</div>
 
 <nav class="cats" aria-label="קטגוריות המדריך">
   <div class="wrap">
@@ -328,31 +409,95 @@ footer a{color:#8fd8f8}
   </div>
 
   <div class="panel" style="margin-top:18px" id="fit-checker">
-    <h3>בדיקה מהירה: איזו בחינה מתאימה לכם?</h3>
-    <p class="sub">שלוש שאלות, ותקבלו כיוון ראשוני. זו לא החלטה סופית — אבל נקודת פתיחה טובה.</p>
-    <div class="q" data-q="lang">
-      <p>באיזו שפה אתם קוראים מהר ובביטחון רב יותר?</p>
+    <h3>שאלון ההתאמה: SAT או פסיכומטרי?</h3>
+    <p class="sub">שמונה שאלות על השפה, היעד וסגנון הבחינה שמתאים לכם. בסוף תקבלו ציון התאמה ל־SAT מ־0 עד 100, עם פירוט לפי תחומים — כדי שתדעו לא רק מה ההמלצה, אלא גם למה.</p>
+    <div class="quiz-progress" aria-live="polite">
+      <span id="quiz-count">עניתם על 0 מתוך 8</span>
+      <div class="track" aria-hidden="true"><i id="quiz-bar"></i></div>
+    </div>
+
+    <div class="q" data-q="engread" data-cat="lang">
+      <p><span class="q-num">1.</span> כשאתם קוראים טקסט באנגלית — מאמר, ספר, פוסט ארוך — איך זה מרגיש?</p>
       <div class="opts">
-        <button type="button" data-v="sat" aria-pressed="false">אנגלית, או שווה בשווה</button>
-        <button type="button" data-v="psy" aria-pressed="false">עברית, בפער ברור</button>
+        <button type="button" data-score="16" aria-pressed="false">טבעי לגמרי, כמעט כמו עברית</button>
+        <button type="button" data-score="11" aria-pressed="false">מבין/ה טוב, אבל לאט יותר</button>
+        <button type="button" data-score="5" aria-pressed="false">אפשרי, עם הרבה עצירות ומילון</button>
+        <button type="button" data-score="0" aria-pressed="false">קשה מאוד, נמנע/ת מזה</button>
       </div>
     </div>
-    <div class="q" data-q="goal">
-      <p>לאן אתם מכוונים?</p>
+
+    <div class="q" data-q="langcmp" data-cat="lang">
+      <p><span class="q-num">2.</span> באיזו שפה אתם קוראים מהר ובביטחון רב יותר?</p>
       <div class="opts">
-        <button type="button" data-v="sat" aria-pressed="false">אולי גם חו״ל / תוכנית באנגלית</button>
-        <button type="button" data-v="psy" aria-pressed="false">רק ישראל, בעברית</button>
-        <button type="button" data-v="med" aria-pressed="false">רפואה / רפואת שיניים</button>
+        <button type="button" data-score="12" aria-pressed="false">אנגלית, או שווה בשווה</button>
+        <button type="button" data-score="7" aria-pressed="false">עברית קצת יותר</button>
+        <button type="button" data-score="0" aria-pressed="false">עברית, בפער ברור</button>
       </div>
     </div>
-    <div class="q" data-q="essay">
-      <p>איך אתם עם כתיבת חיבור בעברית ב־30 דקות?</p>
+
+    <div class="q" data-q="goal" data-cat="goal">
+      <p><span class="q-num">3.</span> לאן אתם מכוונים ללמוד?</p>
       <div class="opts">
-        <button type="button" data-v="sat" aria-pressed="false">מעדיף/ה לוותר עליו</button>
-        <button type="button" data-v="psy" aria-pressed="false">דווקא נקודת חוזק</button>
+        <button type="button" data-score="16" aria-pressed="false">חו״ל, או תוכנית באנגלית בארץ</button>
+        <button type="button" data-score="12" aria-pressed="false">עוד לא החלטתי — רוצה להשאיר פתח</button>
+        <button type="button" data-score="6" aria-pressed="false">רק ישראל, אבל פתוח/ה למסלולים שונים</button>
+        <button type="button" data-score="2" aria-pressed="false">רק ישראל, בעברית, חוג ספציפי</button>
+        <button type="button" data-score="0" data-med="1" aria-pressed="false">רפואה / רפואת שיניים בארץ</button>
       </div>
     </div>
-    <div class="result" id="fit-result" role="status"></div>
+
+    <div class="q" data-q="essay" data-cat="style">
+      <p><span class="q-num">4.</span> איך אתם עם כתיבת חיבור בעברית ב־30 דקות, כמו בפסיכומטרי?</p>
+      <div class="opts">
+        <button type="button" data-score="10" aria-pressed="false">מעדיף/ה לוותר עליו לגמרי</button>
+        <button type="button" data-score="6" aria-pressed="false">לא נורא, אבל לא חוזקה</button>
+        <button type="button" data-score="0" aria-pressed="false">דווקא נקודת חוזק שלי</button>
+      </div>
+    </div>
+
+    <div class="q" data-q="math" data-cat="style">
+      <p><span class="q-num">5.</span> ואיך אתם עם מתמטיקה — כולל שאלות מילוליות באנגלית ומחשבון גרפי?</p>
+      <div class="opts">
+        <button type="button" data-score="10" aria-pressed="false">חוזקה שלי, והמחשבון רק יעזור</button>
+        <button type="button" data-score="7" aria-pressed="false">בסדר גמור, עם חזרה על החומר</button>
+        <button type="button" data-score="3" aria-pressed="false">חלש/ה, וגם באנגלית זה מפחיד</button>
+        <button type="button" data-score="5" aria-pressed="false">חלש/ה בכל שפה — לא זה מה שיכריע</button>
+      </div>
+    </div>
+
+    <div class="q" data-q="format" data-cat="style">
+      <p><span class="q-num">6.</span> איזה פורמט בחינה מדבר אליכם יותר?</p>
+      <div class="opts">
+        <button type="button" data-score="8" aria-pressed="false">דיגיטלי וקצר, עם שעון על המסך וסימון שאלות</button>
+        <button type="button" data-score="4" aria-pressed="false">לא משנה לי באמת</button>
+        <button type="button" data-score="0" aria-pressed="false">חוברת מודפסת, כמו שאני מכיר/ה</button>
+      </div>
+    </div>
+
+    <div class="q" data-q="vocab" data-cat="lang">
+      <p><span class="q-num">7.</span> אוצר המילים והדקדוק באנגלית — איפה אתם עומדים?</p>
+      <div class="opts">
+        <button type="button" data-score="10" aria-pressed="false">חזק/ה, גם במילים פחות יומיומיות</button>
+        <button type="button" data-score="7" aria-pressed="false">טוב ליומיום, אצטרך לחזק מילים אקדמיות</button>
+        <button type="button" data-score="3" aria-pressed="false">בסיסי — הרבה מילים לא מוכרות</button>
+        <button type="button" data-score="0" aria-pressed="false">חלש/ה מאוד</button>
+      </div>
+    </div>
+
+    <div class="q" data-q="flex" data-cat="goal">
+      <p><span class="q-num">8.</span> כמה גמישות חשובה לכם — להיבחן כמעט בכל מדינה, לגשת כמה פעמים ולבחור איזה ציון לשלוח?</p>
+      <div class="opts">
+        <button type="button" data-score="8" aria-pressed="false">חשובה מאוד, זה חלק מהתוכנית</button>
+        <button type="button" data-score="5" aria-pressed="false">נחמד שיהיה, לא קריטי</button>
+        <button type="button" data-score="1" aria-pressed="false">לא רלוונטי — נבחן/ת בארץ, פעם אחת ודי</button>
+      </div>
+    </div>
+
+    <div class="quiz-actions">
+      <button type="button" class="btn-solid" id="quiz-submit" disabled>חשבו את ציון ההתאמה שלי</button>
+      <button type="button" class="btn-line" id="quiz-reset" hidden>למלא מחדש</button>
+    </div>
+    <div class="score-result" id="fit-result" role="status"></div>
   </div>
 </section>
 
@@ -579,16 +724,99 @@ footer a{color:#8fd8f8}
   <div class="sec-head">
     <div class="sec-num">6</div>
     <div>
-      <h2>איפה ללמוד כל דבר</h2>
-      <p>החלק הזה יתמלא בהמשך, תחום אחרי תחום: איפה לומדים כל סוג שאלה, מה עובד ומה בזבוז זמן.</p>
+      <h2>איפה ללמוד כל דבר — מתמטיקה ואנגלית בנפרד</h2>
+      <p>ל־SAT יש שני חלקים, ולכל אחד מהם פרפ משלו: מה ללמוד, באיזה סדר, ואיפה — במקורות הרשמיים והחינמיים בלבד. התחילו מהחלק החלש יותר אצלכם לפי מבחן האבחון, אבל אל תזניחו את השני: בארץ, במשקל של המתמטיקה בהמרה, כל נקודה שם שווה יותר.</p>
     </div>
   </div>
-  <div class="soon">
-    <h3>בקרוב — מפת הלמידה המלאה</h3>
-    <p>לכל תחום בבחינה יתווסף כאן המקור המומלץ ללמוד אותו: שיעורים, תרגול, וסדר העדיפויות לפי כמה נקודות הוא שווה.</p>
-    <div class="slots" aria-label="תחומים שייכללו">
-      <span>אוצר מילים בהקשר</span><span>דקדוק ופיסוק</span><span>הבנת הנקרא</span>
-      <span>אלגברה</span><span>מתמטיקה מתקדמת</span><span>נתונים והסתברות</span><span>גיאומטריה וטריגו</span>
+
+  <div class="prep-grid">
+    <article class="prep-track" id="prep-english">
+      <div class="prep-head eng">
+        <div class="kicker">READING AND WRITING · 54 שאלות · 64 דקות</div>
+        <h3>פרפ אנגלית</h3>
+        <p>החלק שבו ישראלים מרוויחים או מפסידים הכי הרבה. החדשות הטובות: חלק גדול ממנו הוא כללים שאפשר ללמוד, לא רק ״אנגלית טובה״.</p>
+      </div>
+      <div class="prep-body">
+        <h4>סדר הלמידה המומלץ</h4>
+        <ol class="prep-domains">
+          <li><b>Standard English Conventions — דקדוק ופיסוק</b>
+            <span>התאמת נושא־נשוא, זמני פעלים, פסיקים, נקודה־פסיק ומבנה משפט.</span>
+            <span class="why">למה ראשון: הכללים סופיים וברורים — זה התחום שהכי מהר הופך לנקודות בטוחות.</span></li>
+          <li><b>Craft and Structure — מילים בהקשר ומבנה טקסט</b>
+            <span>משמעות מילה לפי ההקשר, מטרת הקטע, וקשר בין שני טקסטים קצרים.</span>
+            <span class="why">למה שני: אוצר מילים נבנה לאט, אז מתחילים מוקדם וצוברים לאורך כל התקופה.</span></li>
+          <li><b>Information and Ideas — הבנה וראיות</b>
+            <span>רעיון מרכזי, פרטים, בחירת ראיה שמחזקת טענה, וקריאת גרפים וטבלאות.</span>
+            <span class="why">למה שלישי: כאן מהירות הקריאה והדיוק נפגשים — מתרגלים עם זמן.</span></li>
+          <li><b>Expression of Ideas — ניסוח ומעברים</b>
+            <span>מילות קישור, סדר משפטים וקיצור ניסוח בלי לאבד משמעות.</span>
+            <span class="why">למה אחרון: נשען על הדקדוק מהשלב הראשון, ומשתפר כמעט מעצמו עם התרגול.</span></li>
+        </ol>
+
+        <h4>איפה לומדים את זה — בחינם</h4>
+        <a class="resource" href="https://www.khanacademy.org/digital-sat" target="_blank" rel="noopener">
+          <b>Khan Academy — קורס Reading and Writing הרשמי <span class="free-tag">חינם</span></b>
+          <span>הקורס שנבנה עם College Board: שיעורי וידאו ותרגול לכל מיומנות, בשלוש רמות — Foundations, Medium, Advanced. עובדים תחום־תחום לפי הסדר למעלה.</span>
+        </a>
+        <a class="resource" href="https://mypractice.collegeboard.org/" target="_blank" rel="noopener">
+          <b>Student Question Bank — בנק השאלות הרשמי <span class="free-tag">חינם</span></b>
+          <span>אלפי שאלות SAT אמיתיות של College Board, עם סינון לפי תחום, מיומנות ורמת קושי. ככה מתרגלים בדיוק את סוג השאלה שבו אתם נופלים.</span>
+        </a>
+
+        <div class="routine">
+          <b>שגרת תרגול שבועית לאנגלית</b>
+          <p>שני מפגשי Khan לפי תחום, מפגש אחד של שאלות מבנק השאלות עם זמן (27 שאלות ב־32 דקות = מודול אחד), ומחברת מילים: כל מילה חדשה שפגשתם בשאלה נכנסת עם המשפט שבה הופיעה. בנוסף — קריאה באנגלית כל יום, אפילו 15 דקות, בלי מילון.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="prep-track" id="prep-math">
+      <div class="prep-head math">
+        <div class="kicker">MATH · 44 שאלות · 70 דקות · מחשבון Desmos</div>
+        <h3>פרפ מתמטיקה</h3>
+        <p>החומר עצמו מוכר מהתיכון — האתגר הוא המהירות, האנגלית של השאלות, והשליטה ב־Desmos. ובארץ החלק הזה שווה 67% מההמרה בטכניון ובמסלולים כמותיים.</p>
+      </div>
+      <div class="prep-body">
+        <h4>סדר הלמידה המומלץ</h4>
+        <ol class="prep-domains">
+          <li><b>Algebra — אלגברה</b>
+            <span>משוואות ליניאריות, מערכות משוואות, אי־שוויונים, שיפוע ופונקציות ליניאריות.</span>
+            <span class="why">למה ראשון: התחום הגדול בבחינה, והבסיס לכל השאר.</span></li>
+          <li><b>Advanced Math — מתמטיקה מתקדמת</b>
+            <span>משוואות ריבועיות, חזקות ושורשים, פונקציות לא ליניאריות ומערכות מעורבות.</span>
+            <span class="why">למה שני: כאן נמצאות השאלות הקשות של המודול השני — והנקודות של הציונים הגבוהים.</span></li>
+          <li><b>Problem Solving and Data Analysis — נתונים ואחוזים</b>
+            <span>אחוזים, יחסים וקצבים, הסתברות, ממוצע וחציון, וקריאת גרפים.</span>
+            <span class="why">למה שלישי: שאלות מילוליות באנגלית — מתרגלים גם את התרגום למתמטיקה, לא רק את החישוב.</span></li>
+          <li><b>Geometry and Trigonometry — גיאומטריה וטריגו</b>
+            <span>שטחים ונפחים, זוויות וישרים מקבילים, משולשים דומים וטריגונומטריה בסיסית.</span>
+            <span class="why">למה אחרון: התחום הקטן בבחינה — לומדים את הנוסחאות והמשפטים המרכזיים, לא הכול.</span></li>
+        </ol>
+
+        <h4>איפה לומדים את זה — בחינם</h4>
+        <a class="resource" href="https://www.khanacademy.org/digital-sat" target="_blank" rel="noopener">
+          <b>Khan Academy — קורס Math הרשמי <span class="free-tag">חינם</span></b>
+          <span>שיעורים ותרגול לכל מיומנות מתמטית בשלוש רמות, עם הסברים צעד־צעד. אם החומר מהתיכון חלוד, מתחילים מ־Foundations בלי בושה.</span>
+        </a>
+        <a class="resource" href="https://mypractice.collegeboard.org/" target="_blank" rel="noopener">
+          <b>Student Question Bank — בנק השאלות הרשמי <span class="free-tag">חינם</span></b>
+          <span>שאלות מתמטיקה אמיתיות לפי תחום ורמת קושי. מתרגלים תחום אחד בכל פעם, ואז מערבבים — כמו בבחינה.</span>
+        </a>
+
+        <div class="routine">
+          <b>שגרת תרגול שבועית למתמטיקה</b>
+          <p>שני מפגשי Khan לפי תחום, מודול אחד עם זמן (22 שאלות ב־35 דקות) מתוך בנק השאלות, וכל שאלה שפספסתם — לפתור שוב ב־Desmos: גרף, טבלה או פתרון מערכת בלחיצה. מי ששולט ב־Desmos חוסך דקות יקרות ביום הבחינה.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="shared-prep">
+    <h3>ושניהם ביחד: סימולציות מלאות</h3>
+    <p>הפרפ הנפרד בונה את המיומנויות, אבל הבחינה היא אחת. כל שבוע־שבועיים עושים מבחן תרגול מלא ב־Bluebook — אותה אפליקציה של יום הבחינה, עם המודולים האדפטיביים והשעון — ואחריו מנתחים את התוצאות ב־My Practice לפי תחומים, כדי לדעת לאיזה חלק ולאיזה תחום חוזרים בשבוע הבא.</p>
+    <div class="links">
+      <a class="btn" href="https://bluebook.collegeboard.org/students/download-bluebook" target="_blank" rel="noopener">להורדת Bluebook — חינם</a>
+      <a class="btn ghost" href="https://mypractice.collegeboard.org/" target="_blank" rel="noopener">My Practice — ניתוח התוצאות</a>
     </div>
   </div>
 </section>
@@ -639,38 +867,105 @@ footer a{color:#8fd8f8}
 (function(){
   "use strict";
 
-  /* --- fit checker --- */
-  var answers = {};
+  /* --- fit quiz: 8 questions, final SAT-fit score --- */
+  var quiz = document.getElementById("fit-checker");
+  var answers = {};   /* q -> {score, max, cat, med} */
   var result = document.getElementById("fit-result");
-  document.querySelectorAll("#fit-checker .q").forEach(function(q){
-    q.querySelectorAll("button").forEach(function(btn){
+  var submitBtn = document.getElementById("quiz-submit");
+  var resetBtn = document.getElementById("quiz-reset");
+  var questions = quiz.querySelectorAll(".q");
+  questions.forEach(function(q){
+    var btns = q.querySelectorAll("button");
+    var max = 0;
+    btns.forEach(function(b){ max = Math.max(max, +b.getAttribute("data-score")); });
+    btns.forEach(function(btn){
       btn.addEventListener("click", function(){
-        q.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+        btns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
         btn.setAttribute("aria-pressed","true");
-        answers[q.getAttribute("data-q")] = btn.getAttribute("data-v");
-        renderFit();
+        answers[q.getAttribute("data-q")] = {
+          score: +btn.getAttribute("data-score"), max: max,
+          cat: q.getAttribute("data-cat"), med: btn.getAttribute("data-med") === "1"
+        };
+        updateProgress();
+        result.classList.remove("show");
+        resetBtn.hidden = true;
       });
     });
   });
-  function renderFit(){
-    if(!answers.lang || !answers.goal || !answers.essay) return;
-    var html;
-    if(answers.goal === "med"){
-      html = "<b>הכיוון: פסיכומטרי.</b> לרפואה ולרפואת שיניים בתל אביב ובעברית SAT לא מתקבל, אז אין טעם להתלבט — אלא אם אתם שוקלים גם לימודי רפואה בחו״ל, ואז SAT חוזר לתמונה.";
-    } else {
-      var sat = 0, psy = 0;
-      [answers.lang, answers.goal, answers.essay].forEach(function(v){
-        if(v === "sat") sat++; else psy++;
-      });
-      if(sat >= 2){
-        html = "<b>הכיוון: SAT.</b> החוזקות והמטרות שלכם מתאימות לבחינה באנגלית, בלי חיבור ועם מחשבון. הצעד הבא: מבחן אבחון אחד ב־Bluebook כדי לראות מאיפה מתחילים — ולקרוא את פרק 2 כדי לוודא שהמוסד שלכם מקבל את הציון.";
-      } else {
-        html = "<b>הכיוון: פסיכומטרי.</b> לפי התשובות, העברית והחיבור הם חוזקות שלכם והיעד הוא ישראל בלבד. אם בכל זאת תרצו להשאיר פתח לחו״ל, אפשר לגשת ל־SAT בנוסף — בחלק מהמוסדות נספר הגבוה מבין השניים.";
-      }
-    }
-    result.innerHTML = html;
-    result.classList.add("show");
+  function updateProgress(){
+    var done = Object.keys(answers).length;
+    document.getElementById("quiz-count").textContent = "עניתם על " + done + " מתוך " + questions.length;
+    document.getElementById("quiz-bar").style.width = (done / questions.length * 100) + "%";
+    submitBtn.disabled = done < questions.length;
+    submitBtn.textContent = done < questions.length
+      ? "עוד " + (questions.length - done) + " שאלות לציון הסופי"
+      : "חשבו את ציון ההתאמה שלי";
   }
+  submitBtn.addEventListener("click", function(){
+    var total = 0, maxTotal = 0, med = false;
+    var cats = { lang:{s:0,m:0}, goal:{s:0,m:0}, style:{s:0,m:0} };
+    Object.keys(answers).forEach(function(k){
+      var a = answers[k];
+      total += a.score; maxTotal += a.max;
+      cats[a.cat].s += a.score; cats[a.cat].m += a.max;
+      if(a.med) med = true;
+    });
+    var pct = Math.round(total / maxTotal * 100);
+    var verdict, explain, next;
+    if(pct >= 70){
+      verdict = "SAT, ובביטחון";
+      explain = "האנגלית, היעד וסגנון הבחינה שלכם כולם מצביעים לאותו כיוון. הפסיכומטרי כנראה יבזבז את החוזקות שלכם — במיוחד אם חיבור בעברית הוא לא הצד החזק.";
+      next = "הצעד הבא: מבחן אבחון אחד ב־Bluebook, ואז לבדוק בפרק 2 שהמוסד שלכם מקבל את הציון ואיך הוא ממיר אותו.";
+    } else if(pct >= 55){
+      verdict = "נוטה ל־SAT";
+      explain = "רוב התשובות מצביעות על SAT, אבל יש נקודה או שתיים ששווה לבדוק לפני שמחליטים — הפירוט למטה מראה איפה בדיוק.";
+      next = "הצעד הבא: מבחן אבחון ב־Bluebook. אם הציון קרוב ליעד שלכם, ההחלטה קלה. אם לא — תמיד אפשר לגשת גם לפסיכומטרי, ובחלק מהמוסדות נספר הגבוה מבין השניים.";
+    } else if(pct >= 45){
+      verdict = "גבולי — ההחלטה תלויה באבחון";
+      explain = "יש לכם חוזקות לשתי הבחינות. במצב כזה לא מנחשים: עושים מבחן אבחון אחד ב־Bluebook ומשווים אותו למה שאתם מצפים מעצמכם בפסיכומטרי.";
+      next = "הצעד הבא: אבחון SAT מלא בתנאי בחינה, ואז לחזור לכאן עם הציון ביד ולקרוא את פרק 4 על כמה זמן למידה זה אומר.";
+    } else if(pct >= 30){
+      verdict = "נוטה לפסיכומטרי";
+      explain = "העברית והיעד שלכם משחקים לטובת הפסיכומטרי. SAT עדיין אפשרי, אבל הוא ידרוש מכם לבנות אנגלית אקדמית במקום לנצל את מה שכבר חזק אצלכם.";
+      next = "הצעד הבא: אם בכל זאת חשוב לכם להשאיר פתח לחו״ל, שקלו SAT בנוסף לפסיכומטרי — לא במקומו. אחרת, לכו על המסלול המוכר.";
+    } else {
+      verdict = "פסיכומטרי, ובביטחון";
+      explain = "לפי התשובות, SAT ילחם בחוזקות שלכם במקום לנצל אותן: האנגלית, היעד או סגנון הבחינה — כולם מצביעים על הפסיכומטרי.";
+      next = "הצעד הבא: להתמקד בפסיכומטרי. אם היעד ישתנה בעתיד לכיוון חו״ל, האתר הזה עדיין כאן.";
+    }
+    function bd(cat, title, note){
+      var p = Math.round(cats[cat].s / cats[cat].m * 100);
+      return '<div class="bd"><b>' + title + ' <span>' + p + '</span></b>' +
+        '<div class="bd-bar"><i style="width:' + p + '%"></i></div><p>' + note + '</p></div>';
+    }
+    result.innerHTML =
+      '<div class="score-top"><div class="score-big">' + pct + '<small> / 100</small></div>' +
+      '<div><div class="score-verdict">' + verdict + '</div>' +
+      '<div style="color:var(--muted); font-weight:700">ציון ההתאמה שלכם ל־SAT על פני פסיכומטרי</div></div></div>' +
+      '<div class="score-meter" aria-hidden="true"><i style="left:' + pct + '%"></i></div>' +
+      '<div class="meter-labels"><span>פסיכומטרי</span><span>גבולי</span><span>SAT</span></div>' +
+      '<p>' + explain + '</p>' +
+      '<div class="breakdown">' +
+        bd("lang", "שפה ואנגלית", "קריאה, אוצר מילים ודקדוק באנגלית מול עברית — הלב של ההחלטה.") +
+        bd("goal", "יעד וגמישות", "לאן אתם מכוונים, וכמה חשוב להשאיר פתח לחו״ל ולניסיונות נוספים.") +
+        bd("style", "סגנון בחינה", "חיבור, מתמטיקה עם מחשבון, ובחינה דיגיטלית קצרה מול חוברת מודפסת.") +
+      '</div>' +
+      (med ? '<div class="score-warn">שימו לב: לרפואה ולרפואת שיניים בתל אביב ובעברית SAT לא מתקבל — שם חובה פסיכומטרי, בלי קשר לציון כאן. אם אתם שוקלים גם לימודי רפואה בחו״ל, SAT חוזר לתמונה.</div>' : '') +
+      '<p class="score-next">' + next + '</p>';
+    result.classList.add("show");
+    resetBtn.hidden = false;
+    result.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+  resetBtn.addEventListener("click", function(){
+    answers = {};
+    quiz.querySelectorAll('.q button').forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    result.classList.remove("show");
+    result.innerHTML = "";
+    resetBtn.hidden = true;
+    updateProgress();
+    quiz.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  updateProgress();
 
   /* --- conversion calculator --- */
   var rw = document.getElementById("rw"), math = document.getElementById("math");
