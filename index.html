@@ -124,6 +124,36 @@ tbody th{font-weight:800; white-space:nowrap; color:var(--muted)}
 tbody tr:hover{background:#f7fbff}
 tr:last-child th,tr:last-child td{border-bottom:none}
 td .sat{font-weight:800; color:var(--blue)}
+/* category 1 comparison: SAT column wider, larger and centred; meaning column last */
+table.compare{table-layout:fixed}
+table.compare .col-label{width:13%}
+table.compare .col-sat{width:32%}
+table.compare .col-psych{width:25%}
+table.compare .col-meaning{width:30%}
+table.compare thead th.sat-head{font-size:1.75rem; text-align:center; padding:16px 18px}
+table.compare td.sat-cell{
+  text-align:center; vertical-align:middle; font-size:1.1rem; line-height:1.55;
+  background:#eef6fd;
+}
+table.compare td.meaning-cell{font-weight:600; color:var(--ink)}
+@media (max-width:820px){
+  table.compare,table.compare tbody,table.compare tr,table.compare th,table.compare td{display:block; width:auto}
+  table.compare thead{display:none}
+  table.compare tbody tr{padding:14px 0 16px; border-bottom:1px solid var(--line)}
+  table.compare tbody tr:last-child{border-bottom:none}
+  table.compare tbody th{white-space:normal; color:var(--ink); font-size:1.15rem; padding:0 16px 8px; border-bottom:none}
+  table.compare td{padding:7px 16px; border-bottom:none}
+  table.compare td::before{
+    content:attr(data-label); display:block; font-size:.82rem; font-weight:800;
+    letter-spacing:.06em; color:var(--muted); margin-bottom:2px;
+  }
+  table.compare td.sat-cell{
+    margin:4px 12px 8px; padding:14px 16px; border-radius:var(--radius); font-size:1.15rem;
+  }
+  table.compare td.sat-cell::before{color:var(--blue); font-size:.95rem; letter-spacing:.1em}
+  table.compare td.meaning-cell{margin:8px 12px 0; padding:12px 16px; border-radius:var(--radius); background:#fff7e0}
+  table.compare td.meaning-cell::before{color:#7a5200}
+}
 
 /* interactive panels */
 .panel{background:#ffffff; border:1px solid var(--line); border-top:4px solid var(--royal); border-radius:var(--radius); padding:28px}
@@ -571,23 +601,24 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     <div class="sec-num">1</div>
     <div>
       <h2>למה SAT על פסיכומטרי?</h2>
-      <p>אין בחינה אחת ש״קלה יותר״ לכולם. השאלה היא איזו בחינה משחקת לחוזקות שלכם: באיזו שפה אתם קוראים מהר יותר, האם חיבור בעברית הוא חוזקה או מכשול, והאם אתם רוצים להשאיר פתח גם ללימודים בחו״ל.</p>
+      <p>אין בחינה אחת ש״קלה יותר״ לכולם. השאלה היא איזו בחינה משחקת לחוזקות שלכם: האם חיבור בעברית הוא חוזקה או מכשול, והאם אתם רוצים להשאיר פתח גם ללימודים בחו״ל.</p>
     </div>
   </div>
 
   <div class="table-wrap">
-    <table>
-      <thead><tr><th></th><th>SAT</th><th>פסיכומטרי (המתכונת החדשה, מדצמבר 2026)</th></tr></thead>
+    <table class="compare">
+      <colgroup><col class="col-label"><col class="col-sat"><col class="col-psych"><col class="col-meaning"></colgroup>
+      <thead><tr><th></th><th class="sat-head">SAT</th><th>פסיכומטרי</th><th>משמעות</th></tr></thead>
       <tbody>
-        <tr><th>שפה</th><td><span class="sat">כולה באנגלית</span> — קריאה, כתיבה ומתמטיקה</td><td>עברית (או שפות נוספות), בלי פרק אנגלית</td></tr>
-        <tr><th>מבנה</th><td>2 חלקים: Reading and Writing ו־Math, כל אחד ב־2 מודולים</td><td>מטלת כתיבה + 5 פרקים: מילולי וכמותי (אחד ניסיוני)</td></tr>
-        <tr><th>זמן</th><td>שעתיים ו־14 דקות + הפסקה של 10 דקות</td><td>כ־2 שעות ו־10 דקות, בלי הפסקות</td></tr>
-        <tr><th>חיבור</th><td><span class="sat">אין חיבור</span> — רק שאלות בחירה ומעט שאלות פתוחות במתמטיקה</td><td>חיבור של 30 דקות, שווה 25% מהציון המילולי</td></tr>
-        <tr><th>מחשבון</th><td><span class="sat">יש</span> — מחשבון Desmos מובנה לכל חלק המתמטיקה</td><td>אין מחשבון</td></tr>
-        <tr><th>פורמט</th><td>דיגיטלי, באפליקציית Bluebook, ואדפטיבי: המודול השני מתאים את רמתו לביצועים בראשון</td><td>חוברת מודפסת וגיליון תשובות</td></tr>
-        <tr><th>סולם ציונים</th><td>400–1600 (200–800 לכל חלק)</td><td>200–800</td></tr>
-        <tr><th>מועדים</th><td>8 מועדים בשנה; בישראל נבחנים ביום ראשון</td><td>מספר מועדים בשנה בישראל בלבד</td></tr>
-        <tr><th>שימוש נוסף</th><td><span class="sat">מתקבל באוניברסיטאות בארץ ובעולם</span>, ובחלק מהמוסדות גם קובע רמת אנגלית</td><td>קבלה למוסדות בישראל; האנגלית נבחנת בנפרד באמירנ״ט</td></tr>
+        <tr><th>שפה</th><td class="sat-cell" data-label="SAT"><span class="sat">כולה באנגלית</span> — קריאה ומתמטיקה</td><td data-label="פסיכומטרי">עברית (או שפות נוספות), בלי פרק אנגלית</td><td class="meaning-cell" data-label="משמעות">אם האנגלית שלכם חזקה, ה־SAT מנצל אותה; אם העברית חזקה בהרבה, לפסיכומטרי יש יתרון טבעי.</td></tr>
+        <tr><th>מבנה</th><td class="sat-cell" data-label="SAT">2 חלקים: Reading and Writing ו־Math, כל אחד ב־2 מודולים</td><td data-label="פסיכומטרי">מטלת כתיבה + 5 פרקים: מילולי וכמותי (אחד ניסיוני)</td><td class="meaning-cell" data-label="משמעות">ה־SAT ממוקד בשני תחומים בלבד; בפסיכומטרי מתמודדים גם עם כתיבה וגם עם פרק ניסיוני שלא נספר בציון.</td></tr>
+        <tr><th>זמן</th><td class="sat-cell" data-label="SAT">שעתיים ו־14 דקות + הפסקה של 10 דקות</td><td data-label="פסיכומטרי">כ־2 שעות ו־10 דקות, בלי הפסקות</td><td class="meaning-cell" data-label="משמעות">משך הבחינה דומה, אבל ב־SAT יש הפסקה באמצע — לא צריך להחזיק ריכוז ברצף אחד ארוך.</td></tr>
+        <tr><th>חיבור</th><td class="sat-cell" data-label="SAT"><span class="sat">אין חיבור</span> — רק שאלות בחירה ומעט שאלות פתוחות במתמטיקה</td><td data-label="פסיכומטרי">חיבור של 30 דקות, שווה 25% מהציון המילולי</td><td class="meaning-cell" data-label="משמעות">מי שמתקשה לכתוב חיבור בעברית תחת לחץ זמן חוסך ב־SAT חלק משמעותי מהציון.</td></tr>
+        <tr><th>מחשבון</th><td class="sat-cell" data-label="SAT"><span class="sat">יש</span> — מחשבון Desmos מובנה לכל חלק המתמטיקה</td><td data-label="פסיכומטרי">אין מחשבון</td><td class="meaning-cell" data-label="משמעות">ב־SAT לא צריך לחשב הכול בראש — הדגש עובר להבנת השאלה ולדרך הפתרון.</td></tr>
+        <tr><th>פורמט</th><td class="sat-cell" data-label="SAT">דיגיטלי, באפליקציית Bluebook, ואדפטיבי: המודול השני מתאים את רמתו לביצועים בראשון</td><td data-label="פסיכומטרי">חוברת מודפסת וגיליון תשובות</td><td class="meaning-cell" data-label="משמעות">ב־SAT הבחינה מותאמת לרמה שלכם תוך כדי; בפסיכומטרי כולם מקבלים בדיוק את אותה חוברת.</td></tr>
+        <tr><th>סולם ציונים</th><td class="sat-cell" data-label="SAT">400–1600 (200–800 לכל חלק)</td><td data-label="פסיכומטרי">200–800</td><td class="meaning-cell" data-label="משמעות">אי אפשר להשוות את הציונים ישירות — בארץ ממירים את ציון ה־SAT לסולם הפסיכומטרי לפי נוסחת המוסד.</td></tr>
+        <tr><th>מועדים</th><td class="sat-cell" data-label="SAT">8 מועדים בשנה; בישראל נבחנים ביום ראשון</td><td data-label="פסיכומטרי">מספר מועדים בשנה בישראל בלבד</td><td class="meaning-cell" data-label="משמעות">ל־SAT יש יותר הזדמנויות לגשת ולשפר, ואפשר להיבחן גם מחוץ לישראל.</td></tr>
+        <tr><th>שימוש נוסף</th><td class="sat-cell" data-label="SAT"><span class="sat">מתקבל באוניברסיטאות בארץ ובעולם</span>, ובחלק מהמוסדות גם קובע רמת אנגלית</td><td data-label="פסיכומטרי">קבלה למוסדות בישראל; האנגלית נבחנת בנפרד באמירנ״ט</td><td class="meaning-cell" data-label="משמעות">ציון SAT אחד יכול לשרת קבלה גם בארץ וגם בחו״ל; הפסיכומטרי משרת רק את הארץ, והאנגלית נבחנת בנפרד.</td></tr>
       </tbody>
     </table>
   </div>
