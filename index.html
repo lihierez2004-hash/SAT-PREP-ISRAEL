@@ -282,8 +282,24 @@ select,input[type=number]{
 @media (max-width:820px){.score-top{grid-template-columns:1fr} .breakdown{grid-template-columns:1fr} .score-big{font-size:3.6rem}}
 
 /* prep tracks: math vs english */
+.prep-jump{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:26px}
+.prep-jump a{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  min-height:76px; padding:17px 28px; border-radius:999px;
+  color:#ffffff; text-decoration:none; font-size:clamp(1.18rem,2.4vw,1.5rem);
+  font-weight:800; line-height:1.25;
+  transition:filter .15s ease, box-shadow .15s ease;
+}
+.prep-jump a.eng{background:linear-gradient(110deg,var(--royal),#4a5fd9)}
+.prep-jump a.math{background:linear-gradient(110deg,#006b8f,var(--teal))}
+.prep-jump a:hover{filter:brightness(.9); box-shadow:0 8px 20px rgba(0,62,110,.2); text-decoration:underline; text-underline-offset:4px}
+.prep-jump a:active{filter:brightness(.82)}
+@media (max-width:700px){
+  .prep-jump{grid-template-columns:1fr; gap:12px; margin-bottom:22px}
+  .prep-jump a{min-height:64px; padding:15px 22px; font-size:1.22rem}
+}
 .prep-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start}
-.prep-track{background:#ffffff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+.prep-track{background:#ffffff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; scroll-margin-top:76px}
 .prep-head{padding:26px 26px 20px; color:#fff}
 .prep-head.eng{background:linear-gradient(110deg,var(--royal),#4a5fd9)}
 .prep-head.math{background:linear-gradient(110deg,#006b8f,var(--teal))}
@@ -925,6 +941,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       <p>ל־SAT יש שני חלקים, ולכל אחד מהם פרפ משלו: מה ללמוד, באיזה סדר, ואיפה — במקורות הרשמיים והחינמיים בלבד. התחילו מהחלק החלש יותר אצלכם לפי מבחן האבחון, אבל אל תזניחו את השני: בארץ, במשקל של המתמטיקה בהמרה, כל נקודה שם שווה יותר.</p>
     </div>
   </div>
+
+  <nav class="prep-jump" aria-label="מעבר למסלול הכנה">
+    <a class="eng" href="#prep-english" lang="en" dir="ltr">Reading and Writing Prep</a>
+    <a class="math" href="#prep-math" lang="en" dir="ltr">Math Prep</a>
+  </nav>
 
   <div class="prep-grid">
     <article class="prep-track" id="prep-english">
