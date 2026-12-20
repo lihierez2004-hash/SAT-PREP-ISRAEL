@@ -87,9 +87,6 @@ nav.cats a b{color:var(--blue); font-weight:800}
 
 /* ---------- sections: white / light-gray bands ---------- */
 main section{position:relative; padding:68px 0; scroll-margin-top:64px}
-main section:nth-child(even)::before{
-  content:""; position:absolute; inset:0 calc(50% - 50vw); background:var(--band); z-index:-1;
-}
 .sec-head{margin-bottom:32px}
 .sec-num{font-size:1rem; font-weight:800; letter-spacing:.14em; color:var(--blue); margin-bottom:14px}
 .sec-num::before{content:""; display:block; width:52px; height:3px; background:var(--ink); margin-bottom:12px}
@@ -376,10 +373,104 @@ footer a{color:#8fd8f8}
   main section{padding:46px 0}
   nav.cats a{font-size:.9rem; padding:6px 8px; min-height:46px}
 }
+
+/* ---------- separate pages: one category per page ---------- */
+html.routed .page{display:none}
+html.routed .page.active{display:block}
+main section.page-section{padding:42px 0 66px; scroll-margin-top:0}
+.back-link{display:inline-flex; align-items:center; gap:8px; margin-bottom:26px; text-decoration:none; font-weight:800}
+.back-link:hover{text-decoration:underline}
+
+/* top navigation */
+nav.cats .nav-wrap{display:flex; align-items:center; gap:4px 10px}
+nav.cats .home-link{flex:0 0 auto; font-weight:800; color:var(--deep)}
+nav.cats .nav-links{display:flex; flex-wrap:wrap; gap:2px 2px; margin-inline-start:auto}
+nav.cats .nav-links a{padding:8px 10px; font-size:.95rem}
+nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--deep)}
+.menu-btn{
+  display:none; margin-inline-start:auto; align-items:center; gap:9px;
+  min-height:48px; padding:8px 16px; border:1.5px solid var(--ink); border-radius:999px;
+  background:#ffffff; color:var(--ink); font-weight:800;
+}
+.menu-btn svg{flex:0 0 auto}
+@media (max-width:900px){
+  nav.cats .nav-wrap{flex-wrap:wrap; padding-top:4px; padding-bottom:4px}
+  .menu-btn{display:inline-flex}
+  nav.cats .nav-links{display:none; width:100%; margin:4px 0 8px; flex-direction:column; gap:0}
+  nav.cats .nav-links.open{display:flex}
+  nav.cats .nav-links a{min-height:50px; padding:10px 12px; font-size:1.02rem; border-bottom:1px solid var(--line)}
+  nav.cats .nav-links a[aria-current="page"]{background:var(--chip); border-bottom-color:var(--line)}
+  nav.cats .home-link{min-height:52px}
+}
+
+/* home: category index */
+.home-index{padding:58px 0 76px}
+.home-index h2{font-size:clamp(1.9rem,4vw,2.6rem)}
+.home-index .home-sub{color:var(--muted); font-size:1.08rem; margin-top:10px; max-width:44em}
+.cat-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:30px}
+.cat-card{
+  display:flex; flex-direction:column; background:#ffffff; color:var(--ink); text-decoration:none;
+  border:1px solid var(--line); border-top:4px solid var(--blue); border-radius:var(--radius); padding:24px 26px;
+}
+.cat-card:nth-child(2){border-top-color:var(--teal)}
+.cat-card:nth-child(3){border-top-color:var(--royal)}
+.cat-card:nth-child(4){border-top-color:var(--mint)}
+.cat-card:nth-child(5){border-top-color:var(--blue)}
+.cat-card:nth-child(6){border-top-color:var(--teal)}
+.cat-card:nth-child(7){border-top-color:var(--royal)}
+.cat-card:nth-child(8){border-top-color:#9a9a9a}
+.cat-card:hover{border-color:var(--blue); background:#f7fbff}
+.cat-card .cat-num{font-size:1rem; font-weight:800; letter-spacing:.12em; color:var(--blue); margin-bottom:8px}
+.cat-card h3{font-size:1.5rem; margin-bottom:8px}
+.cat-card p{color:var(--muted); font-weight:400}
+.cat-meta{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:auto; padding-top:18px}
+.cat-tag{font-size:.85rem; font-weight:800; color:var(--deep); background:var(--chip); border-radius:999px; padding:4px 14px}
+.cat-go{font-weight:800; color:var(--blue); white-space:nowrap}
+@media (max-width:760px){.cat-grid{grid-template-columns:1fr} .home-index{padding:42px 0 56px}}
+
+/* prev / next page navigation */
+.page-nav{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:52px; padding-top:28px; border-top:1px solid var(--line)}
+.page-nav a{
+  display:flex; flex-direction:column; gap:2px; text-decoration:none; color:var(--ink);
+  border:1px solid var(--line); border-radius:var(--radius); padding:16px 20px; background:#ffffff;
+}
+.page-nav a:hover{border-color:var(--blue); background:#f7fbff}
+.page-nav a small{color:var(--muted); font-weight:700; font-size:.88rem}
+.page-nav a b{font-size:1.12rem; line-height:1.35}
+.page-nav a.next{text-align:left}
+.page-nav a.next small,.page-nav a.next b{align-self:flex-end}
+@media (max-width:560px){.page-nav{grid-template-columns:1fr} .page-nav a.next{text-align:right} .page-nav a.next small,.page-nav a.next b{align-self:flex-start}}
+
+/* footer page links */
+.footer-nav{display:flex; flex-wrap:wrap; gap:10px 24px; margin-bottom:28px; padding-bottom:24px; border-bottom:1px solid #333333}
+.footer-nav a{text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 
+<nav class="cats" aria-label="עמודי המדריך">
+  <div class="wrap nav-wrap">
+    <a class="home-link" href="#home" data-nav="home">דף הבית</a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">
+      <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      תפריט הקטגוריות
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="#why" data-nav="why"><b>1</b> למה SAT</a>
+      <a href="#israel" data-nav="israel"><b>2</b> להגיש בארץ</a>
+      <a href="#structure" data-nav="structure"><b>3</b> מבנה ורקע</a>
+      <a href="#howlong" data-nav="howlong"><b>4</b> כמה זמן ללמוד</a>
+      <a href="#steps" data-nav="steps"><b>5</b> צעדים ראשונים</a>
+      <a href="#where" data-nav="where"><b>6</b> איפה ללמוד</a>
+      <a href="#dictionary" data-nav="dictionary"><b>7</b> מילון SAT</a>
+      <a href="#faq" data-nav="faq">שאלות נפוצות</a>
+    </div>
+  </div>
+</nav>
+
+
+<div class="page" data-page="home" id="home">
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -413,22 +504,69 @@ footer a{color:#8fd8f8}
   </div>
 </div>
 
-<nav class="cats" aria-label="קטגוריות המדריך">
-  <div class="wrap">
-    <a href="#why"><b>1</b> למה SAT על פסיכומטרי</a>
-    <a href="#israel"><b>2</b> להגיש SAT בארץ</a>
-    <a href="#structure"><b>3</b> מבנה הבחינה ורקע</a>
-    <a href="#howlong"><b>4</b> כמה זמן ללמוד מראש</a>
-    <a href="#steps"><b>5</b> צעדים ראשונים</a>
-    <a href="#where"><b>6</b> איפה ללמוד כל דבר</a>
-    <a href="#dictionary"><b>7</b> מילון SAT</a>
-  </div>
-</nav>
 
-<main class="wrap">
+
+<main class="wrap home-index">
+  <h2>בחרו קטגוריה</h2>
+  <p class="home-sub">כל קטגוריה היא עמוד נפרד, עם כל המידע והכלים שלה. אפשר להתחיל מההתחלה ולעבור לפי הסדר, או לקפוץ ישר למה שמעניין אתכם עכשיו.</p>
+  <div class="cat-grid">
+    <a class="cat-card" href="#why">
+      <span class="cat-num">קטגוריה 1</span>
+      <h3>למה SAT על פסיכומטרי?</h3>
+      <p>טבלת השוואה מלאה בין שתי הבחינות, למי כל אחת מתאימה, ושאלון התאמה שנותן ציון מ־0 עד 100.</p>
+      <span class="cat-meta"><span class="cat-tag">כולל שאלון התאמה</span><span class="cat-go">לעמוד ←</span></span>
+    </a>
+    <a class="cat-card" href="#israel">
+      <span class="cat-num">קטגוריה 2</span>
+      <h3>למה אפשר להגיש SAT בארץ?</h3>
+      <p>אילו אוניברסיטאות בישראל מקבלות SAT, איך כל אחת ממירה את הציון, ומחשבון המרה אינטראקטיבי.</p>
+      <span class="cat-meta"><span class="cat-tag">כולל מחשבון המרה</span><span class="cat-go">לעמוד ←</span></span>
+    </a>
+    <a class="cat-card" href="#structure">
+      <span class="cat-num">קטגוריה 3</span>
+      <h3>מבנה הבחינה ורקע</h3>
+      <p>ארבעה מודולים, שני חלקים, בחינה דיגיטלית ואדפטיבית — איך ה־SAT בנוי, איך מחשבים ציון ואילו כלים יש בבחינה.</p>
+      <span class="cat-meta"><span class="cat-tag">98 שאלות · 2:14 שעות</span><span class="cat-go">לעמוד ←</span></span>
+    </a>
+    <a class="cat-card" href="#howlong">
+      <span class="cat-num">קטגוריה 4</span>
+      <h3>כמה זמן מומלץ ללמוד מראש?</h3>
+      <p>מסלולי זמן לפי הפער בין הציון הנוכחי ליעד, ומתכנן למידה אישי שמעריך כמה שבועות תצטרכו.</p>
+      <span class="cat-meta"><span class="cat-tag">כולל מתכנן למידה</span><span class="cat-go">לעמוד ←</span></span>
+    </a>
+    <a class="cat-card" href="#steps">
+      <span class="cat-num">קטגוריה 5</span>
+      <h3>צעדים ראשונים להתחלת הלמידה</h3>
+      <p>מהגדרת היעד ומבחן האבחון, דרך ההרשמה למועד ומחברת הטעויות, ועד הסימולציה השבועית — בסדר הנכון.</p>
+      <span class="cat-meta"><span class="cat-tag">7 צעדים</span><span class="cat-go">לעמוד ←</span></span>
+    </a>
+    <a class="cat-card" href="#where">
+      <span class="cat-num">קטגוריה 6</span>
+      <h3>איפה ללמוד כל דבר</h3>
+      <p>פרפ אנגלית ופרפ מתמטיקה בנפרד: מה ללמוד, באיזה סדר, ובאילו מקורות רשמיים וחינמיים.</p>
+      <span class="cat-meta"><span class="cat-tag">הכול חינם</span><span class="cat-go">לעמוד ←</span></span>
+    </a>
+    <a class="cat-card" href="#dictionary">
+      <span class="cat-num">קטגוריה 7</span>
+      <h3>מילון SAT</h3>
+      <p>המילים שחוזרות בבחינה, לרידינג ולמתמטיקה, עם תרגום לעברית, חיפוש, סינון ומצב בחינה עצמית.</p>
+      <span class="cat-meta"><span class="cat-tag">102 מילים</span><span class="cat-go">לעמוד ←</span></span>
+    </a>
+    <a class="cat-card" href="#faq">
+      <span class="cat-num">בנוסף</span>
+      <h3>שאלות נפוצות</h3>
+      <p>מתי נבחנים בישראל, כמה פעמים אפשר לגשת, האם יש פטור מאנגלית ומה מביאים ביום הבחינה.</p>
+      <span class="cat-meta"><span class="cat-tag">5 שאלות</span><span class="cat-go">לעמוד ←</span></span>
+    </a>
+  </div>
+</main>
+</div>
+
+<main class="wrap pages">
 
 <!-- 1 -->
-<section id="why">
+<section id="why" class="page page-section" data-page="why">
+  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
   <div class="sec-head">
     <div class="sec-num">1</div>
     <div>
@@ -570,7 +708,8 @@ footer a{color:#8fd8f8}
 </section>
 
 <!-- 2 -->
-<section id="israel">
+<section id="israel" class="page page-section" data-page="israel">
+  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
   <div class="sec-head">
     <div class="sec-num">2</div>
     <div>
@@ -631,7 +770,8 @@ footer a{color:#8fd8f8}
 </section>
 
 <!-- 3 -->
-<section id="structure">
+<section id="structure" class="page page-section" data-page="structure">
+  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
   <div class="sec-head">
     <div class="sec-num">3</div>
     <div>
@@ -691,7 +831,8 @@ footer a{color:#8fd8f8}
 </section>
 
 <!-- 4 -->
-<section id="howlong">
+<section id="howlong" class="page page-section" data-page="howlong">
+  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
   <div class="sec-head">
     <div class="sec-num">4</div>
     <div>
@@ -746,7 +887,8 @@ footer a{color:#8fd8f8}
 </section>
 
 <!-- 5 -->
-<section id="steps">
+<section id="steps" class="page page-section" data-page="steps">
+  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
   <div class="sec-head">
     <div class="sec-num">5</div>
     <div>
@@ -788,7 +930,8 @@ footer a{color:#8fd8f8}
 </section>
 
 <!-- 6 -->
-<section id="where">
+<section id="where" class="page page-section" data-page="where">
+  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
   <div class="sec-head">
     <div class="sec-num">6</div>
     <div>
@@ -891,7 +1034,8 @@ footer a{color:#8fd8f8}
 
 
 <!-- 7 -->
-<section id="dictionary" class="dict">
+<section id="dictionary" class="page page-section dict" data-page="dictionary">
+  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
   <div class="sec-head">
     <div class="sec-num">7</div>
     <div>
@@ -1039,7 +1183,8 @@ footer a{color:#8fd8f8}
 </section>
 
 <!-- FAQ -->
-<section id="faq">
+<section id="faq" class="page page-section" data-page="faq">
+  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
   <div class="sec-head">
     <div class="sec-num" aria-hidden="true">?</div>
     <div><h2>שאלות נפוצות</h2></div>
@@ -1070,6 +1215,17 @@ footer a{color:#8fd8f8}
 
 <footer>
   <div class="wrap">
+    <nav class="footer-nav" aria-label="עמודי המדריך">
+      <a href="#home">דף הבית</a>
+      <a href="#why">1 · למה SAT על פסיכומטרי</a>
+      <a href="#israel">2 · להגיש SAT בארץ</a>
+      <a href="#structure">3 · מבנה הבחינה ורקע</a>
+      <a href="#howlong">4 · כמה זמן ללמוד מראש</a>
+      <a href="#steps">5 · צעדים ראשונים</a>
+      <a href="#where">6 · איפה ללמוד כל דבר</a>
+      <a href="#dictionary">7 · מילון SAT</a>
+      <a href="#faq">שאלות נפוצות</a>
+    </nav>
     <p>המידע באתר נבדק בדצמבר 2026 מול מקורות רשמיים ומדריכים עדכניים. מדיניות קבלה, נוסחאות המרה ומועדי בחינה משתנים — לפני החלטה, בדקו באתר המוסד ובאתר College Board.</p>
     <ul>
       <li><a href="https://satsuite.collegeboard.org/practice/khan-academy" target="_blank" rel="noopener">College Board — תרגול רשמי ב־Khan Academy</a></li>
@@ -1132,7 +1288,7 @@ footer a{color:#8fd8f8}
     if(pct >= 70){
       verdict = "SAT, ובביטחון";
       explain = "האנגלית, היעד וסגנון הבחינה שלכם כולם מצביעים לאותו כיוון. הפסיכומטרי כנראה יבזבז את החוזקות שלכם — במיוחד אם חיבור בעברית הוא לא הצד החזק.";
-      next = "הצעד הבא: מבחן אבחון אחד ב־Bluebook, ואז לבדוק בפרק 2 שהמוסד שלכם מקבל את הציון ואיך הוא ממיר אותו.";
+      next = "הצעד הבא: מבחן אבחון אחד ב־Bluebook, ואז לבדוק בעמוד 2 (להגיש SAT בארץ) שהמוסד שלכם מקבל את הציון ואיך הוא ממיר אותו.";
     } else if(pct >= 55){
       verdict = "נוטה ל־SAT";
       explain = "רוב התשובות מצביעות על SAT, אבל יש נקודה או שתיים ששווה לבדוק לפני שמחליטים — הפירוט למטה מראה איפה בדיוק.";
@@ -1140,7 +1296,7 @@ footer a{color:#8fd8f8}
     } else if(pct >= 45){
       verdict = "גבולי — ההחלטה תלויה באבחון";
       explain = "יש לכם חוזקות לשתי הבחינות. במצב כזה לא מנחשים: עושים מבחן אבחון אחד ב־Bluebook ומשווים אותו למה שאתם מצפים מעצמכם בפסיכומטרי.";
-      next = "הצעד הבא: אבחון SAT מלא בתנאי בחינה, ואז לחזור לכאן עם הציון ביד ולקרוא את פרק 4 על כמה זמן למידה זה אומר.";
+      next = "הצעד הבא: אבחון SAT מלא בתנאי בחינה, ואז לחזור לכאן עם הציון ביד ולקרוא את עמוד 4 על כמה זמן למידה זה אומר.";
     } else if(pct >= 30){
       verdict = "נוטה לפסיכומטרי";
       explain = "העברית והיעד שלכם משחקים לטובת הפסיכומטרי. SAT עדיין אפשרי, אבל הוא ידרוש מכם לבנות אנגלית אקדמית במקום לנצל את מה שכבר חזק אצלכם.";
@@ -1275,6 +1431,93 @@ footer a{color:#8fd8f8}
     });
     renderDict();
   }
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var ORDER = [
+    {id:"home",       title:"המדריך המלא לניגש הישראלי ל-SAT"},
+    {id:"why",        title:"למה SAT על פסיכומטרי?"},
+    {id:"israel",     title:"למה אפשר להגיש SAT בארץ?"},
+    {id:"structure",  title:"מבנה הבחינה ורקע"},
+    {id:"howlong",    title:"כמה זמן מומלץ ללמוד מראש?"},
+    {id:"steps",      title:"צעדים ראשונים להתחלת הלמידה"},
+    {id:"where",      title:"איפה ללמוד כל דבר"},
+    {id:"dictionary", title:"מילון SAT"},
+    {id:"faq",        title:"שאלות נפוצות"}
+  ];
+  /* old in-page anchors still land on the right page */
+  var ALIASES = {"fit-checker":"why", "prep-english":"where", "prep-math":"where", "dictionary-pdf":"dictionary"};
+  var pageEls = {};
+  ORDER.forEach(function(p){ pageEls[p.id] = document.querySelector('[data-page="' + p.id + '"]'); });
+  var navLinks = document.querySelectorAll("[data-nav]");
+  var menuBtn = document.getElementById("menu-btn");
+  var navBox = document.getElementById("nav-links");
+
+  function closeMenu(){
+    navBox.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  }
+  menuBtn.addEventListener("click", function(){
+    var open = navBox.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeMenu(); });
+
+  /* prev / next links at the foot of every category page */
+  ORDER.forEach(function(p, i){
+    if(p.id === "home" || !pageEls[p.id]) return;
+    var prev = ORDER[i - 1], next = ORDER[i + 1];
+    var nav = document.createElement("nav");
+    nav.className = "page-nav";
+    nav.setAttribute("aria-label", "מעבר בין עמודי המדריך");
+    var html = '<a class="prev" href="#' + prev.id + '"><small>→ ' +
+      (prev.id === "home" ? "חזרה" : "העמוד הקודם") + '</small><b>' +
+      (prev.id === "home" ? "כל הקטגוריות" : prev.title) + '</b></a>';
+    if(next){
+      html += '<a class="next" href="#' + next.id + '"><small>העמוד הבא ←</small><b>' + next.title + '</b></a>';
+    } else {
+      html += '<a class="next" href="#home"><small>סיימתם? ←</small><b>חזרה לכל הקטגוריות</b></a>';
+    }
+    nav.innerHTML = html;
+    pageEls[p.id].appendChild(nav);
+  });
+
+  var current = null;
+  function show(id, targetId, focusHeading){
+    if(!pageEls[id]) id = "home";
+    ORDER.forEach(function(p){ if(pageEls[p.id]) pageEls[p.id].classList.toggle("active", p.id === id); });
+    navLinks.forEach(function(a){
+      if(a.getAttribute("data-nav") === id) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    var entry = ORDER.filter(function(p){ return p.id === id; })[0];
+    document.title = id === "home" ? entry.title : entry.title + " | המדריך המלא לניגש הישראלי ל-SAT";
+    closeMenu();
+    var changed = current !== id;
+    current = id;
+    var target = targetId ? document.getElementById(targetId) : null;
+    if(target && targetId !== id){
+      target.scrollIntoView({block:"start"});
+    } else if(changed){
+      window.scrollTo(0, 0);
+    }
+    if(focusHeading && changed){
+      var h = pageEls[id].querySelector("h1, h2");
+      if(h){ h.setAttribute("tabindex", "-1"); h.focus({preventScroll:true}); }
+    }
+  }
+  function route(focusHeading){
+    var hash = (location.hash || "").replace(/^#/, "");
+    if(pageEls[hash]) show(hash, null, focusHeading);
+    else if(ALIASES[hash]) show(ALIASES[hash], hash, false);
+    else show("home", null, focusHeading);
+  }
+  document.documentElement.classList.add("routed");
+  route(false);
+  window.addEventListener("hashchange", function(){ route(true); });
 })();
 </script>
 </body>
