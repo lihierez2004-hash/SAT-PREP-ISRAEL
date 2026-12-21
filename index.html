@@ -185,11 +185,10 @@ select,input[type=number]{
 .conv-out .stat{background:var(--band); border-radius:4px; padding:14px 8px}
 .conv-out .stat b{font-size:2rem; color:var(--royal)}
 
-/* universities: top-rule link cards */
+/* universities: top-rule cards */
 .uni-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px 36px}
 .uni{border-top:4px solid var(--ink); padding:18px 2px 0}
 .uni h3{font-size:1.45rem}
-.uni h3::after{content:"←"; float:left; font-weight:400; color:var(--ink)}
 .uni .tag{
   display:inline-block; margin:8px 0 8px; font-size:.85rem; font-weight:800;
   letter-spacing:.08em; color:var(--blue);
@@ -554,7 +553,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </button>
     <div class="nav-links" id="nav-links">
       <a href="#why" data-nav="why"><b>1</b> מתי SAT</a>
-      <a href="#israel" data-nav="israel"><b>2</b> להגיש בארץ</a>
+      <a href="#israel" data-nav="israel"><b>2</b> איפה מקבלים SAT</a>
       <a href="#structure" data-nav="structure"><b>3</b> מבנה ורקע</a>
       <a href="#howlong" data-nav="howlong"><b>4</b> כמה זמן ללמוד</a>
       <a href="#steps" data-nav="steps"><b>5</b> צעדים ראשונים</a>
@@ -606,7 +605,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   <p class="home-sub">כל בועה מובילה לעמוד נפרד. אפשר להתחיל מההתחלה ולעבור לפי הסדר, או לקפוץ ישר למה שמעניין אתכם עכשיו.</p>
   <div class="cat-bubbles">
     <a class="cat-bubble" href="#why">מתי SAT על פסיכומטרי?</a>
-    <a class="cat-bubble" href="#israel">למה אפשר להגיש SAT בארץ?</a>
+    <a class="cat-bubble" href="#israel">איפה מקבלים SAT</a>
     <a class="cat-bubble" href="#structure">מבנה הבחינה ורקע</a>
     <a class="cat-bubble" href="#howlong">כמה זמן מומלץ ללמוד מראש?</a>
     <a class="cat-bubble" href="#steps">צעדים ראשונים להתחלת הלמידה</a>
@@ -770,7 +769,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   <div class="sec-head">
     <div class="sec-num">2</div>
     <div>
-      <h2>למה אפשר להגיש SAT בארץ?</h2>
+      <h2>איפה מקבלים SAT</h2>
       <p>כי אוניברסיטאות בישראל מכירות ב־SAT כתחליף לפסיכומטרי וממירות את הציון לסולם הפסיכומטרי (200–800), ואז משקללות אותו עם הבגרות כמו כל ציון אחר. אין טבלת המרה ארצית אחת — כל מוסד ממיר בדרך שלו, ולכן אותו ציון SAT יכול להיות שווה קצת אחרת בכל מקום.</p>
     </div>
   </div>
@@ -1441,7 +1440,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     <nav class="footer-nav" aria-label="עמודי המדריך">
       <a href="#home">דף הבית</a>
       <a href="#why">1 · מתי SAT על פסיכומטרי</a>
-      <a href="#israel">2 · להגיש SAT בארץ</a>
+      <a href="#israel">2 · איפה מקבלים SAT</a>
       <a href="#structure">3 · מבנה הבחינה ורקע</a>
       <a href="#howlong">4 · כמה זמן ללמוד מראש</a>
       <a href="#steps">5 · צעדים ראשונים</a>
@@ -1511,7 +1510,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     if(pct >= 70){
       verdict = "SAT, ובביטחון";
       explain = "האנגלית, היעד וסגנון הבחינה שלכם כולם מצביעים לאותו כיוון. הפסיכומטרי כנראה יבזבז את החוזקות שלכם — במיוחד אם חיבור בעברית הוא לא הצד החזק.";
-      next = "הצעד הבא: מבחן אבחון אחד ב־Bluebook, ואז לבדוק בעמוד 2 (להגיש SAT בארץ) שהמוסד שלכם מקבל את הציון ואיך הוא ממיר אותו.";
+      next = "הצעד הבא: מבחן אבחון אחד ב־Bluebook, ואז לבדוק בעמוד 2 (איפה מקבלים SAT) שהמוסד שלכם מקבל את הציון ואיך הוא ממיר אותו.";
     } else if(pct >= 55){
       verdict = "נוטה ל־SAT";
       explain = "רוב התשובות מצביעות על SAT, אבל יש נקודה או שתיים ששווה לבדוק לפני שמחליטים — הפירוט למטה מראה איפה בדיוק.";
@@ -1663,7 +1662,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   var ORDER = [
     {id:"home",       title:"המדריך המלא לניגש הישראלי ל-SAT"},
     {id:"why",        title:"מתי SAT על פסיכומטרי?"},
-    {id:"israel",     title:"למה אפשר להגיש SAT בארץ?"},
+    {id:"israel",     title:"איפה מקבלים SAT"},
     {id:"structure",  title:"מבנה הבחינה ורקע"},
     {id:"howlong",    title:"כמה זמן מומלץ ללמוד מראש?"},
     {id:"steps",      title:"צעדים ראשונים להתחלת הלמידה"},
