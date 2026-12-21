@@ -421,6 +421,53 @@ select,input[type=number]{
   }
 }
 
+
+/* topic sections with drawn icons (prep pages, tools page, first steps) */
+.tools-jump{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  min-height:66px; padding:15px 28px; margin-bottom:18px; border-radius:999px;
+  border:2px solid var(--amber); background:#fff7e0; color:#6b4700;
+  text-decoration:none; font-size:clamp(1.18rem,2.4vw,1.5rem); font-weight:800; line-height:1.25;
+  transition:background .15s ease, color .15s ease;
+}
+.tools-jump:hover{background:var(--amber); color:#ffffff; text-decoration:underline; text-underline-offset:4px}
+.topic{padding:24px 0 6px; border-top:1px solid var(--line); margin-top:8px}
+.topic:first-of-type{border-top:none; padding-top:6px}
+.topic-head{display:flex; align-items:center; gap:14px; margin-bottom:12px}
+.topic-icon{
+  flex:0 0 auto; width:52px; height:52px; border-radius:14px;
+  display:grid; place-items:center; background:var(--chip); color:var(--deep);
+}
+.topic-icon.amber{background:#fff1cf; color:#7a5200}
+.topic-icon.teal{background:#e0f2fa; color:#006b8f}
+.topic-icon svg{width:30px; height:30px}
+.prep-body .topic-head h4, .topic-head h4{margin:0; font-size:1.38rem; line-height:1.3}
+.topic p{color:var(--muted); max-width:52em}
+.topic p+p{margin-top:10px}
+.topic p b{color:var(--ink)}
+.topic-link{
+  display:inline-flex; align-items:center; gap:8px; min-height:48px;
+  margin-top:16px; padding:10px 24px; border-radius:999px;
+  border:2px solid var(--blue); color:var(--deep); text-decoration:none; font-weight:800;
+  transition:background .15s ease, color .15s ease;
+}
+.topic-link:hover{background:var(--blue); color:#ffffff}
+.topic-links{display:flex; flex-wrap:wrap; gap:12px}
+.formula-grid{display:grid; grid-template-columns:1fr 300px; gap:26px; align-items:start}
+.formula-art{width:100%; max-width:300px; height:auto; justify-self:center}
+@media (max-width:700px){.formula-grid{grid-template-columns:1fr} .formula-art{max-width:260px}}
+.tool-cards{display:grid; gap:20px}
+.tool-cards .topic{border:1px solid var(--line); border-radius:var(--radius); background:#ffffff; padding:26px; margin-top:0}
+.step-cards{display:grid; gap:20px}
+.step-cards .topic{border:1px solid var(--line); border-radius:var(--radius); background:#ffffff; padding:26px; margin-top:0}
+.topic ol{margin:12px 0 0; padding-inline-start:22px; display:grid; gap:10px; color:var(--muted); max-width:52em}
+.topic ol li::marker{color:var(--blue); font-weight:800}
+@media (max-width:560px){
+  .tool-cards .topic,.step-cards .topic{padding:20px 18px}
+  .topic-icon{width:46px; height:46px}
+  .topic-head h4{font-size:1.24rem}
+}
+
 /* dictionary */
 .dict-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
 .dict-search{flex:1 1 260px;min-height:52px;border:1.5px solid #9a9a9a;border-radius:999px;padding:10px 20px;background:#fff;color:var(--ink)}
@@ -603,7 +650,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   <div class="wrap hero-grid">
     <div>
       <h1>המדריך המלא לניגש הישראלי ל-<span class="accent">SAT</span></h1>
-      <p class="lede">מדריך בעברית לישראלים ששוקלים לגשת ל־SAT כחלופה לפסיכומטרי — כדי להתקבל לאוניברסיטאות השונות בארץ, או ללמוד בחו״ל. מה ההבדל בין SAT לפסיכומטרי, איפה זה מתקבל, איך הבחינה בנויה וכמה זמן צריך ללמוד — כאן תמצאו את התשובות לשאלות שלכם.</p>
+      <p class="lede">מדריך בעברית לישראלים ששוקלים לגשת ל־SAT כחלופה לפסיכומטרי — כדי להתקבל לאוניברסיטאות השונות בארץ, או ללמוד בחו״ל. מה ההבדל בין SAT לפסיכומטרי, איפה זה מתקבל, איך הבחינה בנויה וכמה זמן צריך ללמוד — כאן תמצאו את התשובות לשאלות שלכם. <strong>SAT לא מיועד רק לדוברי אנגלית שפת אם — כל אחד עם השקעה ונכונות יכול ללמוד, לא להירתע!</strong></p>
       <div class="hero-cta">
         <a class="btn" href="#why">השוואה בין SAT לפסיכומטרי</a>
         <a class="btn ghost" href="#where">מקורות מידע שאהבנו</a>
@@ -705,14 +752,32 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
   <div class="panel" style="margin-top:18px" id="fit-checker">
     <h3>שאלון ההתאמה: SAT או פסיכומטרי?</h3>
-    <p class="sub">שמונה שאלות על השפה, היעד וסגנון הבחינה שמתאים לכם. בסוף תקבלו ציון התאמה ל־SAT מ־0 עד 100, עם פירוט לפי תחומים — כדי שתדעו לא רק מה ההמלצה, אלא גם למה.</p>
+    <p class="sub">עשר שאלות על השפה, היעד וסגנון הבחינה שמתאים לכם. בסוף תקבלו ציון התאמה ל־SAT מ־0 עד 100, עם פירוט לפי תחומים — כדי שתדעו לא רק מה ההמלצה, אלא גם למה.</p>
     <div class="quiz-progress" aria-live="polite">
-      <span id="quiz-count">עניתם על 0 מתוך 8</span>
+      <span id="quiz-count">עניתם על 0 מתוך 10</span>
       <div class="track" aria-hidden="true"><i id="quiz-bar"></i></div>
     </div>
 
+    <div class="q" data-q="engmedia" data-cat="lang">
+      <p><span class="q-num">1.</span> האם קראתם ספר באנגלית, או שאתם צופים בסרטונים מדעיים באנגלית?</p>
+      <div class="opts">
+        <button type="button" data-score="12" aria-pressed="false">כן, זה חלק מהשגרה שלי</button>
+        <button type="button" data-score="6" aria-pressed="false">מדי פעם</button>
+        <button type="button" data-score="0" aria-pressed="false">כמעט אף פעם</button>
+      </div>
+    </div>
+
+    <div class="q" data-q="selflearn" data-cat="style">
+      <p><span class="q-num">2.</span> האם אתם יודעים ללמוד לבד, או שאתם צריכים מסגרת?</p>
+      <div class="opts">
+        <button type="button" data-score="10" aria-pressed="false">אני לומד/ת מצוין לבד</button>
+        <button type="button" data-score="6" aria-pressed="false">יכול/ה לבד עם תוכנית ברורה</button>
+        <button type="button" data-score="0" aria-pressed="false">אני צריך/ה מסגרת ומורה</button>
+      </div>
+    </div>
+
     <div class="q" data-q="engread" data-cat="lang">
-      <p><span class="q-num">1.</span> כשאתם קוראים טקסט באנגלית — מאמר, ספר, פוסט ארוך — איך זה מרגיש?</p>
+      <p><span class="q-num">3.</span> כשאתם קוראים טקסט באנגלית — מאמר, ספר, פוסט ארוך — איך זה מרגיש?</p>
       <div class="opts">
         <button type="button" data-score="16" aria-pressed="false">טבעי לגמרי, כמעט כמו עברית</button>
         <button type="button" data-score="11" aria-pressed="false">מבין/ה טוב, אבל לאט יותר</button>
@@ -722,7 +787,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </div>
 
     <div class="q" data-q="langcmp" data-cat="lang">
-      <p><span class="q-num">2.</span> באיזו שפה אתם קוראים מהר ובביטחון רב יותר?</p>
+      <p><span class="q-num">4.</span> באיזו שפה אתם קוראים מהר ובביטחון רב יותר?</p>
       <div class="opts">
         <button type="button" data-score="12" aria-pressed="false">אנגלית, או שווה בשווה</button>
         <button type="button" data-score="7" aria-pressed="false">עברית קצת יותר</button>
@@ -731,7 +796,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </div>
 
     <div class="q" data-q="goal" data-cat="goal">
-      <p><span class="q-num">3.</span> לאן אתם מכוונים ללמוד?</p>
+      <p><span class="q-num">5.</span> לאן אתם מכוונים ללמוד?</p>
       <div class="opts">
         <button type="button" data-score="16" aria-pressed="false">חו״ל, או תוכנית באנגלית בארץ</button>
         <button type="button" data-score="12" aria-pressed="false">עוד לא החלטתי — רוצה להשאיר פתח</button>
@@ -742,7 +807,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </div>
 
     <div class="q" data-q="essay" data-cat="style">
-      <p><span class="q-num">4.</span> איך אתם עם כתיבת חיבור בעברית ב־30 דקות, כמו בפסיכומטרי?</p>
+      <p><span class="q-num">6.</span> איך אתם עם כתיבת חיבור בעברית ב־30 דקות, כמו בפסיכומטרי?</p>
       <div class="opts">
         <button type="button" data-score="10" aria-pressed="false">מעדיף/ה לוותר עליו לגמרי</button>
         <button type="button" data-score="6" aria-pressed="false">לא נורא, אבל לא חוזקה</button>
@@ -751,7 +816,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </div>
 
     <div class="q" data-q="math" data-cat="style">
-      <p><span class="q-num">5.</span> ואיך אתם עם מתמטיקה — כולל שאלות מילוליות באנגלית ומחשבון גרפי?</p>
+      <p><span class="q-num">7.</span> ואיך אתם עם מתמטיקה — כולל שאלות מילוליות באנגלית ומחשבון גרפי?</p>
       <div class="opts">
         <button type="button" data-score="10" aria-pressed="false">חוזקה שלי, והמחשבון רק יעזור</button>
         <button type="button" data-score="7" aria-pressed="false">בסדר גמור, עם חזרה על החומר</button>
@@ -761,7 +826,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </div>
 
     <div class="q" data-q="format" data-cat="style">
-      <p><span class="q-num">6.</span> איזה פורמט בחינה מדבר אליכם יותר?</p>
+      <p><span class="q-num">8.</span> איזה פורמט בחינה מדבר אליכם יותר?</p>
       <div class="opts">
         <button type="button" data-score="8" aria-pressed="false">דיגיטלי וקצר, עם שעון על המסך וסימון שאלות</button>
         <button type="button" data-score="4" aria-pressed="false">לא משנה לי באמת</button>
@@ -770,7 +835,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </div>
 
     <div class="q" data-q="vocab" data-cat="lang">
-      <p><span class="q-num">7.</span> אוצר המילים והדקדוק באנגלית — איפה אתם עומדים?</p>
+      <p><span class="q-num">9.</span> אוצר המילים והדקדוק באנגלית — איפה אתם עומדים?</p>
       <div class="opts">
         <button type="button" data-score="10" aria-pressed="false">חזק/ה, גם במילים פחות יומיומיות</button>
         <button type="button" data-score="7" aria-pressed="false">טוב ליומיום, אצטרך לחזק מילים אקדמיות</button>
@@ -780,7 +845,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </div>
 
     <div class="q" data-q="flex" data-cat="goal">
-      <p><span class="q-num">8.</span> כמה גמישות חשובה לכם — להיבחן כמעט בכל מדינה, לגשת כמה פעמים ולבחור איזה ציון לשלוח?</p>
+      <p><span class="q-num">10.</span> כמה גמישות חשובה לכם — להיבחן כמעט בכל מדינה, לגשת כמה פעמים ולבחור איזה ציון לשלוח?</p>
       <div class="opts">
         <button type="button" data-score="8" aria-pressed="false">חשובה מאוד, זה חלק מהתוכנית</button>
         <button type="button" data-score="5" aria-pressed="false">נחמד שיהיה, לא קריטי</button>
@@ -1107,40 +1172,36 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     <div class="sec-num">5</div>
     <div>
       <h2>צעדים ראשונים להתחלת הלמידה</h2>
-      <p>בסדר הזה בדיוק. הצעד הראשון הוא לא לקנות ספר — הוא לדעת לאן אתם מכוונים ומאיפה אתם מתחילים.</p>
+      <p>שלושה דברים עושים ממש בהתחלה, לפני שמתחילים ללמוד: פותחים יוזר ב־College Board, מכירים את Bluebook, ונרשמים למועד בחינה.</p>
     </div>
   </div>
 
-  <ol class="steps">
-    <li>
-      <h3>הגדירו יעד: מוסד, חוג וציון</h3>
-      <p>בדקו באתר האוניברסיטה או החוג שה־SAT מתקבל, איך ממירים אותו, ומה הציון שצריך כדי להתקבל עם הבגרות שלכם. אם מכוונים לחו״ל, בדקו את טווח הציונים של המתקבלים. היעד הזה קובע כמה ללמוד.</p>
-    </li>
-    <li>
-      <h3>עשו מבחן אבחון מלא ב־Bluebook</h3>
-      <p>התקינו את אפליקציית Bluebook של College Board ועשו מבחן תרגול רשמי אחד, בתנאי בחינה: בלי הפסקות נוספות ובלי טלפון. הציון שתקבלו הוא נקודת ההתחלה האמיתית שלכם, והפירוט לפי תחומים מראה איפה החורים.</p>
-    </li>
-    <li>
-      <h3>פתחו חשבון ב־College Board והירשמו למועד</h3>
-      <p>ההרשמה היא באתר College Board, עם השם באנגלית בדיוק כמו בתעודה המזהה שתביאו לבחינה. בישראל נבחנים ביום ראשון, במרכזי בחינה בבתי ספר בינלאומיים, והמקומות מתמלאים מהר — אל תחכו לדדליין. המחיר מחוץ לארה״ב הוא כ־111 דולר.</p>
-    </li>
-    <li>
-      <h3>בנו תוכנית לפי תחומים, לא לפי ״פרקים״</h3>
-      <p>מהאבחון, סמנו את התחומים החלשים בכל חלק (למשל דקדוק, או פונקציות ריבועיות) ותקפו אותם אחד־אחד: ללמוד את הכלל, לתרגל שאלות מאותו סוג, ורק אז לעבור הלאה.</p>
-    </li>
-    <li>
-      <h3>תרגלו עם החומרים הרשמיים החינמיים</h3>
-      <p>הקורס הרשמי של Khan Academy, שנבנה עם College Board, מכסה כל מיומנות בבחינה בשלוש רמות, עם סרטונים ותרגול. בנק השאלות הרשמי (Student Question Bank) נותן שאלות אמיתיות לפי מיומנות ורמת קושי. את מבחני התרגול המלאים שומרים כתחנות בדיקה.</p>
-    </li>
-    <li>
-      <h3>נהלו מחברת טעויות</h3>
-      <p>על כל שאלה שפספסתם, רשמו למה: לא ידעתי את החומר, קראתי לא נכון, נגמר הזמן, או טעות חישוב. רוב השיפור מגיע מלסגור דפוסי טעויות שחוזרים, לא מעוד מאה שאלות אקראיות.</p>
-    </li>
-    <li>
-      <h3>סימולציה מלאה כל שבוע־שבועיים</h3>
-      <p>אותו מכשיר, אותה שעה, אותה הפסקה של 10 דקות. אחרי כל סימולציה, חזרו למחברת הטעויות ועדכנו את התוכנית. בשבוע האחרון מורידים עומס — מגיעים לבחינה רעננים, עם מכשיר טעון ותעודה מזהה.</p>
-    </li>
+  <div class="step-cards">
+<article class="topic">
+  <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg></span><h4>לפתוח יוזר ב־College Board</h4></div>
+  <p>הם הארגון האמריקאי שאחראי על הקבלה לקולג׳ים ועל בחינת ה־SAT. הרישום הוא ארוך ונוגע לתלמידים אמריקאים — תעשו Skip על מה שאפשר.</p>
+  <p><b>דברים חשובים בזמן ההרשמה:</b></p>
+  <ol>
+    <li>שם מלא ותאריך לידה נכונים ותואמים בדיוק לתעודה המזהה שתגיעו איתה לבחינה — אם יהיה משהו לא זהה, לא יתנו לכם להיבחן. לבחינה תגיעו עם רישיון או דרכון: חייב תעודה שבה השם כתוב באנגלית (תעודת זהות ישראלית לא כוללת שם באנגלית).</li>
+    <li>תזכרו את הסיסמה, ושלא תהיה מסובכת מדי — אתם תיכנסו לאתר הזה המון, תקלו עליכם כמה שיותר מוקדם.</li>
   </ol>
+  <a class="topic-link" href="https://www.collegeboard.org" target="_blank" rel="noopener">לאתר College Board</a>
+</article>
+
+<article class="topic">
+  <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.4-4-2-8-2v14c4 0 6.2.6 8 2 1.8-1.4 4-2 8-2V4c-4 0-6.2.6-8 2z"/><path d="M12 6v14"/></svg></span><h4 lang="en" dir="ltr">Bluebook</h4></div>
+  <p>זו התוכנה שבה נבחנים ועושים סימולציות רשמיות. היוזר בתוכנה זהה ליוזר של College Board. התוכנה עצמה בזמן הבחינה הרשמית משתלטת לכם על המחשב ולא תוכלו לפתוח אפליקציות אחרות.</p>
+  <a class="topic-link" href="https://bluebook.collegeboard.org" target="_blank" rel="noopener">לאתר Bluebook</a>
+</article>
+
+<article class="topic">
+  <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10.5h16M8 3.5V7M16 3.5V7"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg></span><h4>להירשם לבחינה</h4></div>
+  <p>הדבר הראשון הוא להירשם — המקומות נגמרים מהר. כדאי לגשת במקום שיחסית קרוב אליכם, כי גם ככה יום הבחינה הוא מלחיץ והבחינה מתחילה מוקדם, בשמונה בבוקר.</p>
+  <p><b>איפה נבחנים בארץ?</b> נכון למועד דצמבר 2026 היו בישראל שני מרכזי בחינה: <span lang="en">Eastern Mediterranean International School (EMIS)</span> בכפר הירוק, רמת השרון — נוח למי שמגיע מהמרכז; ו־<span lang="fr">Collège des Frères</span> בעיר העתיקה בירושלים. המרכזים הפתוחים משתנים ממועד למועד, אז בזמן ההרשמה בודקים בחיפוש המרכזים הרשמי של College Board איזה מרכז פתוח במועד שלכם, ונרשמים מוקדם כי המקומות מתמלאים.</p>
+  <a class="topic-link" href="https://satsuite.collegeboard.org/sat/registration" target="_blank" rel="noopener">להרשמה לבחינה ב־College Board</a>
+</article>
+
+</div>
 </section>
 
 <!-- 6 -->
@@ -1154,10 +1215,44 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </div>
   </div>
 
+  <a class="tools-jump" href="#tools">כלי למידה חוצי נושא</a>
+
   <nav class="prep-jump" aria-label="מעבר לעמודי ההכנה">
     <a class="eng" href="#prep-english" lang="en" dir="ltr">Reading and Writing Prep</a>
     <a class="math" href="#prep-math" lang="en" dir="ltr">Math Prep</a>
   </nav>
+</section>
+
+<!-- 6 · cross-topic learning tools -->
+<section id="tools" class="page page-section prep-page" data-page="tools">
+  <a class="back-link" href="#where">→ חזרה למקורות מידע שאהבנו</a>
+  <div class="sec-head">
+    <h2>כלי למידה חוצי נושא</h2>
+    <p>שלושה כלים שעובדים בשני החלקים של הבחינה — גם ב־Reading and Writing וגם ב־Math. הם לא מחליפים את התרגול מהמקורות הרשמיים, אבל הם הופכים אותו להרבה יותר יעיל.</p>
+  </div>
+
+  <div class="tool-cards">
+<article class="topic">
+  <div class="topic-head"><span class="topic-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6z"/><path d="M6 3v18"/><path d="M10 8h6M10 12h6"/><path d="M17.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/></svg></span><h4 lang="en" dir="ltr">NotebookLM</h4></div>
+  <p>כלי AI חינמי של Google שמעלים אליו מקורות — PDF, קישורים, סרטונים — והוא עונה על שאלות רק מתוך החומר שהעליתם, מסכם, יוצר כרטיסיות ומבחנים, ואפילו פודקאסט אודיו מהחומר.</p>
+  <p><b>איך משתמשים בזה ל־SAT?</b> מעלים הסברים וטעויות מהסימולציות ומבקשים הסבר חוזר במילים אחרות, סיכום של נושא חלש, או שאלות חזרה על מה שכבר למדתם. ככה מחברת הטעויות שלכם הופכת למורה פרטי שמכיר בדיוק איפה אתם נופלים.</p>
+  <a class="topic-link" href="https://notebooklm.google.com" target="_blank" rel="noopener">ל־NotebookLM</a>
+</article>
+
+<article class="topic">
+  <div class="topic-head"><span class="topic-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><h4 lang="en" dir="ltr">YouTube</h4></div>
+  <p>שיעורים חינמיים כמעט על כל נושא וסוג שאלה בבחינה. הדרך הנכונה להשתמש בזה: לחפש לפי סוג השאלה שנתקעתם בו, לצפות בהסבר, ואז מיד לפתור בעצמכם שאלות דומות מהבנק הרשמי.</p>
+  <p><b>זהירות:</b> צפייה היא לא תרגול. סרטון שמסביר פתרון נותן תחושה של הבנה, אבל רק פתרון עצמאי של שאלות בונה את המיומנות. על כל סרטון — לפחות כמה שאלות בעצמכם.</p>
+  <a class="topic-link" href="https://www.youtube.com/results?search_query=digital+SAT+prep" target="_blank" rel="noopener">חיפוש שיעורי Digital SAT ב־YouTube</a>
+</article>
+
+<article class="topic">
+  <div class="topic-head"><span class="topic-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h5v-5h5v-5h6"/><path d="M14 5h6v6"/></svg></span><h4 lang="en" dir="ltr">TopTier Prep</h4></div>
+  <p>פלטפורמת תרגול ל־Digital SAT עם בנק שאלות, מבחני תרגול ותוכנית למידה מסודרת. יש מסלול חינמי ומסלולים בתשלום — <b>מתחילים מהחינמי</b>, ורק אם באמת חסר לכם משהו שוקלים לשלם.</p>
+  <a class="topic-link" href="https://toptierprep.com" target="_blank" rel="noopener">ל־TopTier Prep</a>
+</article>
+
+  </div>
 </section>
 
 <!-- 6 · Reading and Writing Prep -->
@@ -1239,6 +1334,21 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
           <p class="qmap-note">האחוזים בקירוב, מתוך השאלות הנספרות בציון, לפי מפרט College Board הרשמי.</p>
         </div>
 
+        <article class="topic">
+  <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="12" height="14" rx="2"/><path d="M16 6V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/><path d="M11 11h6M11 15h4"/></svg></span><h4 lang="en" dir="ltr">Vocabulary</h4></div>
+  <p>ללמוד מילים זו משימה לא פשוטה. הרבה יתחילו לשנן מילים על ההתחלה, יזכרו את חמש המילים הראשונות לשבוע, ולאחר מכן הכל נשכח.</p>
+  <p><b>לא לחרוש על מילים בזמן שהוא זמן למידה!</b> אסטרטגיה עדיפה תהיה לקרוא ספר או כתבות באנגלית מדעית גבוהה ולהתעכב על מילים חדשות. מילים שתפגשו יותר מפעם אחת ייכנסו לכם לאוצר המילים — ולא בדרך של שינון.</p>
+  <p>למידת מילים יכולה להיות משימה של ״בין לימודים״: כל זמן מת שיש לכם שלא מוקדש ללמידה והוא פנוי יכול להיות מתאים — מחכים בתור, נוסעים לאנשהו, כל זמן קצר או ארוך שאתם לא יכולים להקדיש ללימודים של דף ועט.</p>
+  <p>ללמידת מילים בזמן הזה נמליץ על AlgoApp, אפליקציה חינמית שאפשר ללמוד בה מילים דרך כרטיסיות. אפשר למצוא שם רשימות מילים מוכנות של Princeton ושל College Panda (מכינים ל־SAT, עליהם הרחבה ב־Math Prep). או לחילופין אפשר לייצר רשימת מילים אישית, בה תוסיפו כל פעם מילים שפגשתם ואתם רוצים לשמור לתרגול.</p>
+  <a class="topic-link" href="https://apps.apple.com/jp/app/algoapp-flashcards/id689185915?l=en-US" target="_blank" rel="noopener">להורדת AlgoApp</a>
+</article>
+<article class="topic">
+  <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20v-8M10 20v-8M14 20v-8M18 20v-8"/><path d="M3 12l9-6 9 6z"/></svg></span><h4 lang="en" dir="ltr">Student Question Bank</h4></div>
+  <p>זה המקור הטוב ביותר לתרגל, ואין שום סיבה לפתור תרגילים אחרים עד שלא תפתרו את כל השאלות שהם מציעים (וזה ייקח מספיק זמן, תסמכו עלינו). אלפי שאלות רשמיות — וזה חשוב מאוד מאוד! כל השאלות מחולקות לפי נושאים ולפי קושי, מה שמאוד מקל על התרגול.</p>
+  <p>יש לא מעט מקורות, חלקם חינמיים, שמציעים שאלות בכל הנושאים — אין מה להתאמן עליהם, כי לשאלות רשמיות יש פורמט ויש סגנון. אתם תראו שעם הזמן תפגשו עוד ועוד שאלות דומות מאוד עם מספרים שונים, וזה לטובתכם: להכיר יותר שאלות רשמיות יחזק אתכם במבחן ויאפשר לכם לחסוך זמן לשאלות חדשות. נצלו את הבנק הזה — הוא שווה יותר מבנק של כסף.</p>
+  <a class="topic-link" href="https://satsuitequestionbank.collegeboard.org" target="_blank" rel="noopener">ל־Student Question Bank של College Board</a>
+</article>
+
         <h4>סדר הלמידה המומלץ</h4>
         <ol class="prep-domains">
           <li><b>Standard English Conventions — דקדוק ופיסוק</b>
@@ -1259,10 +1369,6 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
         <a class="resource" href="https://www.khanacademy.org/digital-sat" target="_blank" rel="noopener">
           <b>Khan Academy — קורס Reading and Writing הרשמי <span class="free-tag">חינם</span></b>
           <span>הקורס שנבנה עם College Board: שיעורי וידאו ותרגול לכל מיומנות, בשלוש רמות — Foundations, Medium, Advanced. עובדים תחום־תחום לפי הסדר למעלה.</span>
-        </a>
-        <a class="resource" href="https://mypractice.collegeboard.org/" target="_blank" rel="noopener">
-          <b>Student Question Bank — בנק השאלות הרשמי <span class="free-tag">חינם</span></b>
-          <span>אלפי שאלות SAT אמיתיות של College Board, עם סינון לפי תחום, מיומנות ורמת קושי. ככה מתרגלים בדיוק את סוג השאלה שבו אתם נופלים.</span>
         </a>
 
         <div class="routine">
@@ -1369,6 +1475,68 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
           <p class="qmap-note">האחוזים בקירוב, מתוך השאלות הנספרות בציון, לפי מפרט College Board הרשמי.</p>
         </div>
 
+        <article class="topic">
+  <div class="topic-head"><span class="topic-icon teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17"/><path d="M5 17c3-8 5-11 7-11s4 3 7 11"/><circle cx="12" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="7.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span><h4 lang="en" dir="ltr">Desmos</h4></div>
+  <p>ה־Desmos הוא מחשבון גרפי שבנוי בתוך Bluebook וזמין בכל שאלות המתמטיקה, עם מצב גרפי ומצב מדעי. אפשר לתרגל מראש בדיוק על גרסת College Board — אותו מחשבון שתפגשו ביום הבחינה.</p>
+  <p>ה־Desmos שונה ממה שלרוב הישראלים מכירים כמחשבון — הוא מחשבון גרפי, וזה יתרון עצום אם יודעים להשתמש בו נכון. זיהוי מהיר של שאלה שניתן לפתור בעזרת ה־Desmos זה עולם אחר בפתירת המודול הראשון והשני במתמטיקה. יש כאן קישור לסרטון מלא שמסביר את כל השימושים והיכולות של ה־Desmos. תראו את הסרטון הזה עד הסוף, ואפילו כמה וכמה פעמים: צפו בו בהתחלה, ואז כשאתם מגיעים לרמה יותר מתקדמת, ולקראת הסוף אפילו שוב. מבטיחים שבכל שלב ובכל צפייה תגלו עוד ועוד דברים שאפשר לעשות, שיחסכו לכם המון המון זמן במהלך המבחן.</p>
+  <div class="topic-links">
+    <a class="topic-link" href="https://www.desmos.com/testing/collegeboard/graphing" target="_blank" rel="noopener">לתרגול ב־Desmos של College Board</a>
+    <a class="topic-link" href="https://www.youtube.com/watch?v=ILPzAy56PIQ" target="_blank" rel="noopener">הסרטון המלא על ה־Desmos</a>
+  </div>
+</article>
+<article class="topic">
+  <div class="topic-head"><span class="topic-icon teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01"/></svg></span><h4>מחשבון רגיל</h4></div>
+  <p>הרבה משתמשים בו, לא ברור בדיוק למה. יש לו יתרון אחד בלבד על ה־Desmos, ופוגשים אותו בפעמים נדירות ביותר — פישוט של ערך. למשל, כשצריך תשובה מדויקת כמו <bdi dir="ltr">4√2</bdi>, מחשבון רגיל ישאיר אותה ככה, בעוד ש־Desmos יציג מספר עשרוני מקורב (בערך 5.657) ולא את הצורה המפושטת.</p>
+  <p>(במידה והיתרון לא ברור, ממליצים לקרוא שוב לאחר שעברתם הרבה שאלות — יכול להיות שתרצו להביא מחשבון רגיל בנוסף ל־Desmos.)</p>
+  <p>ה־Desmos קיים בתוך המבחן של Bluebook, והוא נראה במהלך המבחן האמיתי זהה לסימולציות הרשמיות של Bluebook.</p>
+</article>
+<article class="topic">
+  <div class="topic-head"><span class="topic-icon teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 16h6"/><circle cx="12" cy="8.5" r="1.6"/></svg></span><h4>דף נוסחאות</h4></div>
+  <div class="formula-grid">
+    <div>
+      <p>במהלך הסימולציות והמבחן תוכלו לראות דף נוסחאות. הוא יעזור מאוד ויחסוך לכם שינון מיותר — תכירו אותו מראש כדי לדעת מה כבר נמצא שם ומה בכל זאת צריך לדעת בעל פה.</p>
+    </div>
+    <svg class="formula-art" viewBox="0 0 300 392" role="img" aria-label="איור של דף הנוסחאות: שטח מעגל, משפט פיתגורס, נוסחת שורשים ושיפוע" dir="ltr">
+      <rect x="14" y="8" width="272" height="368" rx="8" fill="#ffffff" stroke="#b9c9d9" stroke-width="2"/>
+      <rect x="14" y="8" width="272" height="46" rx="8" fill="#004e8a"/>
+      <text x="150" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff" font-family="Assistant, sans-serif">Reference Sheet</text>
+      <circle cx="72" cy="104" r="30" fill="none" stroke="#0077a8" stroke-width="2.5"/>
+      <line x1="72" y1="104" x2="102" y2="104" stroke="#0077a8" stroke-width="2"/>
+      <text text-anchor="start" style="direction:ltr" x="84" y="98" font-size="15" fill="#004e8a" font-family="Assistant, sans-serif">r</text>
+      <text text-anchor="start" style="direction:ltr" x="150" y="100" font-size="21" font-weight="700" fill="#111111" font-family="Assistant, sans-serif">A = πr²</text>
+      <text text-anchor="start" style="direction:ltr" x="150" y="126" font-size="21" font-weight="700" fill="#111111" font-family="Assistant, sans-serif">C = 2πr</text>
+      <line x1="40" y1="158" x2="260" y2="158" stroke="#d8d8d8" stroke-width="1.5"/>
+      <path d="M52 226 L52 176 L122 226 Z" fill="none" stroke="#007a6e" stroke-width="2.5"/>
+      <path d="M52 212 h14 v14" fill="none" stroke="#007a6e" stroke-width="2"/>
+      <text text-anchor="start" style="direction:ltr" x="36" y="206" font-size="15" fill="#005f55" font-family="Assistant, sans-serif">a</text>
+      <text text-anchor="start" style="direction:ltr" x="82" y="244" font-size="15" fill="#005f55" font-family="Assistant, sans-serif">b</text>
+      <text text-anchor="start" style="direction:ltr" x="92" y="196" font-size="15" fill="#005f55" font-family="Assistant, sans-serif">c</text>
+      <text text-anchor="start" style="direction:ltr" x="150" y="208" font-size="21" font-weight="700" fill="#111111" font-family="Assistant, sans-serif">a² + b² = c²</text>
+      <line x1="40" y1="262" x2="260" y2="262" stroke="#d8d8d8" stroke-width="1.5"/>
+      <text x="150" y="300" text-anchor="middle" font-size="20" font-weight="700" fill="#111111" font-family="Assistant, sans-serif">x = (−b ± √(b² − 4ac)) / 2a</text>
+      <line x1="40" y1="322" x2="260" y2="322" stroke="#d8d8d8" stroke-width="1.5"/>
+      <text x="150" y="356" text-anchor="middle" font-size="20" font-weight="700" fill="#111111" font-family="Assistant, sans-serif">m = (y₂ − y₁) / (x₂ − x₁)</text>
+    </svg>
+  </div>
+</article>
+<article class="topic">
+  <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20v-8M10 20v-8M14 20v-8M18 20v-8"/><path d="M3 12l9-6 9 6z"/></svg></span><h4 lang="en" dir="ltr">Student Question Bank</h4></div>
+  <p>זה המקור הטוב ביותר לתרגל, ואין שום סיבה לפתור תרגילים אחרים עד שלא תפתרו את כל השאלות שהם מציעים (וזה ייקח מספיק זמן, תסמכו עלינו). אלפי שאלות רשמיות — וזה חשוב מאוד מאוד! כל השאלות מחולקות לפי נושאים ולפי קושי, מה שמאוד מקל על התרגול.</p>
+  <p>יש לא מעט מקורות, חלקם חינמיים, שמציעים שאלות בכל הנושאים — אין מה להתאמן עליהם, כי לשאלות רשמיות יש פורמט ויש סגנון. אתם תראו שעם הזמן תפגשו עוד ועוד שאלות דומות מאוד עם מספרים שונים, וזה לטובתכם: להכיר יותר שאלות רשמיות יחזק אתכם במבחן ויאפשר לכם לחסוך זמן לשאלות חדשות. נצלו את הבנק הזה — הוא שווה יותר מבנק של כסף.</p>
+  <a class="topic-link" href="https://satsuitequestionbank.collegeboard.org" target="_blank" rel="noopener">ל־Student Question Bank של College Board</a>
+</article>
+
+        <article class="topic">
+  <div class="topic-head"><span class="topic-icon teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13v16H5z"/><path d="M5 4v16"/><path d="M9 9h6M9 13h6"/></svg></span><h4><span lang="en">Princeton Review</span> ו־<span lang="en">College Panda</span></h4></div>
+  <p>שני שמות שתפגשו שוב ושוב בהכנה ל־SAT — למשל ברשימות המילים של AlgoApp שהזכרנו ב־Vocabulary. שניהם גופים פרטיים שמכינים ל־SAT בספרים ובקורסים בתשלום, לא מקורות רשמיים של College Board.</p>
+  <p><b>Princeton Review</b> היא חברת הכנה גדולה וותיקה, עם קורסים וספרים לשני חלקי הבחינה ודגש על אסטרטגיות פתרון. <b>College Panda</b> מוכר בעיקר בזכות ספר המתמטיקה שלו, <span lang="en">SAT Math: Advanced Guide and Workbook</span>, שמסודר לפי נושאים ומעמיק גם בשאלות הקשות — מתאים במיוחד למי שלומד לבד ומכוון לציון גבוה במתמטיקה.</p>
+  <p>ההמלצה שלנו נשארת כמו שהיא: מתחילים מהמקורות הרשמיים והחינמיים, ורק אם מרגישים שחסר הסבר מסודר בנושא מסוים — שוקלים ספר. לא צריך לקנות כלום כדי להצליח.</p>
+  <div class="topic-links">
+    <a class="topic-link" href="https://www.princetonreview.com/grad/sat-test-prep" target="_blank" rel="noopener">ל־Princeton Review</a>
+    <a class="topic-link" href="https://thecollegepanda.com/books/" target="_blank" rel="noopener">לספרים של College Panda</a>
+  </div>
+</article>
+
         <h4>סדר הלמידה המומלץ</h4>
         <ol class="prep-domains">
           <li><b>Algebra — אלגברה</b>
@@ -1389,10 +1557,6 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
         <a class="resource" href="https://www.khanacademy.org/digital-sat" target="_blank" rel="noopener">
           <b>Khan Academy — קורס Math הרשמי <span class="free-tag">חינם</span></b>
           <span>שיעורים ותרגול לכל מיומנות מתמטית בשלוש רמות, עם הסברים צעד־צעד. אם החומר מהתיכון חלוד, מתחילים מ־Foundations בלי בושה.</span>
-        </a>
-        <a class="resource" href="https://mypractice.collegeboard.org/" target="_blank" rel="noopener">
-          <b>Student Question Bank — בנק השאלות הרשמי <span class="free-tag">חינם</span></b>
-          <span>שאלות מתמטיקה אמיתיות לפי תחום ורמת קושי. מתרגלים תחום אחד בכל פעם, ואז מערבבים — כמו בבחינה.</span>
         </a>
 
         <div class="routine">
@@ -1620,7 +1784,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 (function(){
   "use strict";
 
-  /* --- fit quiz: 8 questions, final SAT-fit score --- */
+  /* --- fit quiz: 10 questions, final SAT-fit score --- */
   var quiz = document.getElementById("fit-checker");
   var answers = {};   /* q -> {score, max, cat, med} */
   var result = document.getElementById("fit-result");
@@ -1699,9 +1863,9 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       '<div class="meter-labels"><span>פסיכומטרי</span><span>גבולי</span><span>SAT</span></div>' +
       '<p>' + explain + '</p>' +
       '<div class="breakdown">' +
-        bd("lang", "שפה ואנגלית", "קריאה, אוצר מילים ודקדוק באנגלית מול עברית — הלב של ההחלטה.") +
+        bd("lang", "שפה ואנגלית", "ספרים וסרטונים באנגלית, קריאה, אוצר מילים ודקדוק מול עברית — הלב של ההחלטה.") +
         bd("goal", "יעד וגמישות", "לאן אתם מכוונים, וכמה חשוב להשאיר פתח לחו״ל ולניסיונות נוספים.") +
-        bd("style", "סגנון בחינה", "חיבור, מתמטיקה עם מחשבון, ובחינה דיגיטלית קצרה מול חוברת מודפסת.") +
+        bd("style", "סגנון בחינה ולמידה", "למידה עצמאית מול מסגרת, חיבור, מתמטיקה עם מחשבון, ובחינה דיגיטלית קצרה מול חוברת מודפסת.") +
       '</div>' +
       (med ? '<div class="score-warn">שימו לב: לרפואה ולרפואת שיניים בתל אביב ובעברית SAT לא מתקבל — שם חובה פסיכומטרי, בלי קשר לציון כאן. אם אתם שוקלים גם לימודי רפואה בחו״ל, SAT חוזר לתמונה.</div>' : '') +
       '<p class="score-next">' + next + '</p>';
@@ -1831,6 +1995,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   /* sub-pages reached from a category page; not in the main nav or category list.
      Their ids keep the old #prep-english / #prep-math addresses working. */
   var SUBPAGES = [
+    {id:"tools",        title:"כלי למידה חוצי נושא"},
     {id:"prep-english", title:"Reading and Writing Prep"},
     {id:"prep-math",    title:"Math Prep"}
   ];
@@ -1877,7 +2042,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   function show(id, targetId, focusHeading){
     if(!pageEls[id]) id = "home";
     PAGES.forEach(function(p){ if(pageEls[p.id]) pageEls[p.id].classList.toggle("active", p.id === id); });
-    var navId = (id === "prep-english" || id === "prep-math") ? "where" : id;
+    var navId = (id === "tools" || id === "prep-english" || id === "prep-math") ? "where" : id;
     navLinks.forEach(function(a){
       if(a.getAttribute("data-nav") === navId) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
