@@ -533,6 +533,10 @@ details:last-of-type{border-bottom:1px solid var(--line)}
 summary{font-weight:800; font-size:1.1rem; padding:16px 0; cursor:pointer; min-height:44px}
 summary::marker{color:var(--blue)}
 details p{padding-bottom:18px; color:var(--muted); max-width:52em}
+details .faq-body{padding-bottom:22px}
+details .faq-body>p{padding-bottom:0; margin-bottom:18px}
+details .faq-body .card p,details .faq-body .panel p{padding-bottom:0; max-width:none}
+details .faq-body .note{max-width:none}
 
 /* footer: black band */
 footer{background:#000000; color:#d9d9d9; padding:48px 0 56px; font-size:.96rem}
@@ -635,10 +639,9 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       <a href="#why" data-nav="why"><b>1</b> מתי SAT</a>
       <a href="#israel" data-nav="israel"><b>2</b> איפה מקבלים SAT</a>
       <a href="#structure" data-nav="structure"><b>3</b> מבנה ורקע</a>
-      <a href="#howlong" data-nav="howlong"><b>4</b> כמה זמן ללמוד</a>
-      <a href="#steps" data-nav="steps"><b>5</b> צעדים ראשונים</a>
-      <a href="#where" data-nav="where"><b>6</b> איפה ללמוד</a>
-      <a href="#dictionary" data-nav="dictionary"><b>7</b> מילון SAT</a>
+      <a href="#steps" data-nav="steps"><b>4</b> צעדים ראשונים</a>
+      <a href="#where" data-nav="where"><b>5</b> איפה ללמוד</a>
+      <a href="#dictionary" data-nav="dictionary"><b>6</b> מילון SAT</a>
       <a href="#faq" data-nav="faq">שאלות נפוצות</a>
     </div>
   </div>
@@ -687,7 +690,6 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     <a class="cat-bubble" href="#why">מתי SAT על פסיכומטרי?</a>
     <a class="cat-bubble" href="#israel">איפה מקבלים SAT</a>
     <a class="cat-bubble" href="#structure">מבנה הבחינה ורקע</a>
-    <a class="cat-bubble" href="#howlong">כמה זמן מומלץ ללמוד מראש?</a>
     <a class="cat-bubble" href="#steps">צעדים ראשונים להתחלת הלמידה</a>
     <a class="cat-bubble" href="#where">איפה ללמוד כל דבר</a>
     <a class="cat-bubble" href="#dictionary">מילון SAT</a>
@@ -1110,66 +1112,10 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 </section>
 
 <!-- 4 -->
-<section id="howlong" class="page page-section" data-page="howlong">
-  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
-  <div class="sec-head">
-    <div class="sec-num">4</div>
-    <div>
-      <h2>כמה זמן מומלץ ללמוד מראש?</h2>
-      <p>זה תלוי בעיקר בשני דברים: מאיזה ציון אתם מתחילים, ולאיזה ציון אתם צריכים להגיע. ככלל אצבע, רוב הלומדים צריכים בין חודשיים לשלושה של למידה עקבית — אבל מי שבונה בסיס באנגלית או במתמטיקה צריך יותר.</p>
-    </div>
-  </div>
-
-  <div class="grid3">
-    <article class="card tier">
-      <div class="when">4–6 שבועות</div>
-      <h3>חידוד אחרון</h3>
-      <p>מתאים אם כבר עשיתם מבחן אבחון והציון קרוב ליעד (פער של עד כ־50 נקודות), או אם אתם ניגשים שוב ורק סוגרים חורים. הדגש: סימולציות מלאות, ניהול זמן וניתוח טעויות.</p>
-    </article>
-    <article class="card tier">
-      <div class="when">2–3 חודשים</div>
-      <h3>המסלול הסטנדרטי</h3>
-      <p>מתאים לרוב האנשים: פער של 50–150 נקודות מהיעד, עם 5–10 שעות למידה בשבוע. מספיק זמן ללמוד את כל סוגי השאלות, לתרגל לפי תחומים ולעשות כמה סימולציות מלאות.</p>
-    </article>
-    <article class="card tier">
-      <div class="when">4–6 חודשים</div>
-      <h3>בניית בסיס</h3>
-      <p>מתאים אם הפער גדול מ־150 נקודות, אם האנגלית צריכה חיזוק משמעותי, או אם המתמטיקה לא נגעה בכם מאז התיכון. כאן לומדים גם את החומר עצמו, לא רק את הבחינה.</p>
-    </article>
-  </div>
-
-  <div class="panel" style="margin-top:18px">
-    <h3>מתכנן למידה אישי</h3>
-    <p class="sub">הערכה גסה לפי הפער בין הציון הנוכחי ליעד. את הציון הנוכחי מגלים ממבחן אבחון אחד ב־Bluebook — לא מניחוש.</p>
-    <div class="grid2">
-      <div>
-        <label class="field"><span>ציון נוכחי (אבחון) <output id="cur-out">1200</output></span>
-          <input type="range" id="cur" min="400" max="1600" step="10" value="1200">
-        </label>
-        <label class="field"><span>ציון יעד <output id="goal-out">1400</output></span>
-          <input type="range" id="goal" min="400" max="1600" step="10" value="1400">
-        </label>
-        <label class="field">שעות למידה בשבוע
-          <select id="hours">
-            <option value="4">כ־4 שעות</option>
-            <option value="7" selected>כ־7 שעות</option>
-            <option value="10">כ־10 שעות</option>
-            <option value="15">כ־15 שעות</option>
-          </select>
-        </label>
-      </div>
-      <div class="result show" id="plan-result" role="status" style="margin-top:0; align-self:start"></div>
-    </div>
-  </div>
-
-  <div class="note"><b>טיפ תכנון:</b> קבעו את מועד הבחינה כך שיישאר מקום לניסיון שני. College Board ממליץ לגשת לפחות פעמיים, ובזכות Score Choice אתם בוחרים אילו ציונים לשלוח. בישראל המקומות במרכזי הבחינה נגמרים מוקדם — הירשמו ברגע שידוע המועד.</div>
-</section>
-
-<!-- 5 -->
 <section id="steps" class="page page-section" data-page="steps">
   <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
   <div class="sec-head">
-    <div class="sec-num">5</div>
+    <div class="sec-num">4</div>
     <div>
       <h2>צעדים ראשונים להתחלת הלמידה</h2>
       <p>שלושה דברים עושים ממש בהתחלה, לפני שמתחילים ללמוד: פותחים יוזר ב־College Board, מכירים את Bluebook, ונרשמים למועד בחינה.</p>
@@ -1204,11 +1150,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 </div>
 </section>
 
-<!-- 6 -->
+<!-- 5 -->
 <section id="where" class="page page-section" data-page="where">
   <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
   <div class="sec-head">
-    <div class="sec-num">6</div>
+    <div class="sec-num">5</div>
     <div>
       <h2>איפה ללמוד כל דבר — מתמטיקה ואנגלית בנפרד</h2>
       <p>ל־SAT יש שני חלקים, ולכל אחד מהם פרפ משלו: מה ללמוד, באיזה סדר, ואיפה — במקורות הרשמיים והחינמיים בלבד. התחילו מהחלק החלש יותר אצלכם לפי מבחן האבחון, אבל אל תזניחו את השני: בארץ, במשקל של המתמטיקה בהמרה, כל נקודה שם שווה יותר.</p>
@@ -1223,7 +1169,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   </nav>
 </section>
 
-<!-- 6 · cross-topic learning tools -->
+<!-- 5 · cross-topic learning tools -->
 <section id="tools" class="page page-section prep-page" data-page="tools">
   <a class="back-link" href="#where">→ חזרה למקורות מידע שאהבנו</a>
   <div class="sec-head">
@@ -1255,7 +1201,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   </div>
 </section>
 
-<!-- 6 · Reading and Writing Prep -->
+<!-- 5 · Reading and Writing Prep -->
 <section id="prep-english" class="page page-section prep-page" data-page="prep-english">
   <a class="back-link" href="#where">→ חזרה למקורות מידע שאהבנו</a>
   <div class="sec-head">
@@ -1388,7 +1334,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   </div>
 </section>
 
-<!-- 6 · Math Prep -->
+<!-- 5 · Math Prep -->
 <section id="prep-math" class="page page-section prep-page" data-page="prep-math">
   <a class="back-link" href="#where">→ חזרה למקורות מידע שאהבנו</a>
   <div class="sec-head">
@@ -1577,11 +1523,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 </section>
 
 
-<!-- 7 -->
+<!-- 6 -->
 <section id="dictionary" class="page page-section dict" data-page="dictionary">
   <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
   <div class="sec-head">
-    <div class="sec-num">7</div>
+    <div class="sec-num">6</div>
     <div>
       <h2>מילון SAT</h2>
       <p>המילים שחוזרות שוב ושוב בבחינה — גם ב־Reading and Writing וגם בשאלות המתמטיקה, שבהן לפעמים הקושי הוא לא החישוב אלא להבין מה בכלל שואלים. חפשו מילה באנגלית או בעברית, סננו לפי חלק, או הסתירו את התרגומים ובחנו את עצמכם: לחיצה על כרטיס חושפת את התרגום.</p>
@@ -1733,6 +1679,56 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     <div class="sec-num" aria-hidden="true">?</div>
     <div><h2>שאלות נפוצות</h2></div>
   </div>
+  <details id="howlong">
+    <summary>כמה זמן מומלץ להתחיל ללמוד מראש?</summary>
+    <div class="faq-body">
+      <p>זה תלוי בעיקר בשני דברים: מאיזה ציון אתם מתחילים, ולאיזה ציון אתם צריכים להגיע. ככלל אצבע, רוב הלומדים צריכים בין חודשיים לשלושה של למידה עקבית — אבל מי שבונה בסיס באנגלית או במתמטיקה צריך יותר.</p>
+
+  <div class="grid3">
+    <article class="card tier">
+      <div class="when">4–6 שבועות</div>
+      <h3>חידוד אחרון</h3>
+      <p>מתאים אם כבר עשיתם מבחן אבחון והציון קרוב ליעד (פער של עד כ־50 נקודות), או אם אתם ניגשים שוב ורק סוגרים חורים. הדגש: סימולציות מלאות, ניהול זמן וניתוח טעויות.</p>
+    </article>
+    <article class="card tier">
+      <div class="when">2–3 חודשים</div>
+      <h3>המסלול הסטנדרטי</h3>
+      <p>מתאים לרוב האנשים: פער של 50–150 נקודות מהיעד, עם 5–10 שעות למידה בשבוע. מספיק זמן ללמוד את כל סוגי השאלות, לתרגל לפי תחומים ולעשות כמה סימולציות מלאות.</p>
+    </article>
+    <article class="card tier">
+      <div class="when">4–6 חודשים</div>
+      <h3>בניית בסיס</h3>
+      <p>מתאים אם הפער גדול מ־150 נקודות, אם האנגלית צריכה חיזוק משמעותי, או אם המתמטיקה לא נגעה בכם מאז התיכון. כאן לומדים גם את החומר עצמו, לא רק את הבחינה.</p>
+    </article>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <h3>מתכנן למידה אישי</h3>
+    <p class="sub">הערכה גסה לפי הפער בין הציון הנוכחי ליעד. את הציון הנוכחי מגלים ממבחן אבחון אחד ב־Bluebook — לא מניחוש.</p>
+    <div class="grid2">
+      <div>
+        <label class="field"><span>ציון נוכחי (אבחון) <output id="cur-out">1200</output></span>
+          <input type="range" id="cur" min="400" max="1600" step="10" value="1200">
+        </label>
+        <label class="field"><span>ציון יעד <output id="goal-out">1400</output></span>
+          <input type="range" id="goal" min="400" max="1600" step="10" value="1400">
+        </label>
+        <label class="field">שעות למידה בשבוע
+          <select id="hours">
+            <option value="4">כ־4 שעות</option>
+            <option value="7" selected>כ־7 שעות</option>
+            <option value="10">כ־10 שעות</option>
+            <option value="15">כ־15 שעות</option>
+          </select>
+        </label>
+      </div>
+      <div class="result show" id="plan-result" role="status" style="margin-top:0; align-self:start"></div>
+    </div>
+  </div>
+
+  <div class="note"><b>טיפ תכנון:</b> קבעו את מועד הבחינה כך שיישאר מקום לניסיון שני. College Board ממליץ לגשת לפחות פעמיים, ובזכות Score Choice אתם בוחרים אילו ציונים לשלוח. בישראל המקומות במרכזי הבחינה נגמרים מוקדם — הירשמו ברגע שידוע המועד.</div>
+    </div>
+  </details>
   <details>
     <summary>מתי נבחנים ב־SAT בישראל?</summary>
     <p>בישראל הבחינה מתקיימת ביום ראשון, יום אחרי מועד השבת בשאר העולם. המועדים הקרובים: 7 במרץ, 2 במאי ו־6 ביוני 2027, ובסתיו 2027 עוד חמישה מועדים. שימו לב שכלי החיפוש הפומבי של College Board מציג מרכזי בחינה של יום שבת — את מרכזי יום ראשון רואים בתוך תהליך ההרשמה עצמו.</p>
@@ -1764,10 +1760,9 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       <a href="#why">1 · מתי SAT על פסיכומטרי</a>
       <a href="#israel">2 · איפה מקבלים SAT</a>
       <a href="#structure">3 · מבנה הבחינה ורקע</a>
-      <a href="#howlong">4 · כמה זמן ללמוד מראש</a>
-      <a href="#steps">5 · צעדים ראשונים</a>
-      <a href="#where">6 · איפה ללמוד כל דבר</a>
-      <a href="#dictionary">7 · מילון SAT</a>
+      <a href="#steps">4 · צעדים ראשונים</a>
+      <a href="#where">5 · איפה ללמוד כל דבר</a>
+      <a href="#dictionary">6 · מילון SAT</a>
       <a href="#faq">שאלות נפוצות</a>
     </nav>
     <p>המידע באתר נבדק בדצמבר 2026 מול מקורות רשמיים ומדריכים עדכניים. מדיניות קבלה, נוסחאות המרה ומועדי בחינה משתנים — לפני החלטה, בדקו באתר המוסד ובאתר College Board.</p>
@@ -1840,7 +1835,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     } else if(pct >= 45){
       verdict = "גבולי — ההחלטה תלויה באבחון";
       explain = "יש לכם חוזקות לשתי הבחינות. במצב כזה לא מנחשים: עושים מבחן אבחון אחד ב־Bluebook ומשווים אותו למה שאתם מצפים מעצמכם בפסיכומטרי.";
-      next = "הצעד הבא: אבחון SAT מלא בתנאי בחינה, ואז לחזור לכאן עם הציון ביד ולקרוא את עמוד 4 על כמה זמן למידה זה אומר.";
+      next = "הצעד הבא: אבחון SAT מלא בתנאי בחינה, ואז לחזור לכאן עם הציון ביד ולקרוא בשאלות הנפוצות כמה זמן למידה זה אומר.";
     } else if(pct >= 30){
       verdict = "נוטה לפסיכומטרי";
       explain = "העברית והיעד שלכם משחקים לטובת הפסיכומטרי. SAT עדיין אפשרי, אבל הוא ידרוש מכם לבנות אנגלית אקדמית במקום לנצל את מה שכבר חזק אצלכם.";
@@ -1986,7 +1981,6 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     {id:"why",        title:"מתי SAT על פסיכומטרי?"},
     {id:"israel",     title:"איפה מקבלים SAT"},
     {id:"structure",  title:"מבנה הבחינה ורקע"},
-    {id:"howlong",    title:"כמה זמן מומלץ ללמוד מראש?"},
     {id:"steps",      title:"צעדים ראשונים להתחלת הלמידה"},
     {id:"where",      title:"איפה ללמוד כל דבר"},
     {id:"dictionary", title:"מילון SAT"},
@@ -2001,7 +1995,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   ];
   var PAGES = ORDER.concat(SUBPAGES);
   /* old in-page anchors still land on the right page */
-  var ALIASES = {"fit-checker":"why", "dictionary-pdf":"dictionary"};
+  var ALIASES = {"fit-checker":"why", "dictionary-pdf":"dictionary", "howlong":"faq"};
   var pageEls = {};
   PAGES.forEach(function(p){ pageEls[p.id] = document.querySelector('[data-page="' + p.id + '"]'); });
   var navLinks = document.querySelectorAll("[data-nav]");
@@ -2066,7 +2060,10 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   function route(focusHeading){
     var hash = (location.hash || "").replace(/^#/, "");
     if(pageEls[hash]) show(hash, null, focusHeading);
-    else if(ALIASES[hash]) show(ALIASES[hash], hash, false);
+    else if(ALIASES[hash]){
+      if(hash === "howlong"){ var d = document.getElementById("howlong"); if(d) d.open = true; }
+      show(ALIASES[hash], hash, false);
+    }
     else show("home", null, focusHeading);
   }
   document.documentElement.classList.add("routed");
