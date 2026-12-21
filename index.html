@@ -23,10 +23,14 @@
   --mint:#007a6e; --amber:#8a5a00; --chip:#e8f1fb; --radius:8px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
+/* no smooth scrolling on the page itself: a smooth-scroll animation still
+   in flight when a page link is tapped keeps scrolling the new page and
+   lands it at its end. Page changes jump straight to the top; the quiz
+   asks for smooth scrolling explicitly where it wants it. */
+html{scroll-behavior:auto}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
 body{
-  margin:0; background:var(--bg); color:var(--ink);
+  margin:0; background:var(--bg); color:var(--ink); overflow-anchor:none;
   font-family:"Assistant",system-ui,sans-serif; font-size:17px; line-height:1.65;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
@@ -2032,6 +2036,41 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     pageEls[p.id].appendChild(nav);
   });
 
+  /* every page change lands at the top: no browser scroll restoration,
+     and the jump is instant even though in-page scrolling is smooth */
+  if("scrollRestoration" in history) history.scrollRestoration = "manual";
+  function scrollInstant(fn){
+    var de = document.documentElement, prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = "auto";
+    fn();
+    de.style.scrollBehavior = prev;
+  }
+  function scrollToTop(){
+    scrollInstant(function(){ window.scrollTo(0, 0); });
+  }
+  function scrollToTarget(el){
+    scrollInstant(function(){ el.scrollIntoView({block:"start"}); });
+  }
+  /* a smooth-scroll animation or touch momentum already in flight when a
+     link is tapped keeps scrolling the new page after the jump to the top,
+     landing it at its end; hold the landing spot briefly, until the reader
+     scrolls on purpose */
+  var guardRaf = null;
+  function guardScroll(fn){
+    if(guardRaf) cancelAnimationFrame(guardRaf);
+    var end = Date.now() + 1000;
+    (function step(){
+      fn();
+      if(Date.now() < end) guardRaf = requestAnimationFrame(step);
+      else guardRaf = null;
+    })();
+  }
+  ["touchstart", "wheel", "mousedown", "keydown"].forEach(function(type){
+    window.addEventListener(type, function(){
+      if(guardRaf){ cancelAnimationFrame(guardRaf); guardRaf = null; }
+    }, {passive:true});
+  });
+
   var current = null;
   function show(id, targetId, focusHeading){
     if(!pageEls[id]) id = "home";
@@ -2048,9 +2087,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     current = id;
     var target = targetId ? document.getElementById(targetId) : null;
     if(target && targetId !== id){
-      target.scrollIntoView({block:"start"});
-    } else if(changed){
-      window.scrollTo(0, 0);
+      /* explicit in-page anchor (old #fit-checker-style links): land on it */
+      guardScroll(function(){ scrollToTarget(target); });
+    } else {
+      /* a new page always opens at its top, never where the last one ended */
+      guardScroll(scrollToTop);
     }
     if(focusHeading && changed){
       var h = pageEls[id].querySelector("h1, h2");
@@ -2069,6 +2110,22 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   document.documentElement.classList.add("routed");
   route(false);
   window.addEventListener("hashchange", function(){ route(true); });
+  /* clicking a link to the page already open fires no hashchange, so the
+     browser would just jump to the section; route it ourselves instead */
+  document.addEventListener("click", function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target;
+    while(a && a.tagName !== "A") a = a.parentNode;
+    if(!a) return;
+    var href = a.getAttribute("href") || "";
+    if(href.charAt(0) !== "#") return;
+    var hash = href.slice(1);
+    if(!pageEls[hash] && !ALIASES[hash]) return;
+    if(hash === (location.hash || "").replace(/^#/, "")){
+      e.preventDefault();
+      route(true);
+    }
+  });
 })();
 </script>
 </body>
