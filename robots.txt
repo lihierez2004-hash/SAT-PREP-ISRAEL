@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lihierez2004-hash.github.io/SAT-PREP-ISRAEL/sitemap.xml
