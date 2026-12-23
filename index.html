@@ -305,6 +305,10 @@ select,input[type=number]{
 .yn li::before{position:absolute; inset-inline-start:2px; top:0; font-weight:800}
 .yn.yes li::before{content:"✓"; color:var(--mint)}
 .yn.no li::before{content:"✕"; color:#b3261e}
+.uni-source{margin-top:18px; padding-top:16px; border-top:1px solid var(--line)}
+.uni-source a{display:inline-flex; align-items:center; min-height:44px; text-decoration:none}
+.uni-source a:hover{text-decoration:underline; text-underline-offset:4px}
+.conv-source{font-size:.9rem; white-space:nowrap}
 @media (max-width:700px){
   .uni{padding:20px 18px 22px}
   .yesno{grid-template-columns:1fr}
@@ -994,6 +998,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
           </ul>
         </div>
       </div>
+      <p class="uni-source"><a href="https://admissions.technion.ac.il/technion_psychometri" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר הטכניון (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
     </article>
 
     <article class="uni">
@@ -1016,6 +1021,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
           </ul>
         </div>
       </div>
+      <p class="uni-source"><a href="https://info.huji.ac.il/reception-components/Psychometric" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר האוניברסיטה העברית (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
     </article>
 
     <article class="uni">
@@ -1038,6 +1044,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
           </ul>
         </div>
       </div>
+      <p class="uni-source"><a href="https://go.tau.ac.il/he/ba/sat" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת תל אביב (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
     </article>
 
     <article class="uni">
@@ -1060,6 +1067,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
           </ul>
         </div>
       </div>
+      <p class="uni-source"><a href="https://admissions.haifa.ac.il/faq/" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת חיפה (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
     </article>
 
     <article class="uni">
@@ -1080,6 +1088,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
           </ul>
         </div>
       </div>
+      <p class="uni-source"><a href="https://www.bgu.ac.il/en/study/content-pages/application-process" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת בן־גוריון (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
     </article>
 
     <article class="uni">
@@ -1098,6 +1107,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
           </ul>
         </div>
       </div>
+      <p class="uni-source"><a href="https://www.biu.ac.il/page/9139" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת בר־אילן (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
     </article>
 
     <article class="uni">
@@ -1118,6 +1128,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
           </ul>
         </div>
       </div>
+      <p class="uni-source"><a href="https://www.runi.ac.il/media/3y4ldt2m/ba-application-and-admissions-regulations-2026-27-3.pdf" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת רייכמן (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
     </article>
   </div>
 
@@ -1137,7 +1148,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
         <p style="color:var(--muted)">ציון SAT כולל: <b id="total-out" style="color:var(--ink)">1370</b></p>
       </div>
       <div class="conv-out" style="grid-template-columns:1fr">
-        <div class="stat"><b id="conv-tech">700</b><span>הטכניון (67% מתמטיקה)</span></div>
+        <div class="stat"><b id="conv-tech">700</b><span>הטכניון (67% מתמטיקה) · <a class="conv-source" href="https://admissions.technion.ac.il/technion_psychometri" target="_blank" rel="noopener" aria-label="המקור הרשמי להמרת הטכניון באתר הטכניון (נפתח בטאב חדש)">המקור הרשמי ↗</a></span></div>
         <div class="stat"><b id="conv-general">685</b><span>רב־תחומי 50/50 (העברית, חיפה)</span></div>
         <div class="stat"><b id="conv-verbal">670</b><span>דגש מילולי (67% אנגלית)</span></div>
       </div>
