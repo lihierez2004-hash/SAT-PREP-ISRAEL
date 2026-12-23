@@ -899,7 +899,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
   <div class="panel" style="margin-top:18px" id="fit-checker">
     <h3>שאלון ההתאמה: SAT או פסיכומטרי?</h3>
-    <p class="sub">עשר שאלות על השפה, היעד וסגנון הבחינה שמתאים לכם. בסוף תקבלו ציון התאמה ל־SAT מ־0 עד 100, עם פירוט לפי תחומים — כדי שתדעו לא רק מה ההמלצה, אלא גם למה.</p>
+    <p class="sub">עשר שאלות, אבל ההכרעה נשענת בעיקר על שני דברים: <b>היכולת ללמוד לבד</b> ו<b>הרקע באנגלית</b>. שאר השאלות — היעד, החיבור, המתמטיקה ופורמט הבחינה — משפיעות בשוליים. בסוף תקבלו ציון התאמה ל־SAT מ־0 עד 100, עם פירוט לפי תחומים — כדי שתדעו לא רק מה ההמלצה, אלא גם למה.</p>
     <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-quiz">
       <span>התחילו את שאלון ההתאמה — 10 שאלות</span>
       <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
@@ -910,7 +910,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       <div class="track" aria-hidden="true"><i id="quiz-bar"></i></div>
     </div>
 
-    <div class="q" data-q="engmedia" data-cat="lang">
+    <div class="q" data-q="engmedia" data-cat="eng" data-weight="30">
       <p><span class="q-num">1.</span> האם קראתם ספר באנגלית, או שאתם צופים בסרטונים מדעיים באנגלית?</p>
       <div class="opts">
         <button type="button" data-score="12" aria-pressed="false">כן, זה חלק מהשגרה שלי</button>
@@ -919,7 +919,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       </div>
     </div>
 
-    <div class="q" data-q="selflearn" data-cat="style">
+    <div class="q" data-q="selflearn" data-cat="self" data-weight="35">
       <p><span class="q-num">2.</span> האם אתם יודעים ללמוד לבד, או שאתם צריכים מסגרת?</p>
       <div class="opts">
         <button type="button" data-score="10" aria-pressed="false">אני לומד/ת מצוין לבד</button>
@@ -928,7 +928,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       </div>
     </div>
 
-    <div class="q" data-q="engread" data-cat="lang">
+    <div class="q" data-q="engread" data-cat="eng" data-weight="8">
       <p><span class="q-num">3.</span> כשאתם קוראים טקסט באנגלית — מאמר, ספר, פוסט ארוך — איך זה מרגיש?</p>
       <div class="opts">
         <button type="button" data-score="16" aria-pressed="false">טבעי לגמרי, כמעט כמו עברית</button>
@@ -938,7 +938,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       </div>
     </div>
 
-    <div class="q" data-q="langcmp" data-cat="lang">
+    <div class="q" data-q="langcmp" data-cat="eng" data-weight="4">
       <p><span class="q-num">4.</span> באיזו שפה אתם קוראים מהר ובביטחון רב יותר?</p>
       <div class="opts">
         <button type="button" data-score="12" aria-pressed="false">אנגלית, או שווה בשווה</button>
@@ -947,7 +947,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       </div>
     </div>
 
-    <div class="q" data-q="goal" data-cat="goal">
+    <div class="q" data-q="goal" data-cat="other" data-weight="5">
       <p><span class="q-num">5.</span> לאן אתם מכוונים ללמוד?</p>
       <div class="opts">
         <button type="button" data-score="16" aria-pressed="false">חו״ל, או תוכנית באנגלית בארץ</button>
@@ -958,7 +958,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       </div>
     </div>
 
-    <div class="q" data-q="essay" data-cat="style">
+    <div class="q" data-q="essay" data-cat="other" data-weight="3">
       <p><span class="q-num">6.</span> איך אתם עם כתיבת חיבור בעברית ב־30 דקות, כמו בפסיכומטרי?</p>
       <div class="opts">
         <button type="button" data-score="10" aria-pressed="false">מעדיף/ה לוותר עליו לגמרי</button>
@@ -967,7 +967,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       </div>
     </div>
 
-    <div class="q" data-q="math" data-cat="style">
+    <div class="q" data-q="math" data-cat="other" data-weight="4">
       <p><span class="q-num">7.</span> ואיך אתם עם מתמטיקה — כולל שאלות מילוליות באנגלית ומחשבון גרפי?</p>
       <div class="opts">
         <button type="button" data-score="10" aria-pressed="false">חוזקה שלי, והמחשבון רק יעזור</button>
@@ -977,7 +977,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       </div>
     </div>
 
-    <div class="q" data-q="format" data-cat="style">
+    <div class="q" data-q="format" data-cat="other" data-weight="2">
       <p><span class="q-num">8.</span> איזה פורמט בחינה מדבר אליכם יותר?</p>
       <div class="opts">
         <button type="button" data-score="8" aria-pressed="false">דיגיטלי וקצר, עם שעון על המסך וסימון שאלות</button>
@@ -986,7 +986,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       </div>
     </div>
 
-    <div class="q" data-q="vocab" data-cat="lang">
+    <div class="q" data-q="vocab" data-cat="eng" data-weight="6">
       <p><span class="q-num">9.</span> אוצר המילים והדקדוק באנגלית — איפה אתם עומדים?</p>
       <div class="opts">
         <button type="button" data-score="10" aria-pressed="false">חזק/ה, גם במילים פחות יומיומיות</button>
@@ -996,7 +996,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       </div>
     </div>
 
-    <div class="q" data-q="flex" data-cat="goal">
+    <div class="q" data-q="flex" data-cat="other" data-weight="3">
       <p><span class="q-num">10.</span> כמה גמישות חשובה לכם — להיבחן כמעט בכל מדינה, לגשת כמה פעמים ולבחור איזה ציון לשלוח?</p>
       <div class="opts">
         <button type="button" data-score="8" aria-pressed="false">חשובה מאוד, זה חלק מהתוכנית</button>
@@ -2151,6 +2151,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   var questions = quiz.querySelectorAll(".q");
   questions.forEach(function(q){
     var btns = q.querySelectorAll("button");
+    var weight = +q.getAttribute("data-weight");
     var max = 0;
     btns.forEach(function(b){ max = Math.max(max, +b.getAttribute("data-score")); });
     btns.forEach(function(btn){
@@ -2158,7 +2159,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
         btns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
         btn.setAttribute("aria-pressed","true");
         answers[q.getAttribute("data-q")] = {
-          score: +btn.getAttribute("data-score"), max: max,
+          score: +btn.getAttribute("data-score") / max * weight, max: weight,
           cat: q.getAttribute("data-cat"), med: btn.getAttribute("data-med") === "1"
         };
         updateProgress();
@@ -2178,7 +2179,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   }
   submitBtn.addEventListener("click", function(){
     var total = 0, maxTotal = 0, med = false;
-    var cats = { lang:{s:0,m:0}, goal:{s:0,m:0}, style:{s:0,m:0} };
+    var cats = { self:{s:0,m:0}, eng:{s:0,m:0}, other:{s:0,m:0} };
     Object.keys(answers).forEach(function(k){
       var a = answers[k];
       total += a.score; maxTotal += a.max;
@@ -2189,23 +2190,23 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     var verdict, explain, next;
     if(pct >= 70){
       verdict = "SAT, ובביטחון";
-      explain = "האנגלית, היעד וסגנון הבחינה שלכם כולם מצביעים לאותו כיוון. הפסיכומטרי כנראה יבזבז את החוזקות שלכם — במיוחד אם חיבור בעברית הוא לא הצד החזק.";
+      explain = "שני הדברים שהכי מכריעים — היכולת ללמוד לבד והרקע באנגלית — חזקים אצלכם, וזה בדיוק מה שה־SAT דורש: הכנה עצמאית מהמקורות החינמיים, ובחינה שכולה באנגלית. הפסיכומטרי כנראה יבזבז את החוזקות האלה.";
       next = "הצעד הבא: מבחן אבחון אחד ב־Bluebook, ואז לבדוק בעמוד 2 (איפה מקבלים SAT) שהמוסד שלכם מקבל את הציון ואיך הוא ממיר אותו.";
     } else if(pct >= 55){
       verdict = "נוטה ל־SAT";
-      explain = "רוב התשובות מצביעות על SAT, אבל יש נקודה או שתיים ששווה לבדוק לפני שמחליטים — הפירוט למטה מראה איפה בדיוק.";
+      explain = "הלמידה העצמאית והרקע באנגלית מצביעים על SAT, אבל אחד מהם לא חזק לגמרי — הפירוט למטה מראה איפה בדיוק, וזה הדבר ששווה לחזק או לבדוק לפני שמחליטים.";
       next = "הצעד הבא: מבחן אבחון ב־Bluebook. אם הציון קרוב ליעד שלכם, ההחלטה קלה. אם לא — תמיד אפשר לגשת גם לפסיכומטרי, ובחלק מהמוסדות נספר הגבוה מבין השניים.";
     } else if(pct >= 45){
       verdict = "גבולי — ההחלטה תלויה באבחון";
-      explain = "יש לכם חוזקות לשתי הבחינות. במצב כזה לא מנחשים: עושים מבחן אבחון אחד ב־Bluebook ומשווים אותו למה שאתם מצפים מעצמכם בפסיכומטרי.";
+      explain = "אחד משני הדברים המכריעים חזק אצלכם והשני פחות — למשל אנגלית טובה אבל צורך במסגרת, או למידה עצמאית מצוינת אבל רקע חלש באנגלית. במצב כזה לא מנחשים: עושים מבחן אבחון אחד ב־Bluebook ומשווים אותו למה שאתם מצפים מעצמכם בפסיכומטרי.";
       next = "הצעד הבא: אבחון SAT מלא בתנאי בחינה, ואז לחזור לכאן עם הציון ביד ולקרוא בשאלות הנפוצות כמה זמן למידה זה אומר.";
     } else if(pct >= 30){
       verdict = "נוטה לפסיכומטרי";
-      explain = "העברית והיעד שלכם משחקים לטובת הפסיכומטרי. SAT עדיין אפשרי, אבל הוא ידרוש מכם לבנות אנגלית אקדמית במקום לנצל את מה שכבר חזק אצלכם.";
+      explain = "הלמידה העצמאית והרקע באנגלית — שני הדברים שהכי מכריעים — לא חזקים מספיק אצלכם בשביל ה־SAT. הוא עדיין אפשרי, אבל ידרוש מכם גם לבנות אנגלית אקדמית וגם לעשות את זה לבד, בלי המסגרת של קורס פסיכומטרי.";
       next = "הצעד הבא: לכו על המסלול המוכר של הפסיכומטרי. אם בכל זאת חשוב לכם להשאיר פתח לחו״ל, עשו קודם מבחן אבחון ב־Bluebook — רק אם הציון שם מפתיע לטובה שווה לשקול את ה־SAT כחלופה לפסיכומטרי.";
     } else {
       verdict = "פסיכומטרי, ובביטחון";
-      explain = "לפי התשובות, SAT ילחם בחוזקות שלכם במקום לנצל אותן: האנגלית, היעד או סגנון הבחינה — כולם מצביעים על הפסיכומטרי.";
+      explain = "לפי התשובות, שני הדברים שהכי מכריעים מצביעים על הפסיכומטרי: אתם צריכים מסגרת כדי ללמוד, והרקע באנגלית חלש. SAT ילחם בחוזקות שלכם במקום לנצל אותן.";
       next = "הצעד הבא: להתמקד בפסיכומטרי. אם היעד ישתנה בעתיד לכיוון חו״ל, האתר הזה עדיין כאן.";
     }
     function bd(cat, title, note){
@@ -2221,9 +2222,9 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       '<div class="meter-labels"><span>פסיכומטרי</span><span>גבולי</span><span>SAT</span></div>' +
       '<p>' + explain + '</p>' +
       '<div class="breakdown">' +
-        bd("lang", "שפה ואנגלית", "ספרים וסרטונים באנגלית, קריאה, אוצר מילים ודקדוק מול עברית — הלב של ההחלטה.") +
-        bd("goal", "יעד וגמישות", "לאן אתם מכוונים, וכמה חשוב להשאיר פתח לחו״ל ולניסיונות נוספים.") +
-        bd("style", "סגנון בחינה ולמידה", "למידה עצמאית מול מסגרת, חיבור, מתמטיקה עם מחשבון, ובחינה דיגיטלית קצרה מול חוברת מודפסת.") +
+        bd("self", "יכולת ללמוד לבד", "השאלה המרכזית הראשונה — כ־35% מההכרעה. ההכנה ל־SAT היא בעיקר עצמאית, מהמקורות החינמיים.") +
+        bd("eng", "רקע באנגלית", "ספרים וסרטונים באנגלית, קריאת טקסטים, שפת הקריאה החזקה ואוצר המילים — כ־48% מההכרעה, כי הבחינה כולה באנגלית.") +
+        bd("other", "שאר השיקולים", "היעד, חיבור בעברית, מתמטיקה, פורמט הבחינה והגמישות — משפיעים בשוליים, כ־17% מההכרעה.") +
       '</div>' +
       (med ? '<div class="score-warn">שימו לב: לרפואה ולרפואת שיניים בתל אביב ובעברית SAT לא מתקבל — שם חובה פסיכומטרי, בלי קשר לציון כאן. אם אתם שוקלים גם לימודי רפואה בחו״ל, SAT חוזר לתמונה.</div>' : '') +
       '<p class="score-next">' + next + '</p>';
