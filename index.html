@@ -561,6 +561,11 @@ select,input[type=number]{
 #fold-dict-pdf{margin-bottom:26px}
 #fold-dict-pdf .dict-pdf{margin-bottom:0}
 @media (max-width:560px){.fold-toggle{padding:13px 20px; font-size:1.05rem}}
+/* the two main folds on the universities page sit one level above the rest */
+.main-fold-toggle{min-height:68px; padding:16px 28px; font-size:1.3rem}
+@media (max-width:560px){.main-fold-toggle{min-height:62px; padding:14px 20px; font-size:1.18rem}}
+.fold-panel .uni-legend{margin-top:0}
+.conv-intro{color:var(--muted); font-size:1.05rem; max-width:52em}
 
 /* topic sections with drawn icons (prep pages, tools page, first steps) */
 .tools-jump{
@@ -789,7 +794,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </button>
     <div class="nav-links" id="nav-links">
       <a href="#why" data-nav="why"><b>1</b> מתי SAT</a>
-      <a href="#israel" data-nav="israel"><b>2</b> איפה מקבלים SAT</a>
+      <a href="#israel" data-nav="israel"><b>2</b> איפה ואיך מקבלות אוניברסיטאות SAT</a>
       <a href="#structure" data-nav="structure"><b>3</b> מבנה ורקע</a>
       <a href="#steps" data-nav="steps"><b>4</b> צעדים ראשונים</a>
       <a href="#where" data-nav="where"><b>5</b> איפה ללמוד</a>
@@ -840,7 +845,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   <p class="home-sub">כל בועה מובילה לעמוד נפרד. אפשר להתחיל מההתחלה ולעבור לפי הסדר, או לקפוץ ישר למה שמעניין אתכם עכשיו.</p>
   <div class="cat-bubbles">
     <a class="cat-bubble" href="#why">מתי SAT על פסיכומטרי?</a>
-    <a class="cat-bubble" href="#israel">איפה מקבלים SAT</a>
+    <a class="cat-bubble" href="#israel">איפה ואיך מקבלות אוניברסיטאות SAT</a>
     <a class="cat-bubble" href="#structure">מבנה הבחינה ורקע</a>
     <a class="cat-bubble" href="#steps">צעדים ראשונים להתחלת הלמידה</a>
     <a class="cat-bubble" href="#where">איפה ללמוד כל דבר</a>
@@ -923,8 +928,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
   <div class="panel" style="margin-top:18px" id="fit-checker">
     <h3>שאלון ההתאמה: SAT או פסיכומטרי?</h3>
-    <p class="sub">עשר שאלות, אבל ההכרעה נשענת בעיקר על שני דברים: <b>היכולת ללמוד לבד</b> ו<b>הרקע באנגלית</b>. שאר השאלות — היעד, החיבור, המתמטיקה ופורמט הבחינה — משפיעות בשוליים. בסוף תקבלו ציון התאמה ל־SAT מ־0 עד 100, עם פירוט לפי תחומים — כדי שתדעו לא רק מה ההמלצה, אלא גם למה.</p>
-    <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-quiz">
+    <button type="button" class="qmap-toggle fold-toggle" style="margin-top:14px" aria-expanded="false" aria-controls="fold-quiz">
       <span>התחילו את שאלון ההתאמה — 10 שאלות</span>
       <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
     </button>
@@ -1044,10 +1048,18 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   <div class="sec-head">
     <div class="sec-num">2</div>
     <div>
-      <h2>איפה מקבלים SAT</h2>
-      <p>כי אוניברסיטאות בישראל מכירות ב־SAT כתחליף לפסיכומטרי וממירות את הציון לסולם הפסיכומטרי (200–800), ואז משקללות אותו עם הבגרות כמו כל ציון אחר. אין טבלת המרה ארצית אחת — כל מוסד ממיר בדרך שלו, ולכן אותו ציון SAT יכול להיות שווה קצת אחרת בכל מקום.</p>
+      <h2>איפה ואיך מקבלות אוניברסיטאות SAT</h2>
+      <p>אוניברסיטאות בישראל מכירות ב־SAT כתחליף לפסיכומטרי וממירות את הציון לסולם הפסיכומטרי (200–800), ואז משקללות אותו עם הבגרות כמו כל ציון אחר.</p>
     </div>
   </div>
+
+  <div class="fold-stack">
+  <div class="fold">
+  <button type="button" class="qmap-toggle fold-toggle main-fold-toggle" aria-expanded="false" aria-controls="fold-tracks">
+    <span>מסלולים שבהם המבחן מתקבל</span>
+    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </button>
+  <div class="fold-panel" id="fold-tracks" hidden>
 
   <div class="uni-legend">
     <span><i class="yes" aria-hidden="true">✓</i> מה כן</span>
@@ -1286,15 +1298,19 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   </div>
 
   <div class="note"><b>לפני שמוותרים על הפסיכומטרי:</b> בדקו בעמוד הרשמי של החוג עצמו שה־SAT מתקבל למסלול שלכם, עד איזה מועד אפשר להיבחן, ולאן שולחים את הציון. המדיניות משתנה בין מוסדות ובין שנים.</div>
+  </div>
+  </div>
 
-  <div class="panel" style="margin-top:18px">
-    <h3>מחשבון המרה: כמה הציון שלכם שווה בארץ?</h3>
-    <p class="sub">הזיזו את הסליידרים לציוני החלקים שלכם וראו את ההמרה לפי הנוסחאות המפורסמות. שימו לב כמה המשקל של המתמטיקה משנה את התוצאה.</p>
-    <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-converter">
-      <span>פתחו את מחשבון ההמרה</span>
-      <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-    </button>
-    <div class="fold-panel" id="fold-converter" hidden>
+  <div class="fold">
+  <button type="button" class="qmap-toggle fold-toggle main-fold-toggle" aria-expanded="false" aria-controls="fold-conversion">
+    <span>אופן המרת הציון</span>
+    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </button>
+  <div class="fold-panel" id="fold-conversion" hidden>
+    <p class="conv-intro">אין טבלת המרה ארצית אחת — כל מוסד ממיר בדרך שלו, ולכן אותו ציון SAT יכול להיות שווה קצת אחרת בכל מקום.</p>
+    <div class="panel" style="margin-top:18px">
+      <h3>מחשבון המרה: כמה הציון שלכם שווה בארץ?</h3>
+      <p class="sub">הזיזו את הסליידרים לציוני החלקים שלכם וראו את ההמרה לפי הנוסחאות המפורסמות. שימו לב כמה המשקל של המתמטיקה משנה את התוצאה.</p>
     <div class="grid2">
       <div>
         <label class="field"><span>Reading and Writing <output id="rw-out">640</output></span>
@@ -1312,6 +1328,8 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       </div>
     </div>
     </div>
+  </div>
+  </div>
   </div>
 </section>
 
@@ -2186,7 +2204,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     <nav class="footer-nav" aria-label="עמודי המדריך">
       <a href="#home">דף הבית</a>
       <a href="#why">1 · מתי SAT על פסיכומטרי</a>
-      <a href="#israel">2 · איפה מקבלים SAT</a>
+      <a href="#israel">2 · איפה ואיך מקבלות אוניברסיטאות SAT</a>
       <a href="#structure">3 · מבנה הבחינה ורקע</a>
       <a href="#steps">4 · צעדים ראשונים</a>
       <a href="#where">5 · איפה ללמוד כל דבר</a>
@@ -2257,7 +2275,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     if(pct >= 70){
       verdict = "SAT, ובביטחון";
       explain = "שני הדברים שהכי מכריעים — היכולת ללמוד לבד והרקע באנגלית — חזקים אצלכם, וזה בדיוק מה שה־SAT דורש: הכנה עצמאית מהמקורות החינמיים, ובחינה שכולה באנגלית. הפסיכומטרי כנראה יבזבז את החוזקות האלה.";
-      next = "הצעד הבא: מבחן אבחון אחד ב־Bluebook, ואז לבדוק בעמוד 2 (איפה מקבלים SAT) שהמוסד שלכם מקבל את הציון ואיך הוא ממיר אותו.";
+      next = "הצעד הבא: מבחן אבחון אחד ב־Bluebook, ואז לבדוק בעמוד 2 (איפה ואיך מקבלות אוניברסיטאות SAT) שהמוסד שלכם מקבל את הציון ואיך הוא ממיר אותו.";
     } else if(pct >= 55){
       verdict = "נוטה ל־SAT";
       explain = "הלמידה העצמאית והרקע באנגלית מצביעים על SAT, אבל אחד מהם לא חזק לגמרי — הפירוט למטה מראה איפה בדיוק, וזה הדבר ששווה לחזק או לבדוק לפני שמחליטים.";
@@ -2421,7 +2439,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   var ORDER = [
     {id:"home",       title:"המדריך המלא לניגש הישראלי ל-SAT"},
     {id:"why",        title:"מתי SAT על פסיכומטרי?"},
-    {id:"israel",     title:"איפה מקבלים SAT"},
+    {id:"israel",     title:"איפה ואיך מקבלות אוניברסיטאות SAT"},
     {id:"structure",  title:"מבנה הבחינה ורקע"},
     {id:"steps",      title:"צעדים ראשונים להתחלת הלמידה"},
     {id:"where",      title:"איפה ללמוד כל דבר"},
