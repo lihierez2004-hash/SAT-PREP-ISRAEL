@@ -147,7 +147,7 @@ h1:focus,h2:focus,h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .scorecard .big{font-size:3.4rem; font-weight:800; line-height:1; color:var(--deep)}
 .scorecard .big small{font-size:1.15rem; color:var(--muted); font-weight:600}
 .bar{height:10px; border-radius:99px; background:#e3e3e3; overflow:hidden; margin:16px 0 6px; direction:ltr}
-.bar i{display:block; height:100%; width:72%; background:var(--royal); border-radius:99px}
+.bar i{display:block; height:100%; width:100%; background:var(--royal); border-radius:99px}
 .bar-labels{display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; direction:ltr}
 .stat-row{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:20px; text-align:center}
 .stat{background:var(--surface2); border-radius:4px; padding:12px 6px}
@@ -554,7 +554,7 @@ select,input[type=number]{
 .qmap-toggle[aria-expanded="true"]{background:var(--royal); color:#ffffff}
 .fold-panel{margin-top:18px}
 .fold-panel[hidden]{display:none!important}
-.fold-panel > .note{margin-top:0}
+.fold-panel > .note:first-child{margin-top:0}
 .topic .fold-toggle{min-height:54px; font-size:1.05rem}
 .card .fold-toggle{margin-top:14px; min-height:52px; font-size:1.02rem}
 .prep-body h4.fold-heading{margin:22px 0 0}
@@ -745,10 +745,23 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 }
 
 /* home: category index */
-.home-index{padding:58px 0 76px}
+.home-index{padding-block:58px 76px}
 .home-index h2{font-size:clamp(1.9rem,4vw,2.6rem)}
 .home-index .home-sub{color:var(--muted); font-size:1.08rem; margin-top:10px; max-width:44em}
 .cat-bubbles{display:flex; flex-wrap:wrap; gap:14px; margin-top:30px}
+/* home: shortcuts to the interactive tools */
+.tool-links{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0 52px}
+.tool-link{
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  min-height:84px; padding:18px 22px; border-radius:var(--radius);
+  background:var(--chip); border:1px solid #bcd5ee; color:var(--deep);
+  text-decoration:none; font-size:1.18rem; font-weight:800; line-height:1.3;
+  transition:background .15s ease, color .15s ease;
+}
+.tool-link:hover{background:var(--deep); color:#ffffff}
+@media (max-width:760px){.tool-links{grid-template-columns:1fr; gap:11px; margin:18px 0 42px} .tool-link{min-height:62px; padding:14px 20px}}
+/* deep-linked blocks stop below the sticky nav */
+#calculator,#planner,#compare,#fit-checker,#howlong{scroll-margin-top:80px}
 .cat-bubble{
   display:inline-flex; align-items:center; justify-content:center; text-align:center;
   min-height:58px; padding:13px 28px; border-radius:999px;
@@ -759,7 +772,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 .cat-bubble:hover{background:var(--blue); color:#ffffff}
 .cat-bubble:active{background:var(--deep); border-color:var(--deep); color:#ffffff}
 @media (max-width:760px){
-  .home-index{padding:42px 0 56px}
+  .home-index{padding-block:42px 56px}
   .cat-bubbles{gap:11px; margin-top:24px}
   .cat-bubble{flex:1 1 100%; min-height:56px; padding:12px 20px; font-size:1.1rem}
 }
@@ -812,7 +825,8 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       <h1>המדריך המלא לניגש הישראלי ל-<span class="accent">SAT</span></h1>
       <p class="lede">מדריך בעברית לישראלים ששוקלים לגשת ל־SAT כחלופה לפסיכומטרי — כדי להתקבל לאוניברסיטאות השונות בארץ, או ללמוד בחו״ל. מה ההבדל בין SAT לפסיכומטרי, איפה זה מתקבל, איך הבחינה בנויה וכמה זמן צריך ללמוד — כאן תמצאו את התשובות לשאלות שלכם. <strong>SAT לא מיועד רק לדוברי אנגלית שפת אם — כל אחד עם השקעה ונכונות יכול ללמוד, לא להירתע!</strong></p>
       <div class="hero-cta">
-        <a class="btn" href="#why">השוואה בין SAT לפסיכומטרי</a>
+        <a class="btn" href="#calculator">כמה ה־SAT שלי שווה בארץ?</a>
+        <a class="btn ghost" href="#compare">השוואה בין SAT לפסיכומטרי</a>
         <a class="btn ghost" href="#where">מקורות מידע שאהבנו</a>
       </div>
     </div>
@@ -841,6 +855,12 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
 
 <main class="wrap home-index">
+  <h2>כלים</h2>
+  <div class="tool-links">
+    <a class="tool-link" href="#calculator"><span>מחשבון המרה</span><span aria-hidden="true">←</span></a>
+    <a class="tool-link" href="#fit-checker"><span>שאלון ההתאמה: SAT או פסיכומטרי?</span><span aria-hidden="true">←</span></a>
+    <a class="tool-link" href="#planner"><span>מתכנן למידה אישי</span><span aria-hidden="true">←</span></a>
+  </div>
   <h2>בחרו קטגוריה</h2>
   <p class="home-sub">כל בועה מובילה לעמוד נפרד. אפשר להתחיל מההתחלה ולעבור לפי הסדר, או לקפוץ ישר למה שמעניין אתכם עכשיו.</p>
   <div class="cat-bubbles">
@@ -870,37 +890,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
   <div class="fold-stack">
   <div class="fold">
-  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-compare">
-    <span>טבלת ההשוואה המלאה: SAT מול פסיכומטרי</span>
-    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-  </button>
-  <div class="fold-panel" id="fold-compare" hidden>
-  <div class="table-wrap">
-    <table class="compare">
-      <colgroup><col class="col-label"><col class="col-sat"><col class="col-psych"><col class="col-meaning"></colgroup>
-      <thead><tr><th></th><th class="sat-head">SAT</th><th>פסיכומטרי</th><th>משמעות</th></tr></thead>
-      <tbody>
-        <tr><th>שפה</th><td class="sat-cell" data-label="SAT"><span class="sat">כולה באנגלית</span> — קריאה ומתמטיקה</td><td data-label="פסיכומטרי">עברית (או שפות נוספות), בלי פרק אנגלית</td><td class="meaning-cell" data-label="משמעות">אם האנגלית שלכם חזקה, ה־SAT מנצל אותה; אם העברית חזקה בהרבה, לפסיכומטרי יש יתרון טבעי.</td></tr>
-        <tr><th>מבנה</th><td class="sat-cell" data-label="SAT">2 חלקים: Reading and Writing ו־Math, כל אחד ב־2 מודולים</td><td data-label="פסיכומטרי">מטלת כתיבה + 5 פרקים: מילולי וכמותי (אחד ניסיוני)</td><td class="meaning-cell" data-label="משמעות">ה־SAT ממוקד בשני תחומים בלבד; בפסיכומטרי מתמודדים גם עם כתיבה וגם עם פרק ניסיוני שלא נספר בציון.</td></tr>
-        <tr><th>זמן</th><td class="sat-cell" data-label="SAT">שעתיים ו־14 דקות + הפסקה של 10 דקות</td><td data-label="פסיכומטרי">כ־2 שעות ו־10 דקות, בלי הפסקות</td><td class="meaning-cell" data-label="משמעות">משך הבחינה דומה, אבל ב־SAT יש הפסקה באמצע — לא צריך להחזיק ריכוז ברצף אחד ארוך.</td></tr>
-        <tr><th>חיבור</th><td class="sat-cell" data-label="SAT"><span class="sat">אין חיבור</span> — רק שאלות בחירה ומעט שאלות פתוחות במתמטיקה</td><td data-label="פסיכומטרי">חיבור של 30 דקות, שווה 25% מהציון המילולי</td><td class="meaning-cell" data-label="משמעות">מי שמתקשה לכתוב חיבור בעברית תחת לחץ זמן חוסך ב־SAT חלק משמעותי מהציון.</td></tr>
-        <tr><th>מחשבון</th><td class="sat-cell" data-label="SAT"><span class="sat">יש</span> — מחשבון Desmos מובנה לכל חלק המתמטיקה</td><td data-label="פסיכומטרי">אין מחשבון</td><td class="meaning-cell" data-label="משמעות">ב־SAT לא צריך לחשב הכול בראש — הדגש עובר להבנת השאלה ולדרך הפתרון.</td></tr>
-        <tr><th>פורמט</th><td class="sat-cell" data-label="SAT">דיגיטלי, באפליקציית Bluebook, ואדפטיבי: המודול השני מתאים את רמתו לביצועים בראשון</td><td data-label="פסיכומטרי">חוברת מודפסת וגיליון תשובות</td><td class="meaning-cell" data-label="משמעות">ב־SAT הבחינה מותאמת לרמה שלכם תוך כדי; בפסיכומטרי כולם מקבלים בדיוק את אותה חוברת.</td></tr>
-        <tr><th>סולם ציונים</th><td class="sat-cell" data-label="SAT">400–1600 (200–800 לכל חלק)</td><td data-label="פסיכומטרי">200–800</td><td class="meaning-cell" data-label="משמעות">אי אפשר להשוות את הציונים ישירות — בארץ ממירים את ציון ה־SAT לסולם הפסיכומטרי לפי נוסחת המוסד.</td></tr>
-        <tr><th>מועדים</th><td class="sat-cell" data-label="SAT">8 מועדים בשנה — מרץ, מאי, יוני, אוגוסט, ספטמבר, אוקטובר, נובמבר ודצמבר; בישראל נבחנים ביום ראשון</td><td data-label="פסיכומטרי">4 מועדים בשנה בישראל בלבד — אפריל (אביב), יולי (קיץ), ספטמבר (סתיו) ודצמבר (חורף)</td><td class="meaning-cell" data-label="משמעות">ל־SAT יש יותר הזדמנויות לגשת ולשפר, ואפשר להיבחן גם מחוץ לישראל.</td></tr>
-        <tr><th>עלות</th><td class="sat-cell" data-label="SAT">הבחינה עצמה <span class="sat">111 דולר</span> בישראל (בערך 350–400 ₪), וההכנה יכולה להיות <span class="sat">חינמית לגמרי</span> — כל החומר הרשמי של College Board ו־Khan Academy פתוח לכולם</td><td data-label="פסיכומטרי">אגרת הבחינה 495 ₪ (ועוד 315 ₪ לאמירנ״ט באנגלית), אבל רוב הניגשים לוקחים קורס הכנה שעולה בדרך כלל אלפי שקלים — לרוב 5,000–10,000 ₪ לקורס כיתתי</td><td class="meaning-cell" data-label="משמעות">הפער האמיתי הוא בהכנה: ב־SAT אפשר להגיע מוכנים בלי להוציא שקל על קורס, ובפסיכומטרי ההוצאה הכוללת לרוב גדולה בהרבה.</td></tr>
-        <tr><th>שימוש נוסף</th><td class="sat-cell" data-label="SAT"><span class="sat">מתקבל באוניברסיטאות בארץ ובעולם</span>, ובחלק מהמוסדות גם קובע רמת אנגלית</td><td data-label="פסיכומטרי">קבלה למוסדות בישראל; האנגלית נבחנת בנפרד באמירנ״ט</td><td class="meaning-cell" data-label="משמעות">ציון SAT אחד יכול לשרת קבלה גם בארץ וגם בחו״ל; הפסיכומטרי משרת רק את הארץ, והאנגלית נבחנת בנפרד.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  </div>
-  </div>
-  <div class="fold">
-  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-fit">
+  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="true" aria-controls="fold-fit">
     <span>למי SAT כנראה יתאים, ולמי פסיכומטרי?</span>
     <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
   </button>
-  <div class="fold-panel" id="fold-fit" hidden>
+  <div class="fold-panel" id="fold-fit">
   <div class="grid2">
     <div class="card">
       <h3>SAT כנראה יתאים לכם אם…</h3>
@@ -1040,6 +1034,32 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     <div class="score-result" id="fit-result" role="status"></div>
     </div>
   </div>
+  <div class="fold" id="compare" style="margin-top:28px">
+  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="true" aria-controls="fold-compare">
+    <span>טבלת ההשוואה המלאה: SAT מול פסיכומטרי</span>
+    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </button>
+  <div class="fold-panel" id="fold-compare">
+  <div class="table-wrap">
+    <table class="compare">
+      <colgroup><col class="col-label"><col class="col-sat"><col class="col-psych"><col class="col-meaning"></colgroup>
+      <thead><tr><th></th><th class="sat-head">SAT</th><th>פסיכומטרי</th><th>משמעות</th></tr></thead>
+      <tbody>
+        <tr><th>שפה</th><td class="sat-cell" data-label="SAT"><span class="sat">כולה באנגלית</span> — קריאה ומתמטיקה</td><td data-label="פסיכומטרי">עברית (או שפות נוספות), בלי פרק אנגלית</td><td class="meaning-cell" data-label="משמעות">אם האנגלית שלכם חזקה, ה־SAT מנצל אותה; אם העברית חזקה בהרבה, לפסיכומטרי יש יתרון טבעי.</td></tr>
+        <tr><th>מבנה</th><td class="sat-cell" data-label="SAT">2 חלקים: Reading and Writing ו־Math, כל אחד ב־2 מודולים</td><td data-label="פסיכומטרי">מטלת כתיבה + 5 פרקים: מילולי וכמותי (אחד ניסיוני)</td><td class="meaning-cell" data-label="משמעות">ה־SAT ממוקד בשני תחומים בלבד; בפסיכומטרי מתמודדים גם עם כתיבה וגם עם פרק ניסיוני שלא נספר בציון.</td></tr>
+        <tr><th>זמן</th><td class="sat-cell" data-label="SAT">שעתיים ו־14 דקות + הפסקה של 10 דקות</td><td data-label="פסיכומטרי">כ־2 שעות ו־10 דקות, בלי הפסקות</td><td class="meaning-cell" data-label="משמעות">משך הבחינה דומה, אבל ב־SAT יש הפסקה באמצע — לא צריך להחזיק ריכוז ברצף אחד ארוך.</td></tr>
+        <tr><th>חיבור</th><td class="sat-cell" data-label="SAT"><span class="sat">אין חיבור</span> — רק שאלות בחירה ומעט שאלות פתוחות במתמטיקה</td><td data-label="פסיכומטרי">חיבור של 30 דקות, שווה 25% מהציון המילולי</td><td class="meaning-cell" data-label="משמעות">מי שמתקשה לכתוב חיבור בעברית תחת לחץ זמן חוסך ב־SAT חלק משמעותי מהציון.</td></tr>
+        <tr><th>מחשבון</th><td class="sat-cell" data-label="SAT"><span class="sat">יש</span> — מחשבון Desmos מובנה לכל חלק המתמטיקה</td><td data-label="פסיכומטרי">אין מחשבון</td><td class="meaning-cell" data-label="משמעות">ב־SAT לא צריך לחשב הכול בראש — הדגש עובר להבנת השאלה ולדרך הפתרון.</td></tr>
+        <tr><th>פורמט</th><td class="sat-cell" data-label="SAT">דיגיטלי, באפליקציית Bluebook, ואדפטיבי: המודול השני מתאים את רמתו לביצועים בראשון</td><td data-label="פסיכומטרי">חוברת מודפסת וגיליון תשובות</td><td class="meaning-cell" data-label="משמעות">ב־SAT הבחינה מותאמת לרמה שלכם תוך כדי; בפסיכומטרי כולם מקבלים בדיוק את אותה חוברת.</td></tr>
+        <tr><th>סולם ציונים</th><td class="sat-cell" data-label="SAT">400–1600 (200–800 לכל חלק)</td><td data-label="פסיכומטרי">200–800</td><td class="meaning-cell" data-label="משמעות">אי אפשר להשוות את הציונים ישירות — בארץ ממירים את ציון ה־SAT לסולם הפסיכומטרי לפי נוסחת המוסד.</td></tr>
+        <tr><th>מועדים</th><td class="sat-cell" data-label="SAT">8 מועדים בשנה — מרץ, מאי, יוני, אוגוסט, ספטמבר, אוקטובר, נובמבר ודצמבר; בישראל נבחנים ביום ראשון</td><td data-label="פסיכומטרי">4 מועדים בשנה בישראל בלבד — אפריל (אביב), יולי (קיץ), ספטמבר (סתיו) ודצמבר (חורף)</td><td class="meaning-cell" data-label="משמעות">ל־SAT יש יותר הזדמנויות לגשת ולשפר, ואפשר להיבחן גם מחוץ לישראל.</td></tr>
+        <tr><th>עלות</th><td class="sat-cell" data-label="SAT">הבחינה עצמה <span class="sat">111 דולר</span> בישראל (בערך 350–400 ₪), וההכנה יכולה להיות <span class="sat">חינמית לגמרי</span> — כל החומר הרשמי של College Board ו־Khan Academy פתוח לכולם</td><td data-label="פסיכומטרי">אגרת הבחינה 495 ₪ (ועוד 315 ₪ לאמירנ״ט באנגלית), אבל רוב הניגשים לוקחים קורס הכנה שעולה בדרך כלל אלפי שקלים — לרוב 5,000–10,000 ₪ לקורס כיתתי</td><td class="meaning-cell" data-label="משמעות">הפער האמיתי הוא בהכנה: ב־SAT אפשר להגיע מוכנים בלי להוציא שקל על קורס, ובפסיכומטרי ההוצאה הכוללת לרוב גדולה בהרבה.</td></tr>
+        <tr><th>שימוש נוסף</th><td class="sat-cell" data-label="SAT"><span class="sat">מתקבל באוניברסיטאות בארץ ובעולם</span>, ובחלק מהמוסדות גם קובע רמת אנגלית</td><td data-label="פסיכומטרי">קבלה למוסדות בישראל; האנגלית נבחנת בנפרד באמירנ״ט</td><td class="meaning-cell" data-label="משמעות">ציון SAT אחד יכול לשרת קבלה גם בארץ וגם בחו״ל; הפסיכומטרי משרת רק את הארץ, והאנגלית נבחנת בנפרד.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+  </div>
 </section>
 
 <!-- 2 -->
@@ -1055,11 +1075,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
   <div class="fold-stack">
   <div class="fold">
-  <button type="button" class="qmap-toggle fold-toggle main-fold-toggle" aria-expanded="false" aria-controls="fold-tracks">
+  <button type="button" class="qmap-toggle fold-toggle main-fold-toggle" aria-expanded="true" aria-controls="fold-tracks">
     <span>מסלולים שבהם המבחן מתקבל</span>
     <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
   </button>
-  <div class="fold-panel" id="fold-tracks" hidden>
+  <div class="fold-panel" id="fold-tracks">
 
   <div class="uni-legend">
     <span><i class="yes" aria-hidden="true">✓</i> מה כן</span>
@@ -1302,13 +1322,13 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   </div>
 
   <div class="fold">
-  <button type="button" class="qmap-toggle fold-toggle main-fold-toggle" aria-expanded="false" aria-controls="fold-conversion">
+  <button type="button" class="qmap-toggle fold-toggle main-fold-toggle" aria-expanded="true" aria-controls="fold-conversion">
     <span>אופן המרת הציון</span>
     <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
   </button>
-  <div class="fold-panel" id="fold-conversion" hidden>
+  <div class="fold-panel" id="fold-conversion">
     <p class="conv-intro">אין טבלת המרה ארצית אחת — כל מוסד ממיר בדרך שלו, ולכן אותו ציון SAT יכול להיות שווה קצת אחרת בכל מקום.</p>
-    <div class="panel" style="margin-top:18px">
+    <div class="panel" style="margin-top:18px" id="calculator">
       <h3>מחשבון המרה: כמה הציון שלכם שווה בארץ?</h3>
       <p class="sub">הזיזו את הסליידרים לציוני החלקים שלכם וראו את ההמרה לפי הנוסחאות המפורסמות. שימו לב כמה המשקל של המתמטיקה משנה את התוצאה.</p>
     <div class="grid2">
@@ -1358,11 +1378,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   <div class="domains">
     <div class="card">
       <h3>Reading and Writing — 54 שאלות, 64 דקות</h3>
-      <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-domains-rw">
+      <button type="button" class="qmap-toggle fold-toggle" aria-expanded="true" aria-controls="fold-domains-rw">
         <span>ארבעת התחומים בחלק האנגלית</span>
         <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
       </button>
-      <div class="fold-panel" id="fold-domains-rw" hidden>
+      <div class="fold-panel" id="fold-domains-rw">
       <p style="color:var(--muted); margin-bottom:12px">כל שאלה מגיעה עם קטע קצר משלה (25–150 מילים) ושאלה אחת עליו. בערך 71 שניות לשאלה.</p>
       <ol>
         <li><b>Craft and Structure</b><span>משמעות מילים בהקשר, מבנה ומטרה של טקסט, קשר בין שני טקסטים.</span></li>
@@ -1374,11 +1394,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </div>
     <div class="card">
       <h3>Math — 44 שאלות, 70 דקות</h3>
-      <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-domains-math">
+      <button type="button" class="qmap-toggle fold-toggle" aria-expanded="true" aria-controls="fold-domains-math">
         <span>ארבעת התחומים בחלק המתמטיקה</span>
         <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
       </button>
-      <div class="fold-panel" id="fold-domains-math" hidden>
+      <div class="fold-panel" id="fold-domains-math">
       <p style="color:var(--muted); margin-bottom:12px">כ־75% שאלות בחירה והשאר תשובה פתוחה שמקלידים. בערך 95 שניות לשאלה, עם מחשבון Desmos לאורך כל החלק.</p>
       <ol>
         <li><b>Algebra</b><span>משוואות ליניאריות, מערכות משוואות, אי־שוויונים ופונקציות.</span></li>
@@ -1410,21 +1430,13 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </div>
     <div class="card">
       <h3>מה זה ״אדפטיבי״?</h3>
-      <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-adaptive" aria-label="מה זה ״אדפטיבי״? — פתחו את ההסבר">
-        <span>פתחו את ההסבר</span>
-        <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-      </button>
-      <div class="fold-panel" id="fold-adaptive" hidden>
+      <div class="fold-panel" id="fold-adaptive">
       <p>המודול הראשון בכל חלק מכיל תמהיל של שאלות קלות, בינוניות וקשות. לפי הביצועים בו, המודול השני יהיה קשה יותר או קל יותר בממוצע — וזה גם קובע את תקרת הציון בחלק. לכן חשוב לא לזלזל במודול הראשון.</p>
       </div>
     </div>
     <div class="card">
       <h3>כלי הבחינה</h3>
-      <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-exam-tools" aria-label="כלי הבחינה — פתחו את ההסבר">
-        <span>פתחו את ההסבר</span>
-        <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-      </button>
-      <div class="fold-panel" id="fold-exam-tools" hidden>
+      <div class="fold-panel" id="fold-exam-tools">
       <p>ב־Bluebook יש שעון לכל מודול, סימון שאלות לחזרה, מחיקת תשובות, הדגשה בטקסט ומחשבון Desmos. בכל מודול יש גם 2 שאלות ניסיוניות שלא נספרות בציון — אי אפשר לדעת אילו, אז עונים על הכול.</p>
       </div>
     </div>
@@ -1445,11 +1457,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   <div class="step-cards">
 <article class="topic">
   <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg></span><h4>לפתוח יוזר ב־College Board</h4></div>
-  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-step-collegeboard">
-    <span>מה חשוב בהרשמה + קישור לאתר</span>
-    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-  </button>
-  <div class="fold-panel" id="fold-step-collegeboard" hidden>
+  <div class="fold-panel" id="fold-step-collegeboard">
   <p>הם הארגון האמריקאי שאחראי על הקבלה לקולג׳ים ועל בחינת ה־SAT. הרישום הוא ארוך ונוגע לתלמידים אמריקאים — תעשו Skip על מה שאפשר.</p>
   <p><b>דברים חשובים בזמן ההרשמה:</b></p>
   <ol>
@@ -1462,11 +1470,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
 <article class="topic">
   <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.4-4-2-8-2v14c4 0 6.2.6 8 2 1.8-1.4 4-2 8-2V4c-4 0-6.2.6-8 2z"/><path d="M12 6v14"/></svg></span><h4 lang="en" dir="ltr">Bluebook</h4></div>
-  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-step-bluebook">
-    <span>הסבר על התוכנה + קישור לאתר</span>
-    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-  </button>
-  <div class="fold-panel" id="fold-step-bluebook" hidden>
+  <div class="fold-panel" id="fold-step-bluebook">
   <p>זו התוכנה שבה נבחנים ועושים סימולציות רשמיות. היוזר בתוכנה זהה ליוזר של College Board. התוכנה עצמה בזמן הבחינה הרשמית משתלטת לכם על המחשב ולא תוכלו לפתוח אפליקציות אחרות.</p>
   <a class="topic-link" href="https://bluebook.collegeboard.org" target="_blank" rel="noopener">לאתר Bluebook</a>
   </div>
@@ -1474,11 +1478,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
 <article class="topic">
   <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10.5h16M8 3.5V7M16 3.5V7"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg></span><h4>להירשם לבחינה</h4></div>
-  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-step-register">
-    <span>איפה נבחנים בארץ + קישור להרשמה</span>
-    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-  </button>
-  <div class="fold-panel" id="fold-step-register" hidden>
+  <div class="fold-panel" id="fold-step-register">
   <p>הדבר הראשון הוא להירשם — המקומות נגמרים מהר. כדאי לגשת במקום שיחסית קרוב אליכם, כי גם ככה יום הבחינה הוא מלחיץ והבחינה מתחילה מוקדם, בשמונה בבוקר.</p>
   <p><b>איפה נבחנים בארץ?</b> נכון למועד דצמבר 2026 היו בישראל שני מרכזי בחינה: <span lang="en">Eastern Mediterranean International School (EMIS)</span> בכפר הירוק, רמת השרון — נוח למי שמגיע מהמרכז; ו־<span lang="fr">Collège des Frères</span> בעיר העתיקה בירושלים. המרכזים הפתוחים משתנים ממועד למועד, אז בזמן ההרשמה בודקים בחיפוש המרכזים הרשמי של College Board איזה מרכז פתוח במועד שלכם, ונרשמים מוקדם כי המקומות מתמלאים.</p>
   <a class="topic-link" href="https://satsuite.collegeboard.org/sat/registration" target="_blank" rel="noopener">להרשמה לבחינה ב־College Board</a>
@@ -1967,6 +1967,8 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       <p>המילים שחוזרות שוב ושוב בבחינה — גם ב־Reading and Writing וגם בשאלות המתמטיקה, שבהן לפעמים הקושי הוא לא החישוב אלא להבין מה בכלל שואלים. חפשו מילה באנגלית או בעברית, סננו לפי חלק, או הסתירו את התרגומים ובחנו את עצמכם: לחיצה על כרטיס חושפת את התרגום.</p>
     </div>
   </div>
+  <!-- PDF version: remove "hidden" from the next line when the file is ready -->
+  <div class="dict-pdf-wrap" hidden>
   <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-dict-pdf">
     <span>פרטים על גרסת ה־PDF של המילון (בקרוב)</span>
     <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
@@ -1992,6 +1994,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       <div class="pdf-line mid"></div>
       <div class="pdf-foot">רידינג + מתמטיקה</div>
     </div>
+  </div>
   </div>
   </div>
   <div class="dict-tools">
@@ -2148,7 +2151,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </article>
   </div>
 
-  <div class="panel" style="margin-top:18px">
+  <div class="panel" style="margin-top:18px" id="planner">
     <h3>מתכנן למידה אישי</h3>
     <p class="sub">הערכה גסה לפי הפער בין הציון הנוכחי ליעד. את הציון הנוכחי מגלים ממבחן אבחון אחד ב־Bluebook — לא מניחוש.</p>
     <div class="grid2">
@@ -2455,7 +2458,8 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   ];
   var PAGES = ORDER.concat(SUBPAGES);
   /* old in-page anchors still land on the right page */
-  var ALIASES = {"fit-checker":"why", "dictionary-pdf":"dictionary", "howlong":"faq"};
+  var ALIASES = {"fit-checker":"why", "dictionary-pdf":"dictionary", "howlong":"faq",
+                 "planner":"faq", "calculator":"israel", "compare":"why"};
   var pageEls = {};
   PAGES.forEach(function(p){ pageEls[p.id] = document.querySelector('[data-page="' + p.id + '"]'); });
   var navLinks = document.querySelectorAll("[data-nav]");
@@ -2542,7 +2546,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     var changed = current !== id;
     current = id;
     var target = targetId ? document.getElementById(targetId) : null;
-    if(target && targetId !== id){
+    if(target && targetId !== id && target.getClientRects().length){
       /* explicit in-page anchor (old #fit-checker-style links): land on it */
       guardScroll(function(){ scrollToTarget(target); });
     } else {
@@ -2557,6 +2561,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   /* a deep link into folded content opens the fold(s) around it */
   function openFoldsFor(el){
     while(el){
+      if(el.tagName === "DETAILS") el.open = true;
       if(el.classList && el.classList.contains("fold-panel") && el.hidden){
         el.hidden = false;
         var b = document.querySelector('[aria-controls="' + el.id + '"]');
@@ -2569,7 +2574,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     var hash = (location.hash || "").replace(/^#/, "");
     if(pageEls[hash]) show(hash, null, focusHeading);
     else if(ALIASES[hash]){
-      if(hash === "howlong"){ var d = document.getElementById("howlong"); if(d) d.open = true; }
+      if(hash === "fit-checker") openFoldsFor(document.getElementById("fold-quiz"));
       openFoldsFor(document.getElementById(hash));
       show(ALIASES[hash], hash, false);
     }
