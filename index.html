@@ -113,12 +113,11 @@
    in flight when a page link is tapped keeps scrolling the new page and
    lands it at its end. Page changes jump straight to the top; the quiz
    asks for smooth scrolling explicitly where it wants it. */
-html{scroll-behavior:auto}
+html{scroll-behavior:auto; background:#ffffff}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 body{
   margin:0; background:var(--bg); color:var(--ink); overflow-anchor:none;
   font-family:"Assistant",system-ui,sans-serif; font-size:17px; line-height:1.65;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 h1,h2,h3{font-family:"Assistant",system-ui,sans-serif; font-weight:700; line-height:1.18; letter-spacing:-.01em; margin:0}
 p{margin:0}
@@ -683,8 +682,12 @@ details .faq-body>p{padding-bottom:0; margin-bottom:18px}
 details .faq-body .card p,details .faq-body .panel p{padding-bottom:0; max-width:none}
 details .faq-body .note{max-width:none}
 
-/* footer: simple light ending */
-footer{background:#fff5f9; border-top:1px solid #f3d3e0; padding:34px 0 44px}
+/* footer: simple light ending — the Noa thanks strip is light pink, never dark,
+   and its pink extends through the bottom safe-area padding to the page edge */
+footer{
+  margin:0; background:#fff5f9; border-top:1px solid #f3d3e0;
+  padding:34px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
 .footer-thanks{margin:0 auto; max-width:52em; text-align:center; font-size:1.08rem; color:#b8325f}
 .footer-thanks strong{color:#9c1c4a}
 
