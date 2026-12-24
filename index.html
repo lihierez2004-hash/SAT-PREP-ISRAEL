@@ -374,8 +374,8 @@ select,input[type=number]{
 .steps h3{font-size:1.3rem; margin-bottom:4px}
 .steps p{color:var(--muted); max-width:52em}
 
-/* purpose strip */
-.purpose{background:#fff4d6; border-bottom:1px solid #e8d9a8; padding:26px 0}
+/* purpose strip: explanation + tool bubbles share one warm band */
+.purpose{background:#fff4d6; border-bottom:1px solid #e8d9a8; padding:34px 0 62px}
 .purpose .wrap{display:grid; grid-template-columns:auto 1fr; gap:8px 28px; align-items:start}
 .purpose .mark{font-size:2rem; font-weight:800; line-height:1.1; color:#7a5200; white-space:nowrap}
 .purpose p{font-size:1.08rem; max-width:58em}
@@ -711,22 +711,19 @@ main section.page-section{padding:42px 0 66px; scroll-margin-top:0}
 .back-link{display:inline-flex; align-items:center; gap:8px; margin-bottom:26px; text-decoration:none; font-weight:800}
 .back-link:hover{text-decoration:underline}
 
-/* home: tools index */
-.home-index{padding:58px 0 76px}
-.home-index h2{font-size:clamp(1.9rem,4vw,2.6rem)}
-.home-index .home-sub{color:var(--muted); font-size:1.08rem; margin-top:10px; max-width:44em}
-.home-tools{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:30px}
+/* home: tool bubbles continuing the "מה יש כאן?" explanation, one warm color */
+.home-tools{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:36px}
 a.tool-bubble{
   display:flex; align-items:center; justify-content:center; text-align:center;
   min-height:76px; padding:16px 30px; border-radius:999px;
-  background:#d6ecfa; color:var(--deep); text-decoration:none;
-  transition:background .15s ease, color .15s ease;
+  background:#fbe3a1; border:1.5px solid #e8c96a; color:#5c3e00; text-decoration:none;
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
 }
-a.tool-bubble:hover{background:#b9def6; color:#003a70}
+a.tool-bubble:hover{background:#f5d27a; border-color:#d9ae3f; color:#4d3200}
 a.tool-bubble h3{margin:0; font-size:1.38rem; line-height:1.3}
 @media (max-width:760px){
-  .home-index{padding:42px 0 56px}
-  .home-tools{grid-template-columns:1fr; gap:12px; margin-top:24px}
+  .purpose{padding:28px 0 48px}
+  .home-tools{grid-template-columns:1fr; gap:12px; margin-top:28px}
   a.tool-bubble{min-height:64px; padding:14px 24px}
   a.tool-bubble h3{font-size:1.24rem}
 }
@@ -773,29 +770,24 @@ a.tool-bubble h3{margin:0; font-size:1.38rem; line-height:1.3}
 
 <div class="purpose">
   <div class="wrap">
-    <div class="mark">מה יש כאן?</div>
+    <h2 class="mark">מה יש כאן?</h2>
     <div>
       <p>האתר הזה נבנה עבור החברים של ליהיא והראל, החברים שלהם וכל מי שמעוניין ומתעניין. לגשת ל־SAT זה צעד אמיץ ומשתלם, כאן קיבצנו את כל הטיפים שהבנו לאורך הדרך, ההבהרות שהיינו רוצים עבורנו בתחילת הלמידה ומה בסוף גרם לנו להצליח.</p>
       <p>הכל נמצא באינטרנט והכל בחינם לגמרי, כאן תוכלו למצוא את רוב התשובות לשאלות הכי טובות בדרך.</p>
     </div>
   </div>
-</div>
-
-
-
-<main class="wrap home-index">
-  <h2>כלים</h2>
-  <p class="home-sub">כל מה שיש באתר, במקום אחד. אפשר להתחיל מההתחלה ולעבור לפי הסדר, או לקפוץ ישר למה שמעניין אתכם עכשיו.</p>
-  <div class="home-tools">
-    <a class="tool-bubble" href="#why"><h3>מתי SAT על פסיכומטרי?</h3></a>
-    <a class="tool-bubble" href="#israel"><h3>איפה ואיך מקבלות אוניברסיטאות SAT</h3></a>
-    <a class="tool-bubble" href="#structure"><h3>מבנה הבחינה ורקע</h3></a>
-    <a class="tool-bubble" href="#steps"><h3>צעדים ראשונים להתחלת הלמידה</h3></a>
-    <a class="tool-bubble" href="#where"><h3>איפה ללמוד כל דבר</h3></a>
-    <a class="tool-bubble" href="#dictionary"><h3>מילון SAT לישראלים</h3></a>
-    <a class="tool-bubble" href="#faq"><h3>שאלות נפוצות</h3></a>
+  <div class="wrap">
+    <nav class="home-tools" aria-label="כל הכלים באתר">
+      <a class="tool-bubble" href="#why"><h3>מתי SAT על פסיכומטרי?</h3></a>
+      <a class="tool-bubble" href="#israel"><h3>איפה ואיך מקבלות אוניברסיטאות SAT</h3></a>
+      <a class="tool-bubble" href="#structure"><h3>מבנה הבחינה ורקע</h3></a>
+      <a class="tool-bubble" href="#steps"><h3>צעדים ראשונים להתחלת הלמידה</h3></a>
+      <a class="tool-bubble" href="#where"><h3>איפה ללמוד כל דבר</h3></a>
+      <a class="tool-bubble" href="#dictionary"><h3>מילון SAT לישראלים</h3></a>
+      <a class="tool-bubble" href="#faq"><h3>שאלות נפוצות</h3></a>
+    </nav>
   </div>
-</main>
+</div>
 </div>
 
 <main class="wrap pages">
