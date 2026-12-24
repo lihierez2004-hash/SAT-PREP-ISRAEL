@@ -667,6 +667,9 @@ select,input[type=number]{
 }
 
 /* mentoring: intro card + leave-details form (opens a prefilled email) */
+.mentor-about{background:#fff8dc; border-color:#e0bd55}
+.mentor-about p{font-size:1.08rem}
+.mentor-about .mentor-offer{font-weight:800; color:#4d3800}
 .mentor-form label.field{margin-bottom:18px}
 .mentor-form label.field span{display:block}
 .mentor-form label.field small{font-weight:600; color:var(--muted); font-size:.88rem}
@@ -2142,30 +2145,25 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
     <div class="sec-num" aria-hidden="true">✦</div>
     <div>
       <h2>ליווי אישי</h2>
-      <p>היי, אני ליהי. קיבלתי 1550 ב־SAT, ואת כל הדרך לשם עשיתי בעצמי — בלי קורס, מהמקורות החינמיים שכאן באתר. אני מכירה את הדרך הזו מנקודת המבט של ישראלים: ההתלבטות מול הפסיכומטרי, הלמידה לבד, ובחירת המועד והמקורות הנכונים.</p>
-      <p>אם אתם רוצים שמישהו ילווה אתכם אישית בדרך — אשמח לעזור.</p>
+      <p>במידה ואתם מעוניינים בליווי / הדרכה אישיים, מוזמנים להשאיר כאן פרטים ונחזור אליכם בהקדם.</p>
     </div>
   </div>
 
   <div class="grid2">
-    <article class="card">
-      <h3>מה כולל הליווי?</h3>
-      <ul class="ticks">
-        <li><b>בניית תוכנית למידה אישית</b> — לפי נקודת הפתיחה שלכם, ציון היעד והזמן שיש לכם עד המועד.</li>
-        <li><b>מעקב לאורך הדרך</b> — בודקים יחד את ההתקדמות והסימולציות, ומתאימים את התוכנית כשצריך.</li>
-        <li><b>הכוונה בבחירות</b> — באילו מקורות חינמיים להתמקד, מתי לעשות סימולציה, ולאיזה מועד להירשם.</li>
-      </ul>
-      <div class="note"><b>בלי קסמים:</b> הליווי לא מחליף את הלמידה עצמה, ואין הבטחות לציון. הוא עוזר ללמוד בצורה ממוקדת, בלי לבזבז זמן על הדברים הלא נכונים.</div>
+    <article class="card mentor-about">
+      <p>אנחנו ליהי והראל, שנינו ניגשנו ל־SAT בשנה האחרונה. קיבלנו <b>1550</b> ו־<b>1510</b>, שנינו ישראלים ולא דוברים אנגלית כשפת אם.</p>
+      <p>אנחנו מכירים את הדרך ונשמח לעזור לכוון ולתמוך במהלך ההכנה לשלב המלחיץ הזה.</p>
+      <p class="mentor-offer">שיעורים פרטיים, שיחת טלפון לבירור מידע או כל דבר!</p>
     </article>
 
     <div class="panel">
       <h3>השאירו פרטים</h3>
-      <p class="sub">ספרו לי קצת על עצמכם ועל היעד שלכם, ואחזור אליכם.</p>
+      <p class="sub">ספרו לנו קצת על עצמכם ועל היעד שלכם, ונחזור אליכם בהקדם.</p>
       <form class="mentor-form" id="mentor-form" novalidate>
         <label class="field"><span>שם</span>
           <input type="text" id="mentor-name" name="name" autocomplete="name" required placeholder="השם שלכם">
         </label>
-        <label class="field"><span>טלפון או אימייל <small>— כדי שאוכל לחזור אליכם</small></span>
+        <label class="field"><span>טלפון או אימייל <small>— כדי שנוכל לחזור אליכם</small></span>
           <input type="text" id="mentor-contact" name="contact" autocomplete="email" required placeholder="050-0000000 או name@example.com">
         </label>
         <div class="mentor-pair">
@@ -2177,7 +2175,7 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
           </label>
         </div>
         <label class="field"><span>הודעה חופשית</span>
-          <textarea id="mentor-message" name="message" placeholder="איפה אתם עומדים עכשיו? מה הכי קשה? כל מה שחשוב שאדע…"></textarea>
+          <textarea id="mentor-message" name="message" placeholder="איפה אתם עומדים עכשיו? מה הכי קשה? כל מה שחשוב שנדע…"></textarea>
         </label>
         <button type="submit" class="btn-solid mentor-submit">שליחה</button>
         <p class="mentor-note">הפרטים נשלחים במייל: לחיצה על ״שליחה״ תפתח אצלכם מייל מוכן עם הפרטים ממולאים — נשאר רק ללחוץ ״שלח״ באפליקציית המייל.</p>
@@ -2395,14 +2393,14 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
       var message = document.getElementById("mentor-message").value.trim();
       var status = document.getElementById("mentor-status");
       if(!name || !contact){
-        status.innerHTML = "<b>רגע אחד:</b> כדי שאוכל לחזור אליכם צריך למלא שם וטלפון או אימייל.";
+        status.innerHTML = "<b>רגע אחד:</b> כדי שנוכל לחזור אליכם צריך למלא שם וטלפון או אימייל.";
         status.classList.add("show");
         document.getElementById(!name ? "mentor-name" : "mentor-contact").focus();
         return;
       }
       var subject = "ליווי אישי ל־SAT — " + name;
       var lines = [
-        "היי ליהי, אשמח לשמוע על ליווי אישי ללמידה ל־SAT.",
+        "היי ליהי והראל, אשמח לשמוע על ליווי אישי ללמידה ל־SAT.",
         "",
         "שם: " + name,
         "טלפון / אימייל: " + contact
