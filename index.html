@@ -747,6 +747,13 @@ a.tool-bubble{
 }
 a.tool-bubble:hover{background:#d3e0ef; border-color:#a9bfd6; color:#0d2a44}
 a.tool-bubble h3{margin:0; font-size:1.38rem; line-height:1.3}
+/* personal mentoring stands apart from the free tools: soft yellow, golden rim */
+a.tool-bubble.mentor-bubble{
+  background:#fff3c4; border:2px solid #e0bd55; color:#4d3800;
+  box-shadow:0 4px 14px rgba(180,140,20,.18);
+}
+a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; color:#3d2c00}
+a.tool-bubble.mentor-bubble h3::before{content:"✦ "; color:#b8860b}
 @media (max-width:760px){
   .purpose{padding:28px 0 48px}
   .home-tools{grid-template-columns:1fr; gap:12px; margin-top:28px}
@@ -811,7 +818,7 @@ a.tool-bubble h3{margin:0; font-size:1.38rem; line-height:1.3}
       <a class="tool-bubble" href="#where"><h3>איפה ללמוד כל דבר</h3></a>
       <a class="tool-bubble" href="#dictionary"><h3>מילון SAT לישראלים</h3></a>
       <a class="tool-bubble" href="#faq"><h3>שאלות נפוצות</h3></a>
-      <a class="tool-bubble" href="#mentoring"><h3>ליווי אישי</h3></a>
+      <a class="tool-bubble mentor-bubble" href="#mentoring"><h3>ליווי אישי</h3></a>
     </nav>
   </div>
 </div>
