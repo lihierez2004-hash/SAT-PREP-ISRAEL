@@ -147,29 +147,15 @@ h1:focus,h2:focus,h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .scorecard .big{font-size:3.4rem; font-weight:800; line-height:1; color:var(--deep)}
 .scorecard .big small{font-size:1.15rem; color:var(--muted); font-weight:600}
 .bar{height:10px; border-radius:99px; background:#e3e3e3; overflow:hidden; margin:16px 0 6px; direction:ltr}
-.bar i{display:block; height:100%; width:100%; background:var(--royal); border-radius:99px}
+.bar i{display:block; height:100%; width:72%; background:var(--royal); border-radius:99px}
 .bar-labels{display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; direction:ltr}
 .stat-row{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:20px; text-align:center}
 .stat{background:var(--surface2); border-radius:4px; padding:12px 6px}
 .stat b{display:block; font-size:1.25rem; line-height:1.2}
 .stat span{font-size:.85rem; color:var(--muted)}
 
-/* ---------- nav: white bar, underlined links ---------- */
-nav.cats{
-  position:sticky; top:0; z-index:20; background:#ffffff;
-  border-bottom:1px solid var(--line); box-shadow:0 2px 10px rgba(0,0,0,.07);
-}
-nav.cats .wrap{display:flex; flex-wrap:wrap; gap:2px 6px}
-nav.cats a{
-  flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; min-height:52px;
-  padding:8px 12px; color:var(--ink); text-decoration:none; font-weight:600; font-size:.97rem;
-  border-bottom:3px solid transparent;
-}
-nav.cats a:hover{border-bottom-color:var(--ink)}
-nav.cats a b{color:var(--blue); font-weight:800}
-
 /* ---------- sections: white / light-gray bands ---------- */
-main section{position:relative; padding:68px 0; scroll-margin-top:64px}
+main section{position:relative; padding:68px 0; scroll-margin-top:16px}
 .sec-head{margin-bottom:32px}
 .sec-num{font-size:1rem; font-weight:800; letter-spacing:.14em; color:var(--blue); margin-bottom:14px}
 .sec-num::before{content:""; display:block; width:52px; height:3px; background:var(--ink); margin-bottom:12px}
@@ -413,7 +399,7 @@ select,input[type=number]{
   background:linear-gradient(90deg,#b3261e 0%,#e07b00 38%,#f2c200 52%,#2e9e5b 72%,#0057b8 100%)}
 .score-meter i{position:absolute; top:-5px; width:6px; height:24px; border-radius:3px; background:#111; transform:translateX(-50%)}
 .meter-labels{display:flex; justify-content:space-between; color:var(--muted); font-size:.88rem; font-weight:700; direction:ltr}
-.score-result{scroll-margin-top:130px}
+.score-result{scroll-margin-top:24px}
 .breakdown{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:22px}
 .breakdown .bd{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px}
 .breakdown .bd b{display:flex; justify-content:space-between; gap:8px}
@@ -442,7 +428,7 @@ select,input[type=number]{
   .prep-jump{grid-template-columns:1fr; gap:12px; margin-bottom:22px}
   .prep-jump a{min-height:64px; padding:15px 22px; font-size:1.22rem}
 }
-.prep-track{background:#ffffff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; scroll-margin-top:76px}
+.prep-track{background:#ffffff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; scroll-margin-top:16px}
 .prep-head{padding:26px 26px 20px; color:#fff}
 .prep-head.eng{background:linear-gradient(110deg,var(--royal),#4a5fd9)}
 .prep-head.math{background:linear-gradient(110deg,#006b8f,var(--teal))}
@@ -554,7 +540,7 @@ select,input[type=number]{
 .qmap-toggle[aria-expanded="true"]{background:var(--royal); color:#ffffff}
 .fold-panel{margin-top:18px}
 .fold-panel[hidden]{display:none!important}
-.fold-panel > .note:first-child{margin-top:0}
+.fold-panel > .note{margin-top:0}
 .topic .fold-toggle{min-height:54px; font-size:1.05rem}
 .card .fold-toggle{margin-top:14px; min-height:52px; font-size:1.02rem}
 .prep-body h4.fold-heading{margin:22px 0 0}
@@ -616,18 +602,14 @@ select,input[type=number]{
 /* dictionary */
 .dict-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
 .dict-search{flex:1 1 260px;min-height:52px;border:1.5px solid #9a9a9a;border-radius:999px;padding:10px 20px;background:#fff;color:var(--ink)}
-.dict-filters{display:flex;flex-wrap:wrap;gap:8px}
-.dict-filters button,.dict-toggle{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:9px 20px;font-weight:700}
-.dict-filters button[aria-pressed="true"],.dict-toggle[aria-pressed="true"]{background:var(--royal);border-color:var(--royal);color:#fff}
+.dict-toggle{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:9px 20px;font-weight:700}
+.dict-toggle[aria-pressed="true"]{background:var(--royal);border-color:var(--royal);color:#fff}
 .dict-count{color:var(--muted);font-weight:700;margin-bottom:18px}
 .dict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .dict-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;cursor:pointer}
 .dict-card:hover{border-color:var(--blue)}
 .dict-top{display:flex;justify-content:space-between;align-items:start;gap:10px}
 .dict-en{font-size:1.22rem;font-weight:800;color:var(--deep);text-align:left}
-.dict-tag{flex:0 0 auto;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px}
-.dict-tag.reading{background:#e9ebfb;color:var(--royal)}
-.dict-tag.math{background:#e0f2fa;color:#006b8f}
 .dict-he{margin-top:6px;color:var(--muted);font-size:1.02rem}
 .dict.hide-he .dict-card:not(.revealed) .dict-he{visibility:hidden}
 .dict.hide-he .dict-card:not(.revealed)::after{content:"לחצו לחשיפת התרגום";color:var(--blue);font-weight:700;font-size:.9rem}
@@ -712,7 +694,6 @@ footer a{color:#8fd8f8}
   th,td{padding:12px 13px}
   .steps li{padding-inline-start:60px}
   main section{padding:46px 0}
-  nav.cats a{font-size:.9rem; padding:6px 8px; min-height:46px}
 }
 
 /* ---------- separate pages: one category per page ---------- */
@@ -722,61 +703,27 @@ main section.page-section{padding:42px 0 66px; scroll-margin-top:0}
 .back-link{display:inline-flex; align-items:center; gap:8px; margin-bottom:26px; text-decoration:none; font-weight:800}
 .back-link:hover{text-decoration:underline}
 
-/* top navigation */
-nav.cats .nav-wrap{display:flex; align-items:center; gap:4px 10px}
-nav.cats .home-link{flex:0 0 auto; font-weight:800; color:var(--deep)}
-nav.cats .nav-links{display:flex; flex-wrap:wrap; gap:2px 2px; margin-inline-start:auto}
-nav.cats .nav-links a{padding:8px 10px; font-size:.95rem}
-nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--deep)}
-.menu-btn{
-  display:none; margin-inline-start:auto; align-items:center; gap:9px;
-  min-height:48px; padding:8px 16px; border:1.5px solid var(--ink); border-radius:999px;
-  background:#ffffff; color:var(--ink); font-weight:800;
-}
-.menu-btn svg{flex:0 0 auto}
-@media (max-width:900px){
-  nav.cats .nav-wrap{flex-wrap:wrap; padding-top:4px; padding-bottom:4px}
-  .menu-btn{display:inline-flex}
-  nav.cats .nav-links{display:none; width:100%; margin:4px 0 8px; flex-direction:column; gap:0}
-  nav.cats .nav-links.open{display:flex}
-  nav.cats .nav-links a{min-height:50px; padding:10px 12px; font-size:1.02rem; border-bottom:1px solid var(--line)}
-  nav.cats .nav-links a[aria-current="page"]{background:var(--chip); border-bottom-color:var(--line)}
-  nav.cats .home-link{min-height:52px}
-}
-
-/* home: category index */
-.home-index{padding-block:58px 76px}
+/* home: tools index */
+.home-index{padding:58px 0 76px}
 .home-index h2{font-size:clamp(1.9rem,4vw,2.6rem)}
 .home-index .home-sub{color:var(--muted); font-size:1.08rem; margin-top:10px; max-width:44em}
-.cat-bubbles{display:flex; flex-wrap:wrap; gap:14px; margin-top:30px}
-/* home: shortcuts to the interactive tools */
-.tool-links{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0 52px}
-.tool-link{
-  display:flex; align-items:center; justify-content:space-between; gap:14px;
-  min-height:84px; padding:18px 22px; border-radius:var(--radius);
-  background:var(--chip); border:1px solid #bcd5ee; color:var(--deep);
-  text-decoration:none; font-size:1.18rem; font-weight:800; line-height:1.3;
-  transition:background .15s ease, color .15s ease;
+.home-tools{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:30px}
+a.tool-card{
+  display:block; border:1px solid var(--line); border-radius:var(--radius);
+  background:#ffffff; padding:26px; margin-top:0; text-decoration:none; color:var(--ink);
+  transition:border-color .15s ease, background .15s ease;
 }
-.tool-link:hover{background:var(--deep); color:#ffffff}
-@media (max-width:760px){.tool-links{grid-template-columns:1fr; gap:11px; margin:18px 0 42px} .tool-link{min-height:62px; padding:14px 20px}}
-/* deep-linked blocks stop below the sticky nav */
-#calculator,#planner,#compare,#fit-checker,#howlong{scroll-margin-top:80px}
-.cat-bubble{
-  display:inline-flex; align-items:center; justify-content:center; text-align:center;
-  min-height:58px; padding:13px 28px; border-radius:999px;
-  background:#ffffff; color:var(--deep); text-decoration:none;
-  border:2px solid var(--blue); font-size:1.18rem; font-weight:800; line-height:1.3;
-  transition:background .15s ease, color .15s ease, border-color .15s ease;
-}
-.cat-bubble:hover{background:var(--blue); color:#ffffff}
-.cat-bubble:active{background:var(--deep); border-color:var(--deep); color:#ffffff}
+a.tool-card:hover{border-color:var(--blue); background:#f7fbff}
+a.tool-card:hover .topic-head h3{color:var(--deep); text-decoration:underline; text-underline-offset:5px}
+a.tool-card .topic-head h3{margin:0; font-size:1.38rem; line-height:1.3}
+a.tool-card p{color:var(--muted); max-width:52em}
+a.tool-card .tool-enter{display:inline-flex; align-items:center; gap:8px; margin-top:16px; font-weight:800; color:var(--deep)}
 @media (max-width:760px){
-  .home-index{padding-block:42px 56px}
-  .cat-bubbles{gap:11px; margin-top:24px}
-  .cat-bubble{flex:1 1 100%; min-height:56px; padding:12px 20px; font-size:1.1rem}
+  .home-index{padding:42px 0 56px}
+  .home-tools{grid-template-columns:1fr; gap:14px; margin-top:24px}
+  a.tool-card{padding:20px 18px}
+  a.tool-card .topic-head h3{font-size:1.24rem}
 }
-
 /* prev / next page navigation */
 .page-nav{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:52px; padding-top:28px; border-top:1px solid var(--line)}
 .page-nav a{
@@ -798,24 +745,6 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 </head>
 <body>
 
-<nav class="cats" aria-label="עמודי המדריך">
-  <div class="wrap nav-wrap">
-    <a class="home-link" href="#home" data-nav="home">דף הבית</a>
-    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">
-      <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-      תפריט הקטגוריות
-    </button>
-    <div class="nav-links" id="nav-links">
-      <a href="#why" data-nav="why"><b>1</b> מתי SAT</a>
-      <a href="#israel" data-nav="israel"><b>2</b> איפה ואיך מקבלות אוניברסיטאות SAT</a>
-      <a href="#structure" data-nav="structure"><b>3</b> מבנה ורקע</a>
-      <a href="#steps" data-nav="steps"><b>4</b> צעדים ראשונים</a>
-      <a href="#where" data-nav="where"><b>5</b> איפה ללמוד</a>
-      <a href="#dictionary" data-nav="dictionary"><b>6</b> מילון SAT</a>
-      <a href="#faq" data-nav="faq">שאלות נפוצות</a>
-    </div>
-  </div>
-</nav>
 
 
 <div class="page" data-page="home" id="home">
@@ -825,8 +754,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       <h1>המדריך המלא לניגש הישראלי ל-<span class="accent">SAT</span></h1>
       <p class="lede">מדריך בעברית לישראלים ששוקלים לגשת ל־SAT כחלופה לפסיכומטרי — כדי להתקבל לאוניברסיטאות השונות בארץ, או ללמוד בחו״ל. מה ההבדל בין SAT לפסיכומטרי, איפה זה מתקבל, איך הבחינה בנויה וכמה זמן צריך ללמוד — כאן תמצאו את התשובות לשאלות שלכם. <strong>SAT לא מיועד רק לדוברי אנגלית שפת אם — כל אחד עם השקעה ונכונות יכול ללמוד, לא להירתע!</strong></p>
       <div class="hero-cta">
-        <a class="btn" href="#calculator">כמה ה־SAT שלי שווה בארץ?</a>
-        <a class="btn ghost" href="#compare">השוואה בין SAT לפסיכומטרי</a>
+        <a class="btn" href="#why">השוואה בין SAT לפסיכומטרי</a>
         <a class="btn ghost" href="#where">מקורות מידע שאהבנו</a>
       </div>
     </div>
@@ -856,21 +784,48 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
 <main class="wrap home-index">
   <h2>כלים</h2>
-  <div class="tool-links">
-    <a class="tool-link" href="#calculator"><span>מחשבון המרה</span><span aria-hidden="true">←</span></a>
-    <a class="tool-link" href="#fit-checker"><span>שאלון ההתאמה: SAT או פסיכומטרי?</span><span aria-hidden="true">←</span></a>
-    <a class="tool-link" href="#planner"><span>מתכנן למידה אישי</span><span aria-hidden="true">←</span></a>
-  </div>
-  <h2>בחרו קטגוריה</h2>
-  <p class="home-sub">כל בועה מובילה לעמוד נפרד. אפשר להתחיל מההתחלה ולעבור לפי הסדר, או לקפוץ ישר למה שמעניין אתכם עכשיו.</p>
-  <div class="cat-bubbles">
-    <a class="cat-bubble" href="#why">מתי SAT על פסיכומטרי?</a>
-    <a class="cat-bubble" href="#israel">איפה ואיך מקבלות אוניברסיטאות SAT</a>
-    <a class="cat-bubble" href="#structure">מבנה הבחינה ורקע</a>
-    <a class="cat-bubble" href="#steps">צעדים ראשונים להתחלת הלמידה</a>
-    <a class="cat-bubble" href="#where">איפה ללמוד כל דבר</a>
-    <a class="cat-bubble" href="#dictionary">מילון SAT</a>
-    <a class="cat-bubble" href="#faq">שאלות נפוצות</a>
+  <p class="home-sub">כל מה שיש באתר, במקום אחד. אפשר להתחיל מההתחלה ולעבור לפי הסדר, או לקפוץ ישר למה שמעניין אתכם עכשיו.</p>
+  <div class="home-tools">
+    <a class="topic tool-card" href="#why">
+      <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12"/><path d="M12 6L5 6m7 0l7 0"/><path d="M5 6l-2.4 5a3.4 3.4 0 0 0 4.8 0z"/><path d="M19 6l-2.4 5a3.4 3.4 0 0 0 4.8 0z"/></svg></span><h3>מתי SAT על פסיכומטרי?</h3></div>
+      <p>השוואה מלאה בין שתי הבחינות, ושאלון התאמה קצר שיעזור להחליט מה משחק לטובתכם.</p>
+      <span class="tool-enter">לכניסה ←</span>
+    </a>
+    <a class="topic tool-card" href="#israel">
+      <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9"/><path d="M2.5 12L12 4l9.5 8z"/></svg></span><h3>איפה ואיך מקבלות אוניברסיטאות SAT</h3></div>
+      <p>באילו מסלולים הציון מתקבל בכל אוניברסיטה, ואיך ממירים אותו לציון פסיכומטרי — כולל מחשבון המרה.</p>
+      <span class="tool-enter">לכניסה ←</span>
+    </a>
+    <a class="topic tool-card" href="#structure">
+      <div class="topic-head"><span class="topic-icon teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><h3>מבנה הבחינה ורקע</h3></div>
+      <p>איך הבחינה בנויה: המודולים, הזמנים, הניקוד — ולמה המודול הראשון מכריע.</p>
+      <span class="tool-enter">לכניסה ←</span>
+    </a>
+    <a class="topic tool-card" href="#steps">
+      <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="M13 8l-2.5 4L13 15l1 5"/><path d="M10.5 12L7 14M13 10l3 2 2.5.5"/></svg></span><h3>צעדים ראשונים להתחלת הלמידה</h3></div>
+      <p>שלושה דברים שעושים ממש בהתחלה: יוזר ב־College Board, היכרות עם Bluebook, והרשמה למועד.</p>
+      <span class="tool-enter">לכניסה ←</span>
+    </a>
+    <a class="topic tool-card" href="#where">
+      <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.4-4-2-8-2v14c4 0 6.2.6 8 2 1.8-1.4 4-2 8-2V4c-4 0-6.2.6-8 2z"/><path d="M12 6v14"/></svg></span><h3>איפה ללמוד כל דבר</h3></div>
+      <p>המקורות החינמיים והרשמיים למתמטיקה ולאנגלית, בנפרד — מה ללמוד ובאיזה סדר.</p>
+      <span class="tool-enter">לכניסה ←</span>
+    </a>
+    <a class="topic tool-card" href="#tools">
+      <div class="topic-head"><span class="topic-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 1 5.2-3.8l-2.9 2.9 1 2.4 2.4 1 2.9-2.9a4 4 0 0 1-5.3 5L8 21.2a2 2 0 0 1-2.8-2.8l9.3-9.3a4 4 0 0 1 0-2.6z"/></svg></span><h3>כלי למידה חוצי נושא</h3></div>
+      <p>NotebookLM, YouTube ו־TopTier Prep — כלים שעובדים בשני חלקי הבחינה והופכים את התרגול ליעיל יותר.</p>
+      <span class="tool-enter">לכניסה ←</span>
+    </a>
+    <a class="topic tool-card" href="#dictionary">
+      <div class="topic-head"><span class="topic-icon teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 19a1 1 0 0 1 1-1h13"/><path d="M9 8h6M9 11.5h4"/></svg></span><h3>מילון SAT לישראלים</h3></div>
+      <p>מילות המתמטיקה שחוזרות בשאלות, עם תרגום לעברית, חיפוש ואפשרות לבחון את עצמכם.</p>
+      <span class="tool-enter">לכניסה ←</span>
+    </a>
+    <a class="topic tool-card" href="#faq">
+      <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2A2.6 2.6 0 1 1 12 12.4V14"/><path d="M12 17.2h.01"/></svg></span><h3>שאלות נפוצות</h3></div>
+      <p>כמה זמן ללמוד, מתי נבחנים בישראל, כמה פעמים אפשר לגשת ומה מביאים ביום הבחינה.</p>
+      <span class="tool-enter">לכניסה ←</span>
+    </a>
   </div>
 </main>
 </div>
@@ -879,7 +834,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
 <!-- 1 -->
 <section id="why" class="page page-section" data-page="why">
-  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
+  <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
     <div class="sec-num">1</div>
     <div>
@@ -890,11 +845,37 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
   <div class="fold-stack">
   <div class="fold">
-  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="true" aria-controls="fold-fit">
+  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-compare">
+    <span>טבלת ההשוואה המלאה: SAT מול פסיכומטרי</span>
+    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </button>
+  <div class="fold-panel" id="fold-compare" hidden>
+  <div class="table-wrap">
+    <table class="compare">
+      <colgroup><col class="col-label"><col class="col-sat"><col class="col-psych"><col class="col-meaning"></colgroup>
+      <thead><tr><th></th><th class="sat-head">SAT</th><th>פסיכומטרי</th><th>משמעות</th></tr></thead>
+      <tbody>
+        <tr><th>שפה</th><td class="sat-cell" data-label="SAT"><span class="sat">כולה באנגלית</span> — קריאה ומתמטיקה</td><td data-label="פסיכומטרי">עברית (או שפות נוספות), בלי פרק אנגלית</td><td class="meaning-cell" data-label="משמעות">אם האנגלית שלכם חזקה, ה־SAT מנצל אותה; אם העברית חזקה בהרבה, לפסיכומטרי יש יתרון טבעי.</td></tr>
+        <tr><th>מבנה</th><td class="sat-cell" data-label="SAT">2 חלקים: Reading and Writing ו־Math, כל אחד ב־2 מודולים</td><td data-label="פסיכומטרי">מטלת כתיבה + 5 פרקים: מילולי וכמותי (אחד ניסיוני)</td><td class="meaning-cell" data-label="משמעות">ה־SAT ממוקד בשני תחומים בלבד; בפסיכומטרי מתמודדים גם עם כתיבה וגם עם פרק ניסיוני שלא נספר בציון.</td></tr>
+        <tr><th>זמן</th><td class="sat-cell" data-label="SAT">שעתיים ו־14 דקות + הפסקה של 10 דקות</td><td data-label="פסיכומטרי">כ־2 שעות ו־10 דקות, בלי הפסקות</td><td class="meaning-cell" data-label="משמעות">משך הבחינה דומה, אבל ב־SAT יש הפסקה באמצע — לא צריך להחזיק ריכוז ברצף אחד ארוך.</td></tr>
+        <tr><th>חיבור</th><td class="sat-cell" data-label="SAT"><span class="sat">אין חיבור</span> — רק שאלות בחירה ומעט שאלות פתוחות במתמטיקה</td><td data-label="פסיכומטרי">חיבור של 30 דקות, שווה 25% מהציון המילולי</td><td class="meaning-cell" data-label="משמעות">מי שמתקשה לכתוב חיבור בעברית תחת לחץ זמן חוסך ב־SAT חלק משמעותי מהציון.</td></tr>
+        <tr><th>מחשבון</th><td class="sat-cell" data-label="SAT"><span class="sat">יש</span> — מחשבון Desmos מובנה לכל חלק המתמטיקה</td><td data-label="פסיכומטרי">אין מחשבון</td><td class="meaning-cell" data-label="משמעות">ב־SAT לא צריך לחשב הכול בראש — הדגש עובר להבנת השאלה ולדרך הפתרון.</td></tr>
+        <tr><th>פורמט</th><td class="sat-cell" data-label="SAT">דיגיטלי, באפליקציית Bluebook, ואדפטיבי: המודול השני מתאים את רמתו לביצועים בראשון</td><td data-label="פסיכומטרי">חוברת מודפסת וגיליון תשובות</td><td class="meaning-cell" data-label="משמעות">ב־SAT הבחינה מותאמת לרמה שלכם תוך כדי; בפסיכומטרי כולם מקבלים בדיוק את אותה חוברת.</td></tr>
+        <tr><th>סולם ציונים</th><td class="sat-cell" data-label="SAT">400–1600 (200–800 לכל חלק)</td><td data-label="פסיכומטרי">200–800</td><td class="meaning-cell" data-label="משמעות">אי אפשר להשוות את הציונים ישירות — בארץ ממירים את ציון ה־SAT לסולם הפסיכומטרי לפי נוסחת המוסד.</td></tr>
+        <tr><th>מועדים</th><td class="sat-cell" data-label="SAT">8 מועדים בשנה — מרץ, מאי, יוני, אוגוסט, ספטמבר, אוקטובר, נובמבר ודצמבר; בישראל נבחנים ביום ראשון</td><td data-label="פסיכומטרי">4 מועדים בשנה בישראל בלבד — אפריל (אביב), יולי (קיץ), ספטמבר (סתיו) ודצמבר (חורף)</td><td class="meaning-cell" data-label="משמעות">ל־SAT יש יותר הזדמנויות לגשת ולשפר, ואפשר להיבחן גם מחוץ לישראל.</td></tr>
+        <tr><th>עלות</th><td class="sat-cell" data-label="SAT">הבחינה עצמה <span class="sat">111 דולר</span> בישראל (בערך 350–400 ₪), וההכנה יכולה להיות <span class="sat">חינמית לגמרי</span> — כל החומר הרשמי של College Board ו־Khan Academy פתוח לכולם</td><td data-label="פסיכומטרי">אגרת הבחינה 495 ₪ (ועוד 315 ₪ לאמירנ״ט באנגלית), אבל רוב הניגשים לוקחים קורס הכנה שעולה בדרך כלל אלפי שקלים — לרוב 5,000–10,000 ₪ לקורס כיתתי</td><td class="meaning-cell" data-label="משמעות">הפער האמיתי הוא בהכנה: ב־SAT אפשר להגיע מוכנים בלי להוציא שקל על קורס, ובפסיכומטרי ההוצאה הכוללת לרוב גדולה בהרבה.</td></tr>
+        <tr><th>שימוש נוסף</th><td class="sat-cell" data-label="SAT"><span class="sat">מתקבל באוניברסיטאות בארץ ובעולם</span>, ובחלק מהמוסדות גם קובע רמת אנגלית</td><td data-label="פסיכומטרי">קבלה למוסדות בישראל; האנגלית נבחנת בנפרד באמירנ״ט</td><td class="meaning-cell" data-label="משמעות">ציון SAT אחד יכול לשרת קבלה גם בארץ וגם בחו״ל; הפסיכומטרי משרת רק את הארץ, והאנגלית נבחנת בנפרד.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+  </div>
+  <div class="fold">
+  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-fit">
     <span>למי SAT כנראה יתאים, ולמי פסיכומטרי?</span>
     <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
   </button>
-  <div class="fold-panel" id="fold-fit">
+  <div class="fold-panel" id="fold-fit" hidden>
   <div class="grid2">
     <div class="card">
       <h3>SAT כנראה יתאים לכם אם…</h3>
@@ -1034,37 +1015,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     <div class="score-result" id="fit-result" role="status"></div>
     </div>
   </div>
-  <div class="fold" id="compare" style="margin-top:28px">
-  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="true" aria-controls="fold-compare">
-    <span>טבלת ההשוואה המלאה: SAT מול פסיכומטרי</span>
-    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-  </button>
-  <div class="fold-panel" id="fold-compare">
-  <div class="table-wrap">
-    <table class="compare">
-      <colgroup><col class="col-label"><col class="col-sat"><col class="col-psych"><col class="col-meaning"></colgroup>
-      <thead><tr><th></th><th class="sat-head">SAT</th><th>פסיכומטרי</th><th>משמעות</th></tr></thead>
-      <tbody>
-        <tr><th>שפה</th><td class="sat-cell" data-label="SAT"><span class="sat">כולה באנגלית</span> — קריאה ומתמטיקה</td><td data-label="פסיכומטרי">עברית (או שפות נוספות), בלי פרק אנגלית</td><td class="meaning-cell" data-label="משמעות">אם האנגלית שלכם חזקה, ה־SAT מנצל אותה; אם העברית חזקה בהרבה, לפסיכומטרי יש יתרון טבעי.</td></tr>
-        <tr><th>מבנה</th><td class="sat-cell" data-label="SAT">2 חלקים: Reading and Writing ו־Math, כל אחד ב־2 מודולים</td><td data-label="פסיכומטרי">מטלת כתיבה + 5 פרקים: מילולי וכמותי (אחד ניסיוני)</td><td class="meaning-cell" data-label="משמעות">ה־SAT ממוקד בשני תחומים בלבד; בפסיכומטרי מתמודדים גם עם כתיבה וגם עם פרק ניסיוני שלא נספר בציון.</td></tr>
-        <tr><th>זמן</th><td class="sat-cell" data-label="SAT">שעתיים ו־14 דקות + הפסקה של 10 דקות</td><td data-label="פסיכומטרי">כ־2 שעות ו־10 דקות, בלי הפסקות</td><td class="meaning-cell" data-label="משמעות">משך הבחינה דומה, אבל ב־SAT יש הפסקה באמצע — לא צריך להחזיק ריכוז ברצף אחד ארוך.</td></tr>
-        <tr><th>חיבור</th><td class="sat-cell" data-label="SAT"><span class="sat">אין חיבור</span> — רק שאלות בחירה ומעט שאלות פתוחות במתמטיקה</td><td data-label="פסיכומטרי">חיבור של 30 דקות, שווה 25% מהציון המילולי</td><td class="meaning-cell" data-label="משמעות">מי שמתקשה לכתוב חיבור בעברית תחת לחץ זמן חוסך ב־SAT חלק משמעותי מהציון.</td></tr>
-        <tr><th>מחשבון</th><td class="sat-cell" data-label="SAT"><span class="sat">יש</span> — מחשבון Desmos מובנה לכל חלק המתמטיקה</td><td data-label="פסיכומטרי">אין מחשבון</td><td class="meaning-cell" data-label="משמעות">ב־SAT לא צריך לחשב הכול בראש — הדגש עובר להבנת השאלה ולדרך הפתרון.</td></tr>
-        <tr><th>פורמט</th><td class="sat-cell" data-label="SAT">דיגיטלי, באפליקציית Bluebook, ואדפטיבי: המודול השני מתאים את רמתו לביצועים בראשון</td><td data-label="פסיכומטרי">חוברת מודפסת וגיליון תשובות</td><td class="meaning-cell" data-label="משמעות">ב־SAT הבחינה מותאמת לרמה שלכם תוך כדי; בפסיכומטרי כולם מקבלים בדיוק את אותה חוברת.</td></tr>
-        <tr><th>סולם ציונים</th><td class="sat-cell" data-label="SAT">400–1600 (200–800 לכל חלק)</td><td data-label="פסיכומטרי">200–800</td><td class="meaning-cell" data-label="משמעות">אי אפשר להשוות את הציונים ישירות — בארץ ממירים את ציון ה־SAT לסולם הפסיכומטרי לפי נוסחת המוסד.</td></tr>
-        <tr><th>מועדים</th><td class="sat-cell" data-label="SAT">8 מועדים בשנה — מרץ, מאי, יוני, אוגוסט, ספטמבר, אוקטובר, נובמבר ודצמבר; בישראל נבחנים ביום ראשון</td><td data-label="פסיכומטרי">4 מועדים בשנה בישראל בלבד — אפריל (אביב), יולי (קיץ), ספטמבר (סתיו) ודצמבר (חורף)</td><td class="meaning-cell" data-label="משמעות">ל־SAT יש יותר הזדמנויות לגשת ולשפר, ואפשר להיבחן גם מחוץ לישראל.</td></tr>
-        <tr><th>עלות</th><td class="sat-cell" data-label="SAT">הבחינה עצמה <span class="sat">111 דולר</span> בישראל (בערך 350–400 ₪), וההכנה יכולה להיות <span class="sat">חינמית לגמרי</span> — כל החומר הרשמי של College Board ו־Khan Academy פתוח לכולם</td><td data-label="פסיכומטרי">אגרת הבחינה 495 ₪ (ועוד 315 ₪ לאמירנ״ט באנגלית), אבל רוב הניגשים לוקחים קורס הכנה שעולה בדרך כלל אלפי שקלים — לרוב 5,000–10,000 ₪ לקורס כיתתי</td><td class="meaning-cell" data-label="משמעות">הפער האמיתי הוא בהכנה: ב־SAT אפשר להגיע מוכנים בלי להוציא שקל על קורס, ובפסיכומטרי ההוצאה הכוללת לרוב גדולה בהרבה.</td></tr>
-        <tr><th>שימוש נוסף</th><td class="sat-cell" data-label="SAT"><span class="sat">מתקבל באוניברסיטאות בארץ ובעולם</span>, ובחלק מהמוסדות גם קובע רמת אנגלית</td><td data-label="פסיכומטרי">קבלה למוסדות בישראל; האנגלית נבחנת בנפרד באמירנ״ט</td><td class="meaning-cell" data-label="משמעות">ציון SAT אחד יכול לשרת קבלה גם בארץ וגם בחו״ל; הפסיכומטרי משרת רק את הארץ, והאנגלית נבחנת בנפרד.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  </div>
-  </div>
 </section>
 
 <!-- 2 -->
 <section id="israel" class="page page-section" data-page="israel">
-  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
+  <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
     <div class="sec-num">2</div>
     <div>
@@ -1075,11 +1030,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
   <div class="fold-stack">
   <div class="fold">
-  <button type="button" class="qmap-toggle fold-toggle main-fold-toggle" aria-expanded="true" aria-controls="fold-tracks">
+  <button type="button" class="qmap-toggle fold-toggle main-fold-toggle" aria-expanded="false" aria-controls="fold-tracks">
     <span>מסלולים שבהם המבחן מתקבל</span>
     <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
   </button>
-  <div class="fold-panel" id="fold-tracks">
+  <div class="fold-panel" id="fold-tracks" hidden>
 
   <div class="uni-legend">
     <span><i class="yes" aria-hidden="true">✓</i> מה כן</span>
@@ -1322,13 +1277,13 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   </div>
 
   <div class="fold">
-  <button type="button" class="qmap-toggle fold-toggle main-fold-toggle" aria-expanded="true" aria-controls="fold-conversion">
+  <button type="button" class="qmap-toggle fold-toggle main-fold-toggle" aria-expanded="false" aria-controls="fold-conversion">
     <span>אופן המרת הציון</span>
     <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
   </button>
-  <div class="fold-panel" id="fold-conversion">
+  <div class="fold-panel" id="fold-conversion" hidden>
     <p class="conv-intro">אין טבלת המרה ארצית אחת — כל מוסד ממיר בדרך שלו, ולכן אותו ציון SAT יכול להיות שווה קצת אחרת בכל מקום.</p>
-    <div class="panel" style="margin-top:18px" id="calculator">
+    <div class="panel" style="margin-top:18px">
       <h3>מחשבון המרה: כמה הציון שלכם שווה בארץ?</h3>
       <p class="sub">הזיזו את הסליידרים לציוני החלקים שלכם וראו את ההמרה לפי הנוסחאות המפורסמות. שימו לב כמה המשקל של המתמטיקה משנה את התוצאה.</p>
     <div class="grid2">
@@ -1355,7 +1310,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
 <!-- 3 -->
 <section id="structure" class="page page-section" data-page="structure">
-  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
+  <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
     <div class="sec-num">3</div>
     <div>
@@ -1378,11 +1333,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   <div class="domains">
     <div class="card">
       <h3>Reading and Writing — 54 שאלות, 64 דקות</h3>
-      <button type="button" class="qmap-toggle fold-toggle" aria-expanded="true" aria-controls="fold-domains-rw">
+      <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-domains-rw">
         <span>ארבעת התחומים בחלק האנגלית</span>
         <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
       </button>
-      <div class="fold-panel" id="fold-domains-rw">
+      <div class="fold-panel" id="fold-domains-rw" hidden>
       <p style="color:var(--muted); margin-bottom:12px">כל שאלה מגיעה עם קטע קצר משלה (25–150 מילים) ושאלה אחת עליו. בערך 71 שניות לשאלה.</p>
       <ol>
         <li><b>Craft and Structure</b><span>משמעות מילים בהקשר, מבנה ומטרה של טקסט, קשר בין שני טקסטים.</span></li>
@@ -1394,11 +1349,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </div>
     <div class="card">
       <h3>Math — 44 שאלות, 70 דקות</h3>
-      <button type="button" class="qmap-toggle fold-toggle" aria-expanded="true" aria-controls="fold-domains-math">
+      <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-domains-math">
         <span>ארבעת התחומים בחלק המתמטיקה</span>
         <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
       </button>
-      <div class="fold-panel" id="fold-domains-math">
+      <div class="fold-panel" id="fold-domains-math" hidden>
       <p style="color:var(--muted); margin-bottom:12px">כ־75% שאלות בחירה והשאר תשובה פתוחה שמקלידים. בערך 95 שניות לשאלה, עם מחשבון Desmos לאורך כל החלק.</p>
       <ol>
         <li><b>Algebra</b><span>משוואות ליניאריות, מערכות משוואות, אי־שוויונים ופונקציות.</span></li>
@@ -1430,13 +1385,21 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </div>
     <div class="card">
       <h3>מה זה ״אדפטיבי״?</h3>
-      <div class="fold-panel" id="fold-adaptive">
+      <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-adaptive" aria-label="מה זה ״אדפטיבי״? — פתחו את ההסבר">
+        <span>פתחו את ההסבר</span>
+        <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+      <div class="fold-panel" id="fold-adaptive" hidden>
       <p>המודול הראשון בכל חלק מכיל תמהיל של שאלות קלות, בינוניות וקשות. לפי הביצועים בו, המודול השני יהיה קשה יותר או קל יותר בממוצע — וזה גם קובע את תקרת הציון בחלק. לכן חשוב לא לזלזל במודול הראשון.</p>
       </div>
     </div>
     <div class="card">
       <h3>כלי הבחינה</h3>
-      <div class="fold-panel" id="fold-exam-tools">
+      <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-exam-tools" aria-label="כלי הבחינה — פתחו את ההסבר">
+        <span>פתחו את ההסבר</span>
+        <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+      <div class="fold-panel" id="fold-exam-tools" hidden>
       <p>ב־Bluebook יש שעון לכל מודול, סימון שאלות לחזרה, מחיקת תשובות, הדגשה בטקסט ומחשבון Desmos. בכל מודול יש גם 2 שאלות ניסיוניות שלא נספרות בציון — אי אפשר לדעת אילו, אז עונים על הכול.</p>
       </div>
     </div>
@@ -1445,7 +1408,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
 <!-- 4 -->
 <section id="steps" class="page page-section" data-page="steps">
-  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
+  <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
     <div class="sec-num">4</div>
     <div>
@@ -1457,7 +1420,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   <div class="step-cards">
 <article class="topic">
   <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg></span><h4>לפתוח יוזר ב־College Board</h4></div>
-  <div class="fold-panel" id="fold-step-collegeboard">
+  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-step-collegeboard">
+    <span>מה חשוב בהרשמה + קישור לאתר</span>
+    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </button>
+  <div class="fold-panel" id="fold-step-collegeboard" hidden>
   <p>הם הארגון האמריקאי שאחראי על הקבלה לקולג׳ים ועל בחינת ה־SAT. הרישום הוא ארוך ונוגע לתלמידים אמריקאים — תעשו Skip על מה שאפשר.</p>
   <p><b>דברים חשובים בזמן ההרשמה:</b></p>
   <ol>
@@ -1470,7 +1437,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
 <article class="topic">
   <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.4-4-2-8-2v14c4 0 6.2.6 8 2 1.8-1.4 4-2 8-2V4c-4 0-6.2.6-8 2z"/><path d="M12 6v14"/></svg></span><h4 lang="en" dir="ltr">Bluebook</h4></div>
-  <div class="fold-panel" id="fold-step-bluebook">
+  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-step-bluebook">
+    <span>הסבר על התוכנה + קישור לאתר</span>
+    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </button>
+  <div class="fold-panel" id="fold-step-bluebook" hidden>
   <p>זו התוכנה שבה נבחנים ועושים סימולציות רשמיות. היוזר בתוכנה זהה ליוזר של College Board. התוכנה עצמה בזמן הבחינה הרשמית משתלטת לכם על המחשב ולא תוכלו לפתוח אפליקציות אחרות.</p>
   <a class="topic-link" href="https://bluebook.collegeboard.org" target="_blank" rel="noopener">לאתר Bluebook</a>
   </div>
@@ -1478,7 +1449,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
 <article class="topic">
   <div class="topic-head"><span class="topic-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10.5h16M8 3.5V7M16 3.5V7"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg></span><h4>להירשם לבחינה</h4></div>
-  <div class="fold-panel" id="fold-step-register">
+  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-step-register">
+    <span>איפה נבחנים בארץ + קישור להרשמה</span>
+    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </button>
+  <div class="fold-panel" id="fold-step-register" hidden>
   <p>הדבר הראשון הוא להירשם — המקומות נגמרים מהר. כדאי לגשת במקום שיחסית קרוב אליכם, כי גם ככה יום הבחינה הוא מלחיץ והבחינה מתחילה מוקדם, בשמונה בבוקר.</p>
   <p><b>איפה נבחנים בארץ?</b> נכון למועד דצמבר 2026 היו בישראל שני מרכזי בחינה: <span lang="en">Eastern Mediterranean International School (EMIS)</span> בכפר הירוק, רמת השרון — נוח למי שמגיע מהמרכז; ו־<span lang="fr">Collège des Frères</span> בעיר העתיקה בירושלים. המרכזים הפתוחים משתנים ממועד למועד, אז בזמן ההרשמה בודקים בחיפוש המרכזים הרשמי של College Board איזה מרכז פתוח במועד שלכם, ונרשמים מוקדם כי המקומות מתמלאים.</p>
   <a class="topic-link" href="https://satsuite.collegeboard.org/sat/registration" target="_blank" rel="noopener">להרשמה לבחינה ב־College Board</a>
@@ -1490,7 +1465,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
 <!-- 5 -->
 <section id="where" class="page page-section" data-page="where">
-  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
+  <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
     <div class="sec-num">5</div>
     <div>
@@ -1959,16 +1934,14 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
 <!-- 6 -->
 <section id="dictionary" class="page page-section dict" data-page="dictionary">
-  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
+  <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
     <div class="sec-num">6</div>
     <div>
-      <h2>מילון SAT</h2>
-      <p>המילים שחוזרות שוב ושוב בבחינה — גם ב־Reading and Writing וגם בשאלות המתמטיקה, שבהן לפעמים הקושי הוא לא החישוב אלא להבין מה בכלל שואלים. חפשו מילה באנגלית או בעברית, סננו לפי חלק, או הסתירו את התרגומים ובחנו את עצמכם: לחיצה על כרטיס חושפת את התרגום.</p>
+      <h2>מילון SAT לישראלים</h2>
+      <p>המילים שחוזרות שוב ושוב בשאלות המתמטיקה, שבהן לפעמים הקושי הוא לא החישוב אלא להבין מה בכלל שואלים. חפשו מילה באנגלית או בעברית, או הסתירו את התרגומים ובחנו את עצמכם: לחיצה על כרטיס חושפת את התרגום.</p>
     </div>
   </div>
-  <!-- PDF version: remove "hidden" from the next line when the file is ready -->
-  <div class="dict-pdf-wrap" hidden>
   <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-dict-pdf">
     <span>פרטים על גרסת ה־PDF של המילון (בקרוב)</span>
     <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
@@ -1977,8 +1950,8 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   <div class="dict-pdf" id="dictionary-pdf">
     <div>
       <span class="soon">בקרוב</span>
-      <h3>מילון SAT ב־PDF — להורדה לטלפון</h3>
-      <p>אנחנו מעצבים עכשיו גרסת PDF של המילון: כל המילים של הרידינג והמתמטיקה בקובץ אחד, מסודר ונוח לקריאה בטלפון — כדי שתוכלו ללמוד מילים בכל מקום, גם בלי להיכנס לאתר. כשהקובץ יהיה מוכן, כפתור ההורדה ייפתח ממש כאן.</p>
+      <h3>מילון SAT לישראלים ב־PDF — להורדה לטלפון</h3>
+      <p>אנחנו מעצבים עכשיו גרסת PDF של המילון: כל מילות המתמטיקה בקובץ אחד, מסודר ונוח לקריאה בטלפון — כדי שתוכלו ללמוד מילים בכל מקום, גם בלי להיכנס לאתר. כשהקובץ יהיה מוכן, כפתור ההורדה ייפתח ממש כאן.</p>
       <div class="pdf-actions">
         <button type="button" class="pdf-btn" disabled aria-disabled="true">הורדת ה־PDF — בקרוב</button>
         <span class="pdf-note">בינתיים, המילון האינטראקטיבי מחכה לכם כאן למטה.</span>
@@ -1986,130 +1959,76 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </div>
     <div class="pdf-preview" aria-hidden="true">
       <div class="pdf-kind">PDF · SAT PREP ISRAEL</div>
-      <div class="pdf-title">מילון SAT</div>
+      <div class="pdf-title">מילון SAT לישראלים</div>
       <div class="pdf-line"></div>
       <div class="pdf-line mid"></div>
       <div class="pdf-line short"></div>
       <div class="pdf-line"></div>
       <div class="pdf-line mid"></div>
-      <div class="pdf-foot">רידינג + מתמטיקה</div>
+      <div class="pdf-foot">מילות מתמטיקה</div>
     </div>
-  </div>
   </div>
   </div>
   <div class="dict-tools">
-    <input class="dict-search" id="dict-search" type="search" placeholder="חיפוש מילה באנגלית או בעברית…" aria-label="חיפוש במילון SAT">
-    <div class="dict-filters" role="group" aria-label="סינון לפי חלק">
-      <button type="button" data-filter="all" aria-pressed="true">הכול</button>
-      <button type="button" data-filter="reading" aria-pressed="false">רידינג</button>
-      <button type="button" data-filter="math" aria-pressed="false">מתמטיקה</button>
-    </div>
+    <input class="dict-search" id="dict-search" type="search" placeholder="חיפוש מילה באנגלית או בעברית…" aria-label="חיפוש במילון SAT לישראלים">
     <button type="button" class="dict-toggle" id="dict-hide" aria-pressed="false">הסתרת תרגומים</button>
   </div>
   <p class="dict-count" id="dict-count" aria-live="polite"></p>
   <div class="dict-grid" id="dict-grid">
-      <article class="dict-card" data-cat="reading" data-search="ambiguous דו־משמעי, לא ברור" tabindex="0" role="button" aria-label="ambiguous — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">ambiguous</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">דו־משמעי, לא ברור</p></article>
-      <article class="dict-card" data-cat="reading" data-search="analyze לנתח" tabindex="0" role="button" aria-label="analyze — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">analyze</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לנתח</p></article>
-      <article class="dict-card" data-cat="reading" data-search="assert לטעון, להצהיר בביטחון" tabindex="0" role="button" aria-label="assert — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">assert</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לטעון, להצהיר בביטחון</p></article>
-      <article class="dict-card" data-cat="reading" data-search="assumption הנחה" tabindex="0" role="button" aria-label="assumption — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">assumption</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">הנחה</p></article>
-      <article class="dict-card" data-cat="reading" data-search="bias הטיה, דעה קדומה" tabindex="0" role="button" aria-label="bias — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">bias</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">הטיה, דעה קדומה</p></article>
-      <article class="dict-card" data-cat="reading" data-search="claim טענה" tabindex="0" role="button" aria-label="claim — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">claim</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">טענה</p></article>
-      <article class="dict-card" data-cat="reading" data-search="coherent עקבי וברור, קוהרנטי" tabindex="0" role="button" aria-label="coherent — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">coherent</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">עקבי וברור, קוהרנטי</p></article>
-      <article class="dict-card" data-cat="reading" data-search="compelling משכנע, מרתק" tabindex="0" role="button" aria-label="compelling — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">compelling</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">משכנע, מרתק</p></article>
-      <article class="dict-card" data-cat="reading" data-search="contradict לסתור" tabindex="0" role="button" aria-label="contradict — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">contradict</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לסתור</p></article>
-      <article class="dict-card" data-cat="reading" data-search="convey להעביר (רעיון או מסר)" tabindex="0" role="button" aria-label="convey — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">convey</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להעביר (רעיון או מסר)</p></article>
-      <article class="dict-card" data-cat="reading" data-search="crucial קריטי, חיוני" tabindex="0" role="button" aria-label="crucial — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">crucial</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">קריטי, חיוני</p></article>
-      <article class="dict-card" data-cat="reading" data-search="deduce להסיק באופן לוגי" tabindex="0" role="button" aria-label="deduce — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">deduce</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להסיק באופן לוגי</p></article>
-      <article class="dict-card" data-cat="reading" data-search="depict לתאר, להציג" tabindex="0" role="button" aria-label="depict — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">depict</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לתאר, להציג</p></article>
-      <article class="dict-card" data-cat="reading" data-search="derive לגזור, להפיק מ־" tabindex="0" role="button" aria-label="derive — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">derive</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לגזור, להפיק מ־</p></article>
-      <article class="dict-card" data-cat="reading" data-search="distinct מובחן, שונה בבירור" tabindex="0" role="button" aria-label="distinct — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">distinct</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">מובחן, שונה בבירור</p></article>
-      <article class="dict-card" data-cat="reading" data-search="elaborate להרחיב, לפרט" tabindex="0" role="button" aria-label="elaborate — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">elaborate</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להרחיב, לפרט</p></article>
-      <article class="dict-card" data-cat="reading" data-search="emphasize להדגיש" tabindex="0" role="button" aria-label="emphasize — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">emphasize</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להדגיש</p></article>
-      <article class="dict-card" data-cat="reading" data-search="evaluate להעריך, לשפוט" tabindex="0" role="button" aria-label="evaluate — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">evaluate</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להעריך, לשפוט</p></article>
-      <article class="dict-card" data-cat="reading" data-search="evidence ראיות, הוכחות" tabindex="0" role="button" aria-label="evidence — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">evidence</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">ראיות, הוכחות</p></article>
-      <article class="dict-card" data-cat="reading" data-search="exemplify להדגים, לשמש דוגמה" tabindex="0" role="button" aria-label="exemplify — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">exemplify</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להדגים, לשמש דוגמה</p></article>
-      <article class="dict-card" data-cat="reading" data-search="explicit מפורש, גלוי" tabindex="0" role="button" aria-label="explicit — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">explicit</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">מפורש, גלוי</p></article>
-      <article class="dict-card" data-cat="reading" data-search="imply לרמוז, להשתמע" tabindex="0" role="button" aria-label="imply — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">imply</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לרמוז, להשתמע</p></article>
-      <article class="dict-card" data-cat="reading" data-search="infer להסיק מתוך רמזים" tabindex="0" role="button" aria-label="infer — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">infer</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">להסיק מתוך רמזים</p></article>
-      <article class="dict-card" data-cat="reading" data-search="integrate לשלב" tabindex="0" role="button" aria-label="integrate — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">integrate</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לשלב</p></article>
-      <article class="dict-card" data-cat="reading" data-search="interpret לפרש" tabindex="0" role="button" aria-label="interpret — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">interpret</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לפרש</p></article>
-      <article class="dict-card" data-cat="reading" data-search="irony אירוניה" tabindex="0" role="button" aria-label="irony — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">irony</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">אירוניה</p></article>
-      <article class="dict-card" data-cat="reading" data-search="literal מילולי, כפשוטו" tabindex="0" role="button" aria-label="literal — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">literal</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">מילולי, כפשוטו</p></article>
-      <article class="dict-card" data-cat="reading" data-search="metaphor מטאפורה, דימוי" tabindex="0" role="button" aria-label="metaphor — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">metaphor</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">מטאפורה, דימוי</p></article>
-      <article class="dict-card" data-cat="reading" data-search="nuance הבדל דק, ניואנס" tabindex="0" role="button" aria-label="nuance — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">nuance</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">הבדל דק, ניואנס</p></article>
-      <article class="dict-card" data-cat="reading" data-search="objective אובייקטיבי; מטרה" tabindex="0" role="button" aria-label="objective — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">objective</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">אובייקטיבי; מטרה</p></article>
-      <article class="dict-card" data-cat="reading" data-search="perspective נקודת מבט" tabindex="0" role="button" aria-label="perspective — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">perspective</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">נקודת מבט</p></article>
-      <article class="dict-card" data-cat="reading" data-search="plausible סביר, מתקבל על הדעת" tabindex="0" role="button" aria-label="plausible — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">plausible</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">סביר, מתקבל על הדעת</p></article>
-      <article class="dict-card" data-cat="reading" data-search="precise מדויק" tabindex="0" role="button" aria-label="precise — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">precise</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">מדויק</p></article>
-      <article class="dict-card" data-cat="reading" data-search="premise הנחת יסוד" tabindex="0" role="button" aria-label="premise — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">premise</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">הנחת יסוד</p></article>
-      <article class="dict-card" data-cat="reading" data-search="prevalent נפוץ, שכיח" tabindex="0" role="button" aria-label="prevalent — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">prevalent</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">נפוץ, שכיח</p></article>
-      <article class="dict-card" data-cat="reading" data-search="relevant רלוונטי, נוגע לעניין" tabindex="0" role="button" aria-label="relevant — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">relevant</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">רלוונטי, נוגע לעניין</p></article>
-      <article class="dict-card" data-cat="reading" data-search="rhetoric רטוריקה, אמנות השכנוע" tabindex="0" role="button" aria-label="rhetoric — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">rhetoric</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">רטוריקה, אמנות השכנוע</p></article>
-      <article class="dict-card" data-cat="reading" data-search="skeptical ספקן, מטיל ספק" tabindex="0" role="button" aria-label="skeptical — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">skeptical</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">ספקן, מטיל ספק</p></article>
-      <article class="dict-card" data-cat="reading" data-search="subtle עדין, דק, לא בולט" tabindex="0" role="button" aria-label="subtle — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">subtle</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">עדין, דק, לא בולט</p></article>
-      <article class="dict-card" data-cat="reading" data-search="tone טון, נימת הכתיבה" tabindex="0" role="button" aria-label="tone — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">tone</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">טון, נימת הכתיבה</p></article>
-      <article class="dict-card" data-cat="reading" data-search="undermine לערער, להחליש" tabindex="0" role="button" aria-label="undermine — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">undermine</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לערער, להחליש</p></article>
-      <article class="dict-card" data-cat="reading" data-search="valid תקף, מוצדק" tabindex="0" role="button" aria-label="valid — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">valid</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">תקף, מוצדק</p></article>
-      <article class="dict-card" data-cat="reading" data-search="whereas בעוד ש־, ואילו" tabindex="0" role="button" aria-label="whereas — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">whereas</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">בעוד ש־, ואילו</p></article>
-      <article class="dict-card" data-cat="reading" data-search="consequently כתוצאה מכך, לכן" tabindex="0" role="button" aria-label="consequently — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">consequently</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">כתוצאה מכך, לכן</p></article>
-      <article class="dict-card" data-cat="reading" data-search="nevertheless למרות זאת, בכל זאת" tabindex="0" role="button" aria-label="nevertheless — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">nevertheless</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">למרות זאת, בכל זאת</p></article>
-      <article class="dict-card" data-cat="reading" data-search="furthermore יתרה מזאת, בנוסף" tabindex="0" role="button" aria-label="furthermore — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">furthermore</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">יתרה מזאת, בנוסף</p></article>
-      <article class="dict-card" data-cat="reading" data-search="in contrast לעומת זאת" tabindex="0" role="button" aria-label="in contrast — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">in contrast</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לעומת זאת</p></article>
-      <article class="dict-card" data-cat="reading" data-search="therefore לכן, לפיכך" tabindex="0" role="button" aria-label="therefore — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">therefore</span><span class="dict-tag reading">רידינג</span></div><p class="dict-he">לכן, לפיכך</p></article>
-      <article class="dict-card" data-cat="math" data-search="integer מספר שלם" tabindex="0" role="button" aria-label="integer — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">integer</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מספר שלם</p></article>
-      <article class="dict-card" data-cat="math" data-search="fraction שבר" tabindex="0" role="button" aria-label="fraction — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">fraction</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">שבר</p></article>
-      <article class="dict-card" data-cat="math" data-search="numerator מונה — החלק העליון בשבר" tabindex="0" role="button" aria-label="numerator — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">numerator</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מונה — החלק העליון בשבר</p></article>
-      <article class="dict-card" data-cat="math" data-search="denominator מכנה — החלק התחתון בשבר" tabindex="0" role="button" aria-label="denominator — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">denominator</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מכנה — החלק התחתון בשבר</p></article>
-      <article class="dict-card" data-cat="math" data-search="decimal מספר עשרוני" tabindex="0" role="button" aria-label="decimal — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">decimal</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מספר עשרוני</p></article>
-      <article class="dict-card" data-cat="math" data-search="percent אחוז" tabindex="0" role="button" aria-label="percent — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">percent</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">אחוז</p></article>
-      <article class="dict-card" data-cat="math" data-search="ratio יחס" tabindex="0" role="button" aria-label="ratio — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">ratio</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">יחס</p></article>
-      <article class="dict-card" data-cat="math" data-search="proportion פרופורציה, שוויון בין יחסים" tabindex="0" role="button" aria-label="proportion — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">proportion</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">פרופורציה, שוויון בין יחסים</p></article>
-      <article class="dict-card" data-cat="math" data-search="equation משוואה" tabindex="0" role="button" aria-label="equation — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">equation</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">משוואה</p></article>
-      <article class="dict-card" data-cat="math" data-search="inequality אי־שוויון" tabindex="0" role="button" aria-label="inequality — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">inequality</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">אי־שוויון</p></article>
-      <article class="dict-card" data-cat="math" data-search="variable משתנה" tabindex="0" role="button" aria-label="variable — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">variable</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">משתנה</p></article>
-      <article class="dict-card" data-cat="math" data-search="coefficient מקדם" tabindex="0" role="button" aria-label="coefficient — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">coefficient</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מקדם</p></article>
-      <article class="dict-card" data-cat="math" data-search="constant קבוע" tabindex="0" role="button" aria-label="constant — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">constant</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">קבוע</p></article>
-      <article class="dict-card" data-cat="math" data-search="term איבר בביטוי" tabindex="0" role="button" aria-label="term — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">term</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">איבר בביטוי</p></article>
-      <article class="dict-card" data-cat="math" data-search="expression ביטוי" tabindex="0" role="button" aria-label="expression — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">expression</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">ביטוי</p></article>
-      <article class="dict-card" data-cat="math" data-search="solve לפתור" tabindex="0" role="button" aria-label="solve — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">solve</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">לפתור</p></article>
-      <article class="dict-card" data-cat="math" data-search="solution פתרון" tabindex="0" role="button" aria-label="solution — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">solution</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">פתרון</p></article>
-      <article class="dict-card" data-cat="math" data-search="factor גורם; לפרק לגורמים" tabindex="0" role="button" aria-label="factor — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">factor</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">גורם; לפרק לגורמים</p></article>
-      <article class="dict-card" data-cat="math" data-search="multiple כפולה" tabindex="0" role="button" aria-label="multiple — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">multiple</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">כפולה</p></article>
-      <article class="dict-card" data-cat="math" data-search="prime number מספר ראשוני" tabindex="0" role="button" aria-label="prime number — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">prime number</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מספר ראשוני</p></article>
-      <article class="dict-card" data-cat="math" data-search="remainder שארית" tabindex="0" role="button" aria-label="remainder — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">remainder</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">שארית</p></article>
-      <article class="dict-card" data-cat="math" data-search="exponent חזקה, מעריך" tabindex="0" role="button" aria-label="exponent — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">exponent</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">חזקה, מעריך</p></article>
-      <article class="dict-card" data-cat="math" data-search="square root שורש ריבועי" tabindex="0" role="button" aria-label="square root — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">square root</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">שורש ריבועי</p></article>
-      <article class="dict-card" data-cat="math" data-search="linear ליניארי, קווי" tabindex="0" role="button" aria-label="linear — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">linear</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">ליניארי, קווי</p></article>
-      <article class="dict-card" data-cat="math" data-search="quadratic ריבועי" tabindex="0" role="button" aria-label="quadratic — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">quadratic</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">ריבועי</p></article>
-      <article class="dict-card" data-cat="math" data-search="polynomial פולינום" tabindex="0" role="button" aria-label="polynomial — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">polynomial</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">פולינום</p></article>
-      <article class="dict-card" data-cat="math" data-search="function פונקציה" tabindex="0" role="button" aria-label="function — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">function</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">פונקציה</p></article>
-      <article class="dict-card" data-cat="math" data-search="domain תחום ההגדרה" tabindex="0" role="button" aria-label="domain — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">domain</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">תחום ההגדרה</p></article>
-      <article class="dict-card" data-cat="math" data-search="range טווח הערכים; טווח סטטיסטי" tabindex="0" role="button" aria-label="range — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">range</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">טווח הערכים; טווח סטטיסטי</p></article>
-      <article class="dict-card" data-cat="math" data-search="slope שיפוע" tabindex="0" role="button" aria-label="slope — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">slope</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">שיפוע</p></article>
-      <article class="dict-card" data-cat="math" data-search="intercept נקודת חיתוך עם ציר" tabindex="0" role="button" aria-label="intercept — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">intercept</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">נקודת חיתוך עם ציר</p></article>
-      <article class="dict-card" data-cat="math" data-search="coordinate קואורדינטה" tabindex="0" role="button" aria-label="coordinate — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">coordinate</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">קואורדינטה</p></article>
-      <article class="dict-card" data-cat="math" data-search="parallel מקביל" tabindex="0" role="button" aria-label="parallel — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">parallel</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מקביל</p></article>
-      <article class="dict-card" data-cat="math" data-search="perpendicular מאונך, ניצב" tabindex="0" role="button" aria-label="perpendicular — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">perpendicular</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">מאונך, ניצב</p></article>
-      <article class="dict-card" data-cat="math" data-search="angle זווית" tabindex="0" role="button" aria-label="angle — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">angle</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">זווית</p></article>
-      <article class="dict-card" data-cat="math" data-search="triangle משולש" tabindex="0" role="button" aria-label="triangle — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">triangle</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">משולש</p></article>
-      <article class="dict-card" data-cat="math" data-search="hypotenuse יתר במשולש ישר־זווית" tabindex="0" role="button" aria-label="hypotenuse — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">hypotenuse</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">יתר במשולש ישר־זווית</p></article>
-      <article class="dict-card" data-cat="math" data-search="radius רדיוס" tabindex="0" role="button" aria-label="radius — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">radius</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">רדיוס</p></article>
-      <article class="dict-card" data-cat="math" data-search="diameter קוטר" tabindex="0" role="button" aria-label="diameter — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">diameter</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">קוטר</p></article>
-      <article class="dict-card" data-cat="math" data-search="circumference היקף מעגל" tabindex="0" role="button" aria-label="circumference — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">circumference</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">היקף מעגל</p></article>
-      <article class="dict-card" data-cat="math" data-search="area שטח" tabindex="0" role="button" aria-label="area — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">area</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">שטח</p></article>
-      <article class="dict-card" data-cat="math" data-search="volume נפח" tabindex="0" role="button" aria-label="volume — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">volume</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">נפח</p></article>
-      <article class="dict-card" data-cat="math" data-search="perimeter היקף" tabindex="0" role="button" aria-label="perimeter — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">perimeter</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">היקף</p></article>
-      <article class="dict-card" data-cat="math" data-search="congruent חופף" tabindex="0" role="button" aria-label="congruent — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">congruent</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">חופף</p></article>
-      <article class="dict-card" data-cat="math" data-search="similar דומה (בגיאומטריה)" tabindex="0" role="button" aria-label="similar — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">similar</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">דומה (בגיאומטריה)</p></article>
-      <article class="dict-card" data-cat="math" data-search="probability הסתברות" tabindex="0" role="button" aria-label="probability — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">probability</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">הסתברות</p></article>
-      <article class="dict-card" data-cat="math" data-search="mean / average ממוצע" tabindex="0" role="button" aria-label="mean / average — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">mean / average</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">ממוצע</p></article>
-      <article class="dict-card" data-cat="math" data-search="median חציון" tabindex="0" role="button" aria-label="median — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">median</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">חציון</p></article>
-      <article class="dict-card" data-cat="math" data-search="mode שכיח" tabindex="0" role="button" aria-label="mode — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">mode</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">שכיח</p></article>
-      <article class="dict-card" data-cat="math" data-search="at least לפחות" tabindex="0" role="button" aria-label="at least — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">at least</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">לפחות</p></article>
-      <article class="dict-card" data-cat="math" data-search="at most לכל היותר" tabindex="0" role="button" aria-label="at most — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">at most</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">לכל היותר</p></article>
-      <article class="dict-card" data-cat="math" data-search="consecutive עוקבים, רצופים" tabindex="0" role="button" aria-label="consecutive — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">consecutive</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">עוקבים, רצופים</p></article>
-      <article class="dict-card" data-cat="math" data-search="random אקראי" tabindex="0" role="button" aria-label="random — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">random</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">אקראי</p></article>
-      <article class="dict-card" data-cat="math" data-search="estimate להעריך; אומדן" tabindex="0" role="button" aria-label="estimate — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">estimate</span><span class="dict-tag math">מתמטיקה</span></div><p class="dict-he">להעריך; אומדן</p></article>
+      <article class="dict-card" data-cat="math" data-search="integer מספר שלם" tabindex="0" role="button" aria-label="integer — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">integer</span></div><p class="dict-he">מספר שלם</p></article>
+      <article class="dict-card" data-cat="math" data-search="fraction שבר" tabindex="0" role="button" aria-label="fraction — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">fraction</span></div><p class="dict-he">שבר</p></article>
+      <article class="dict-card" data-cat="math" data-search="numerator מונה — החלק העליון בשבר" tabindex="0" role="button" aria-label="numerator — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">numerator</span></div><p class="dict-he">מונה — החלק העליון בשבר</p></article>
+      <article class="dict-card" data-cat="math" data-search="denominator מכנה — החלק התחתון בשבר" tabindex="0" role="button" aria-label="denominator — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">denominator</span></div><p class="dict-he">מכנה — החלק התחתון בשבר</p></article>
+      <article class="dict-card" data-cat="math" data-search="decimal מספר עשרוני" tabindex="0" role="button" aria-label="decimal — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">decimal</span></div><p class="dict-he">מספר עשרוני</p></article>
+      <article class="dict-card" data-cat="math" data-search="percent אחוז" tabindex="0" role="button" aria-label="percent — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">percent</span></div><p class="dict-he">אחוז</p></article>
+      <article class="dict-card" data-cat="math" data-search="ratio יחס" tabindex="0" role="button" aria-label="ratio — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">ratio</span></div><p class="dict-he">יחס</p></article>
+      <article class="dict-card" data-cat="math" data-search="proportion פרופורציה, שוויון בין יחסים" tabindex="0" role="button" aria-label="proportion — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">proportion</span></div><p class="dict-he">פרופורציה, שוויון בין יחסים</p></article>
+      <article class="dict-card" data-cat="math" data-search="equation משוואה" tabindex="0" role="button" aria-label="equation — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">equation</span></div><p class="dict-he">משוואה</p></article>
+      <article class="dict-card" data-cat="math" data-search="inequality אי־שוויון" tabindex="0" role="button" aria-label="inequality — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">inequality</span></div><p class="dict-he">אי־שוויון</p></article>
+      <article class="dict-card" data-cat="math" data-search="variable משתנה" tabindex="0" role="button" aria-label="variable — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">variable</span></div><p class="dict-he">משתנה</p></article>
+      <article class="dict-card" data-cat="math" data-search="coefficient מקדם" tabindex="0" role="button" aria-label="coefficient — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">coefficient</span></div><p class="dict-he">מקדם</p></article>
+      <article class="dict-card" data-cat="math" data-search="constant קבוע" tabindex="0" role="button" aria-label="constant — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">constant</span></div><p class="dict-he">קבוע</p></article>
+      <article class="dict-card" data-cat="math" data-search="term איבר בביטוי" tabindex="0" role="button" aria-label="term — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">term</span></div><p class="dict-he">איבר בביטוי</p></article>
+      <article class="dict-card" data-cat="math" data-search="expression ביטוי" tabindex="0" role="button" aria-label="expression — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">expression</span></div><p class="dict-he">ביטוי</p></article>
+      <article class="dict-card" data-cat="math" data-search="solve לפתור" tabindex="0" role="button" aria-label="solve — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">solve</span></div><p class="dict-he">לפתור</p></article>
+      <article class="dict-card" data-cat="math" data-search="solution פתרון" tabindex="0" role="button" aria-label="solution — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">solution</span></div><p class="dict-he">פתרון</p></article>
+      <article class="dict-card" data-cat="math" data-search="factor גורם; לפרק לגורמים" tabindex="0" role="button" aria-label="factor — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">factor</span></div><p class="dict-he">גורם; לפרק לגורמים</p></article>
+      <article class="dict-card" data-cat="math" data-search="multiple כפולה" tabindex="0" role="button" aria-label="multiple — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">multiple</span></div><p class="dict-he">כפולה</p></article>
+      <article class="dict-card" data-cat="math" data-search="prime number מספר ראשוני" tabindex="0" role="button" aria-label="prime number — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">prime number</span></div><p class="dict-he">מספר ראשוני</p></article>
+      <article class="dict-card" data-cat="math" data-search="remainder שארית" tabindex="0" role="button" aria-label="remainder — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">remainder</span></div><p class="dict-he">שארית</p></article>
+      <article class="dict-card" data-cat="math" data-search="exponent חזקה, מעריך" tabindex="0" role="button" aria-label="exponent — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">exponent</span></div><p class="dict-he">חזקה, מעריך</p></article>
+      <article class="dict-card" data-cat="math" data-search="square root שורש ריבועי" tabindex="0" role="button" aria-label="square root — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">square root</span></div><p class="dict-he">שורש ריבועי</p></article>
+      <article class="dict-card" data-cat="math" data-search="linear ליניארי, קווי" tabindex="0" role="button" aria-label="linear — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">linear</span></div><p class="dict-he">ליניארי, קווי</p></article>
+      <article class="dict-card" data-cat="math" data-search="quadratic ריבועי" tabindex="0" role="button" aria-label="quadratic — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">quadratic</span></div><p class="dict-he">ריבועי</p></article>
+      <article class="dict-card" data-cat="math" data-search="polynomial פולינום" tabindex="0" role="button" aria-label="polynomial — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">polynomial</span></div><p class="dict-he">פולינום</p></article>
+      <article class="dict-card" data-cat="math" data-search="function פונקציה" tabindex="0" role="button" aria-label="function — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">function</span></div><p class="dict-he">פונקציה</p></article>
+      <article class="dict-card" data-cat="math" data-search="domain תחום ההגדרה" tabindex="0" role="button" aria-label="domain — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">domain</span></div><p class="dict-he">תחום ההגדרה</p></article>
+      <article class="dict-card" data-cat="math" data-search="range טווח הערכים; טווח סטטיסטי" tabindex="0" role="button" aria-label="range — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">range</span></div><p class="dict-he">טווח הערכים; טווח סטטיסטי</p></article>
+      <article class="dict-card" data-cat="math" data-search="slope שיפוע" tabindex="0" role="button" aria-label="slope — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">slope</span></div><p class="dict-he">שיפוע</p></article>
+      <article class="dict-card" data-cat="math" data-search="intercept נקודת חיתוך עם ציר" tabindex="0" role="button" aria-label="intercept — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">intercept</span></div><p class="dict-he">נקודת חיתוך עם ציר</p></article>
+      <article class="dict-card" data-cat="math" data-search="coordinate קואורדינטה" tabindex="0" role="button" aria-label="coordinate — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">coordinate</span></div><p class="dict-he">קואורדינטה</p></article>
+      <article class="dict-card" data-cat="math" data-search="parallel מקביל" tabindex="0" role="button" aria-label="parallel — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">parallel</span></div><p class="dict-he">מקביל</p></article>
+      <article class="dict-card" data-cat="math" data-search="perpendicular מאונך, ניצב" tabindex="0" role="button" aria-label="perpendicular — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">perpendicular</span></div><p class="dict-he">מאונך, ניצב</p></article>
+      <article class="dict-card" data-cat="math" data-search="angle זווית" tabindex="0" role="button" aria-label="angle — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">angle</span></div><p class="dict-he">זווית</p></article>
+      <article class="dict-card" data-cat="math" data-search="triangle משולש" tabindex="0" role="button" aria-label="triangle — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">triangle</span></div><p class="dict-he">משולש</p></article>
+      <article class="dict-card" data-cat="math" data-search="hypotenuse יתר במשולש ישר־זווית" tabindex="0" role="button" aria-label="hypotenuse — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">hypotenuse</span></div><p class="dict-he">יתר במשולש ישר־זווית</p></article>
+      <article class="dict-card" data-cat="math" data-search="radius רדיוס" tabindex="0" role="button" aria-label="radius — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">radius</span></div><p class="dict-he">רדיוס</p></article>
+      <article class="dict-card" data-cat="math" data-search="diameter קוטר" tabindex="0" role="button" aria-label="diameter — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">diameter</span></div><p class="dict-he">קוטר</p></article>
+      <article class="dict-card" data-cat="math" data-search="circumference היקף מעגל" tabindex="0" role="button" aria-label="circumference — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">circumference</span></div><p class="dict-he">היקף מעגל</p></article>
+      <article class="dict-card" data-cat="math" data-search="area שטח" tabindex="0" role="button" aria-label="area — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">area</span></div><p class="dict-he">שטח</p></article>
+      <article class="dict-card" data-cat="math" data-search="volume נפח" tabindex="0" role="button" aria-label="volume — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">volume</span></div><p class="dict-he">נפח</p></article>
+      <article class="dict-card" data-cat="math" data-search="perimeter היקף" tabindex="0" role="button" aria-label="perimeter — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">perimeter</span></div><p class="dict-he">היקף</p></article>
+      <article class="dict-card" data-cat="math" data-search="congruent חופף" tabindex="0" role="button" aria-label="congruent — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">congruent</span></div><p class="dict-he">חופף</p></article>
+      <article class="dict-card" data-cat="math" data-search="similar דומה (בגיאומטריה)" tabindex="0" role="button" aria-label="similar — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">similar</span></div><p class="dict-he">דומה (בגיאומטריה)</p></article>
+      <article class="dict-card" data-cat="math" data-search="probability הסתברות" tabindex="0" role="button" aria-label="probability — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">probability</span></div><p class="dict-he">הסתברות</p></article>
+      <article class="dict-card" data-cat="math" data-search="mean / average ממוצע" tabindex="0" role="button" aria-label="mean / average — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">mean / average</span></div><p class="dict-he">ממוצע</p></article>
+      <article class="dict-card" data-cat="math" data-search="median חציון" tabindex="0" role="button" aria-label="median — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">median</span></div><p class="dict-he">חציון</p></article>
+      <article class="dict-card" data-cat="math" data-search="mode שכיח" tabindex="0" role="button" aria-label="mode — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">mode</span></div><p class="dict-he">שכיח</p></article>
+      <article class="dict-card" data-cat="math" data-search="at least לפחות" tabindex="0" role="button" aria-label="at least — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">at least</span></div><p class="dict-he">לפחות</p></article>
+      <article class="dict-card" data-cat="math" data-search="at most לכל היותר" tabindex="0" role="button" aria-label="at most — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">at most</span></div><p class="dict-he">לכל היותר</p></article>
+      <article class="dict-card" data-cat="math" data-search="consecutive עוקבים, רצופים" tabindex="0" role="button" aria-label="consecutive — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">consecutive</span></div><p class="dict-he">עוקבים, רצופים</p></article>
+      <article class="dict-card" data-cat="math" data-search="random אקראי" tabindex="0" role="button" aria-label="random — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">random</span></div><p class="dict-he">אקראי</p></article>
+      <article class="dict-card" data-cat="math" data-search="estimate להעריך; אומדן" tabindex="0" role="button" aria-label="estimate — לחצו לחשיפת התרגום"><div class="dict-top"><span class="dict-en" dir="ltr" lang="en">estimate</span></div><p class="dict-he">להעריך; אומדן</p></article>
   </div>
   <p class="dict-empty" id="dict-empty">לא נמצאה מילה כזו במילון. נסו חיפוש קצר יותר.</p>
   <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-dict-how">
@@ -2123,7 +2042,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
 
 <!-- FAQ -->
 <section id="faq" class="page page-section" data-page="faq">
-  <a class="back-link" href="#home">→ חזרה לכל הקטגוריות</a>
+  <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
     <div class="sec-num" aria-hidden="true">?</div>
     <div><h2>שאלות נפוצות</h2></div>
@@ -2151,7 +2070,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     </article>
   </div>
 
-  <div class="panel" style="margin-top:18px" id="planner">
+  <div class="panel" style="margin-top:18px">
     <h3>מתכנן למידה אישי</h3>
     <p class="sub">הערכה גסה לפי הפער בין הציון הנוכחי ליעד. את הציון הנוכחי מגלים ממבחן אבחון אחד ב־Bluebook — לא מניחוש.</p>
     <div class="grid2">
@@ -2211,7 +2130,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       <a href="#structure">3 · מבנה הבחינה ורקע</a>
       <a href="#steps">4 · צעדים ראשונים</a>
       <a href="#where">5 · איפה ללמוד כל דבר</a>
-      <a href="#dictionary">6 · מילון SAT</a>
+      <a href="#dictionary">6 · מילון SAT לישראלים</a>
       <a href="#faq">שאלות נפוצות</a>
     </nav>
     <p>המידע באתר נבדק בדצמבר 2026 מול מקורות רשמיים ומדריכים עדכניים. מדיניות קבלה, נוסחאות המרה ומועדי בחינה משתנים — לפני החלטה, בדקו באתר המוסד ובאתר College Board.</p>
@@ -2377,20 +2296,18 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   hours.addEventListener("change", renderPlan);
   renderPlan();
 
-  /* --- SAT dictionary: search, filter, hide translations --- */
+  /* --- SAT dictionary (math words): search, hide translations --- */
   var dictSection = document.getElementById("dictionary");
   if(dictSection){
     var dictCards = Array.prototype.slice.call(dictSection.querySelectorAll(".dict-card"));
     var dictSearch = document.getElementById("dict-search");
     var dictCount = document.getElementById("dict-count");
     var dictEmpty = document.getElementById("dict-empty");
-    var dictFilter = "all";
     function renderDict(){
       var q = dictSearch.value.trim().toLowerCase();
       var shown = 0;
       dictCards.forEach(function(card){
-        var ok = (dictFilter === "all" || card.getAttribute("data-cat") === dictFilter) &&
-                 (!q || card.getAttribute("data-search").indexOf(q) !== -1);
+        var ok = (!q || card.getAttribute("data-search").indexOf(q) !== -1);
         card.style.display = ok ? "" : "none";
         if(ok) shown++;
       });
@@ -2398,14 +2315,6 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
       dictEmpty.classList.toggle("show", shown === 0);
     }
     dictSearch.addEventListener("input", renderDict);
-    dictSection.querySelectorAll("[data-filter]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        dictSection.querySelectorAll("[data-filter]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
-        btn.setAttribute("aria-pressed","true");
-        dictFilter = btn.getAttribute("data-filter");
-        renderDict();
-      });
-    });
     var hideBtn = document.getElementById("dict-hide");
     hideBtn.addEventListener("click", function(){
       var hide = hideBtn.getAttribute("aria-pressed") !== "true";
@@ -2446,10 +2355,10 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     {id:"structure",  title:"מבנה הבחינה ורקע"},
     {id:"steps",      title:"צעדים ראשונים להתחלת הלמידה"},
     {id:"where",      title:"איפה ללמוד כל דבר"},
-    {id:"dictionary", title:"מילון SAT"},
+    {id:"dictionary", title:"מילון SAT לישראלים"},
     {id:"faq",        title:"שאלות נפוצות"}
   ];
-  /* sub-pages reached from a category page; not in the main nav or category list.
+  /* sub-pages reached from a tools card or a category page.
      Their ids keep the old #prep-english / #prep-math addresses working. */
   var SUBPAGES = [
     {id:"tools",        title:"כלי למידה חוצי נושא"},
@@ -2458,23 +2367,9 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   ];
   var PAGES = ORDER.concat(SUBPAGES);
   /* old in-page anchors still land on the right page */
-  var ALIASES = {"fit-checker":"why", "dictionary-pdf":"dictionary", "howlong":"faq",
-                 "planner":"faq", "calculator":"israel", "compare":"why"};
+  var ALIASES = {"fit-checker":"why", "dictionary-pdf":"dictionary", "howlong":"faq"};
   var pageEls = {};
   PAGES.forEach(function(p){ pageEls[p.id] = document.querySelector('[data-page="' + p.id + '"]'); });
-  var navLinks = document.querySelectorAll("[data-nav]");
-  var menuBtn = document.getElementById("menu-btn");
-  var navBox = document.getElementById("nav-links");
-
-  function closeMenu(){
-    navBox.classList.remove("open");
-    menuBtn.setAttribute("aria-expanded", "false");
-  }
-  menuBtn.addEventListener("click", function(){
-    var open = navBox.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeMenu(); });
 
   /* prev / next links at the foot of every category page;
      the sources page is a landing page that ends at its two prep buttons */
@@ -2486,11 +2381,11 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     nav.setAttribute("aria-label", "מעבר בין עמודי המדריך");
     var html = '<a class="prev" href="#' + prev.id + '"><small>→ ' +
       (prev.id === "home" ? "חזרה" : "העמוד הקודם") + '</small><b>' +
-      (prev.id === "home" ? "כל הקטגוריות" : prev.title) + '</b></a>';
+      (prev.id === "home" ? "כלים" : prev.title) + '</b></a>';
     if(next){
       html += '<a class="next" href="#' + next.id + '"><small>העמוד הבא ←</small><b>' + next.title + '</b></a>';
     } else {
-      html += '<a class="next" href="#home"><small>סיימתם? ←</small><b>חזרה לכל הקטגוריות</b></a>';
+      html += '<a class="next" href="#home"><small>סיימתם? ←</small><b>חזרה לכלים</b></a>';
     }
     nav.innerHTML = html;
     pageEls[p.id].appendChild(nav);
@@ -2535,18 +2430,12 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   function show(id, targetId, focusHeading){
     if(!pageEls[id]) id = "home";
     PAGES.forEach(function(p){ if(pageEls[p.id]) pageEls[p.id].classList.toggle("active", p.id === id); });
-    var navId = (id === "tools" || id === "prep-english" || id === "prep-math") ? "where" : id;
-    navLinks.forEach(function(a){
-      if(a.getAttribute("data-nav") === navId) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
-    });
     var entry = PAGES.filter(function(p){ return p.id === id; })[0];
     document.title = id === "home" ? entry.title : entry.title + " | המדריך המלא לניגש הישראלי ל-SAT";
-    closeMenu();
     var changed = current !== id;
     current = id;
     var target = targetId ? document.getElementById(targetId) : null;
-    if(target && targetId !== id && target.getClientRects().length){
+    if(target && targetId !== id){
       /* explicit in-page anchor (old #fit-checker-style links): land on it */
       guardScroll(function(){ scrollToTarget(target); });
     } else {
@@ -2561,7 +2450,6 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
   /* a deep link into folded content opens the fold(s) around it */
   function openFoldsFor(el){
     while(el){
-      if(el.tagName === "DETAILS") el.open = true;
       if(el.classList && el.classList.contains("fold-panel") && el.hidden){
         el.hidden = false;
         var b = document.querySelector('[aria-controls="' + el.id + '"]');
@@ -2574,7 +2462,7 @@ nav.cats a[aria-current="page"]{border-bottom-color:var(--blue); color:var(--dee
     var hash = (location.hash || "").replace(/^#/, "");
     if(pageEls[hash]) show(hash, null, focusHeading);
     else if(ALIASES[hash]){
-      if(hash === "fit-checker") openFoldsFor(document.getElementById("fold-quiz"));
+      if(hash === "howlong"){ var d = document.getElementById("howlong"); if(d) d.open = true; }
       openFoldsFor(document.getElementById(hash));
       show(ALIASES[hash], hash, false);
     }
