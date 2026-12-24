@@ -666,6 +666,24 @@ select,input[type=number]{
   .pdf-preview{justify-self:start}
 }
 
+/* mentoring: intro card + leave-details form (opens a prefilled email) */
+.mentor-form label.field{margin-bottom:18px}
+.mentor-form label.field span{display:block}
+.mentor-form label.field small{font-weight:600; color:var(--muted); font-size:.88rem}
+.mentor-form input[type=text],.mentor-form input[type=tel],.mentor-form textarea{
+  width:100%; min-height:52px; border:1.5px solid #9a9a9a; border-radius:4px;
+  background:#ffffff; color:var(--ink); padding:10px 14px; margin-top:6px; font:inherit;
+}
+.mentor-form textarea{min-height:118px; resize:vertical; line-height:1.55}
+.mentor-form input:focus,.mentor-form textarea:focus{border-color:var(--blue); outline:3px solid var(--chip); outline-offset:1px}
+.mentor-pair{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.mentor-submit{width:100%; font-size:1.15rem}
+.mentor-note{margin-top:14px; color:var(--muted); font-size:.95rem; text-align:center}
+.mentor-alt{margin-top:10px; text-align:center; font-size:.98rem}
+.mentor-status{display:none; margin-top:16px}
+.mentor-status.show{display:block}
+@media (max-width:560px){.mentor-pair{grid-template-columns:1fr; gap:0}}
+
 /* faq: ruled rows */
 details{margin-bottom:14px}
 summary{
@@ -793,6 +811,7 @@ a.tool-bubble h3{margin:0; font-size:1.38rem; line-height:1.3}
       <a class="tool-bubble" href="#where"><h3>איפה ללמוד כל דבר</h3></a>
       <a class="tool-bubble" href="#dictionary"><h3>מילון SAT לישראלים</h3></a>
       <a class="tool-bubble" href="#faq"><h3>שאלות נפוצות</h3></a>
+      <a class="tool-bubble" href="#mentoring"><h3>ליווי אישי</h3></a>
     </nav>
   </div>
 </div>
@@ -2110,6 +2129,59 @@ a.tool-bubble h3{margin:0; font-size:1.38rem; line-height:1.3}
   </details>
 </section>
 
+<!-- 8 -->
+<section id="mentoring" class="page page-section" data-page="mentoring">
+  <a class="back-link" href="#home">→ חזרה לכלים</a>
+  <div class="sec-head">
+    <div class="sec-num" aria-hidden="true">✦</div>
+    <div>
+      <h2>ליווי אישי</h2>
+      <p>היי, אני ליהי. קיבלתי 1550 ב־SAT, ואת כל הדרך לשם עשיתי בעצמי — בלי קורס, מהמקורות החינמיים שכאן באתר. אני מכירה את הדרך הזו מנקודת המבט של ישראלים: ההתלבטות מול הפסיכומטרי, הלמידה לבד, ובחירת המועד והמקורות הנכונים.</p>
+      <p>אם אתם רוצים שמישהו ילווה אתכם אישית בדרך — אשמח לעזור.</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <article class="card">
+      <h3>מה כולל הליווי?</h3>
+      <ul class="ticks">
+        <li><b>בניית תוכנית למידה אישית</b> — לפי נקודת הפתיחה שלכם, ציון היעד והזמן שיש לכם עד המועד.</li>
+        <li><b>מעקב לאורך הדרך</b> — בודקים יחד את ההתקדמות והסימולציות, ומתאימים את התוכנית כשצריך.</li>
+        <li><b>הכוונה בבחירות</b> — באילו מקורות חינמיים להתמקד, מתי לעשות סימולציה, ולאיזה מועד להירשם.</li>
+      </ul>
+      <div class="note"><b>בלי קסמים:</b> הליווי לא מחליף את הלמידה עצמה, ואין הבטחות לציון. הוא עוזר ללמוד בצורה ממוקדת, בלי לבזבז זמן על הדברים הלא נכונים.</div>
+    </article>
+
+    <div class="panel">
+      <h3>השאירו פרטים</h3>
+      <p class="sub">ספרו לי קצת על עצמכם ועל היעד שלכם, ואחזור אליכם.</p>
+      <form class="mentor-form" id="mentor-form" novalidate>
+        <label class="field"><span>שם</span>
+          <input type="text" id="mentor-name" name="name" autocomplete="name" required placeholder="השם שלכם">
+        </label>
+        <label class="field"><span>טלפון או אימייל <small>— כדי שאוכל לחזור אליכם</small></span>
+          <input type="text" id="mentor-contact" name="contact" autocomplete="email" required placeholder="050-0000000 או name@example.com">
+        </label>
+        <div class="mentor-pair">
+          <label class="field"><span>ציון יעד <small>(אם יש)</small></span>
+            <input type="text" id="mentor-goal" name="goal" inputmode="numeric" placeholder="למשל 1400">
+          </label>
+          <label class="field"><span>מועד מתוכנן <small>(אם יש)</small></span>
+            <input type="text" id="mentor-date" name="date" placeholder="למשל מרץ 2027">
+          </label>
+        </div>
+        <label class="field"><span>הודעה חופשית</span>
+          <textarea id="mentor-message" name="message" placeholder="איפה אתם עומדים עכשיו? מה הכי קשה? כל מה שחשוב שאדע…"></textarea>
+        </label>
+        <button type="submit" class="btn-solid mentor-submit">שליחה</button>
+        <p class="mentor-note">הפרטים נשלחים במייל: לחיצה על ״שליחה״ תפתח אצלכם מייל מוכן עם הפרטים ממולאים — נשאר רק ללחוץ ״שלח״ באפליקציית המייל.</p>
+        <div class="result mentor-status" id="mentor-status" role="status"></div>
+      </form>
+      <p class="mentor-alt">מעדיפים לכתוב ישירות? <a href="mailto:lihierez2004@gmail.com">lihierez2004@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer id="site-footer">
@@ -2305,6 +2377,40 @@ a.tool-bubble h3{margin:0; font-size:1.38rem; line-height:1.3}
     renderDict();
   }
 
+  /* --- mentoring form: static site, so sending opens a prefilled email --- */
+  var mentorForm = document.getElementById("mentor-form");
+  if(mentorForm){
+    mentorForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = document.getElementById("mentor-name").value.trim();
+      var contact = document.getElementById("mentor-contact").value.trim();
+      var goal = document.getElementById("mentor-goal").value.trim();
+      var date = document.getElementById("mentor-date").value.trim();
+      var message = document.getElementById("mentor-message").value.trim();
+      var status = document.getElementById("mentor-status");
+      if(!name || !contact){
+        status.innerHTML = "<b>רגע אחד:</b> כדי שאוכל לחזור אליכם צריך למלא שם וטלפון או אימייל.";
+        status.classList.add("show");
+        document.getElementById(!name ? "mentor-name" : "mentor-contact").focus();
+        return;
+      }
+      var subject = "ליווי אישי ל־SAT — " + name;
+      var lines = [
+        "היי ליהי, אשמח לשמוע על ליווי אישי ללמידה ל־SAT.",
+        "",
+        "שם: " + name,
+        "טלפון / אימייל: " + contact
+      ];
+      if(goal) lines.push("ציון יעד: " + goal);
+      if(date) lines.push("מועד מתוכנן: " + date);
+      if(message) lines.push("", "הודעה:", message);
+      status.innerHTML = "<b>המייל מוכן!</b> אם אפליקציית המייל לא נפתחה, אפשר לכתוב ישירות ל־<a href=\"mailto:lihierez2004@gmail.com\">lihierez2004@gmail.com</a>.";
+      status.classList.add("show");
+      window.location.href = "mailto:lihierez2004@gmail.com?subject=" +
+        encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+    });
+  }
+
   /* fold buttons across the site (incl. the prep question maps and the
      university headings): secondary detail collapsed behind a toggle */
   document.querySelectorAll(".qmap-toggle, .uni-toggle").forEach(function(btn){
@@ -2330,7 +2436,8 @@ a.tool-bubble h3{margin:0; font-size:1.38rem; line-height:1.3}
     {id:"steps",      title:"צעדים ראשונים להתחלת הלמידה"},
     {id:"where",      title:"איפה ללמוד כל דבר"},
     {id:"dictionary", title:"מילון SAT לישראלים"},
-    {id:"faq",        title:"שאלות נפוצות"}
+    {id:"faq",        title:"שאלות נפוצות"},
+    {id:"mentoring",  title:"ליווי אישי"}
   ];
   /* sub-pages reached from a tools card or a category page.
      Their ids keep the old #prep-english / #prep-math addresses working. */
