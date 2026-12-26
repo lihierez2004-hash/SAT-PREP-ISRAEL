@@ -363,6 +363,11 @@ select,input[type=number]{
 .yn li::before{position:absolute; inset-inline-start:2px; top:0; font-weight:800}
 .yn.yes li::before{content:"✓"; color:var(--mint)}
 .yn.no li::before{content:"✕"; color:#b3261e}
+.uni-star{
+  margin-top:14px; padding:14px 18px; border-radius:var(--radius);
+  background:#fff4d6; color:#5c3d00; font-weight:700; line-height:1.55;
+}
+.uni-star .star{color:#d97706; font-size:1.25rem; line-height:1; margin-inline-end:6px}
 .uni-source{margin-top:18px; padding-top:16px; border-top:1px solid var(--line)}
 .uni-source a{display:inline-flex; align-items:center; min-height:44px; text-decoration:none}
 .uni-source a:hover{text-decoration:underline; text-underline-offset:4px}
@@ -1162,6 +1167,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
   <div class="uni-legend">
     <span><i class="yes" aria-hidden="true">✓</i> מה כן</span>
     <span><i class="no" aria-hidden="true">✕</i> מה לא</span>
+    <span><span aria-hidden="true" style="color:#f59e0b;font-size:1.35rem;line-height:1">★</span> אמירנט ופטור מאנגלית</span>
   </div>
 
   <div class="uni-grid">
@@ -1193,6 +1199,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
           </ul>
         </div>
       </div>
+      <p class="uni-star"><span class="star" aria-hidden="true">★</span>תחליף לאמירנט: כן — ציון הקריאה והכתיבה קובע את רמת האנגלית, פטור מ־670 ומעלה.</p>
       <p class="uni-source"><a href="https://admissions.technion.ac.il/technion_psychometri" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר הטכניון (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
@@ -1227,6 +1234,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
           </ul>
         </div>
       </div>
+      <p class="uni-star"><span class="star" aria-hidden="true">★</span>תחליף לאמירנט: כן — פטור מאנגלית מ־670 ומעלה בקריאה וכתיבה.</p>
       <p class="uni-source"><a href="https://info.huji.ac.il/reception-components/Psychometric" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר האוניברסיטה העברית (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
@@ -1260,6 +1268,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
           </ul>
         </div>
       </div>
+      <p class="uni-star"><span class="star" aria-hidden="true">★</span>תחליף לאמירנט: כן — רמת האנגלית נקבעת לפי הקריאה והכתיבה (מ־350 ומעלה), פטור מ־670 ומעלה.</p>
       <p class="uni-source"><a href="https://go.tau.ac.il/he/ba/sat" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת תל אביב (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
@@ -1292,6 +1301,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
           </ul>
         </div>
       </div>
+      <p class="uni-star"><span class="star" aria-hidden="true">★</span>תחליף לאמירנט: רק ל־SAT שנעשה לפני 1.1.2027; ממועדי 2027 ואילך צריך גם מבחן סיווג אנגלית של מאל״ו (אמירנט).</p>
       <p class="uni-source"><a href="https://www.bgu.ac.il/en/study/content-pages/application-process" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת בן־גוריון (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
@@ -1322,6 +1332,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
           </ul>
         </div>
       </div>
+      <p class="uni-star"><span class="star" aria-hidden="true">★</span>תחליף לאמירנט: לא — אין בבר־אילן מסלול לרמת אנגלית דרך SAT.</p>
       <p class="uni-source"><a href="https://www.biu.ac.il/page/9139" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת בר־אילן (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
@@ -1354,6 +1365,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
           </ul>
         </div>
       </div>
+      <p class="uni-star"><span class="star" aria-hidden="true">★</span>תחליף לאמירנט: לא פורסם — בבית הספר הבינלאומי הלימודים באנגלית.</p>
       <p class="uni-source"><a href="https://www.runi.ac.il/media/3y4ldt2m/ba-application-and-admissions-regulations-2026-27-3.pdf" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת רייכמן (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
@@ -1388,6 +1400,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
           </ul>
         </div>
       </div>
+      <p class="uni-star"><span class="star" aria-hidden="true">★</span>תחליף לאמירנט: כן — פטור מאנגלית מ־670 ומעלה בקריאה וכתיבה.</p>
       <p class="uni-source"><a href="https://admissions.haifa.ac.il/faq/" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת חיפה (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
