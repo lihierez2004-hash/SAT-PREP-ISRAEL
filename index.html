@@ -165,8 +165,6 @@ h1:focus,h2:focus,h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 /* ---------- sections: white / light-gray bands ---------- */
 main section{position:relative; padding:68px 0; scroll-margin-top:16px}
 .sec-head{margin-bottom:32px}
-.sec-num{font-size:1rem; font-weight:800; letter-spacing:.14em; color:var(--blue); margin-bottom:14px}
-.sec-num::before{content:""; display:block; width:52px; height:3px; background:var(--ink); margin-bottom:12px}
 .sec-head h2{font-size:clamp(2rem,4.4vw,2.9rem)}
 .sec-head p{color:var(--muted); font-size:1.08rem; margin-top:12px; max-width:46em}
 .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px}
@@ -762,18 +760,6 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
   a.tool-bubble{min-height:64px; padding:14px 24px}
   a.tool-bubble h3{font-size:1.24rem}
 }
-/* prev / next page navigation */
-.page-nav{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:52px; padding-top:28px; border-top:1px solid var(--line)}
-.page-nav a{
-  display:flex; flex-direction:column; gap:2px; text-decoration:none; color:var(--ink);
-  border:1px solid var(--line); border-radius:var(--radius); padding:16px 20px; background:#ffffff;
-}
-.page-nav a:hover{border-color:var(--blue); background:#f7fbff}
-.page-nav a small{color:var(--muted); font-weight:700; font-size:.88rem}
-.page-nav a b{font-size:1.12rem; line-height:1.35}
-.page-nav a.next{text-align:left}
-.page-nav a.next small,.page-nav a.next b{align-self:flex-end}
-@media (max-width:560px){.page-nav{grid-template-columns:1fr} .page-nav a.next{text-align:right} .page-nav a.next small,.page-nav a.next b{align-self:flex-start}}
 </style>
 </head>
 <body>
@@ -832,7 +818,6 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
 <section id="why" class="page page-section" data-page="why">
   <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
-    <div class="sec-num">1</div>
     <div>
       <h2>מתי SAT על פסיכומטרי?</h2>
       <p>אין בחינה אחת ש״קלה יותר״ לכולם. תעברו על ההשוואה בין המבחנים ותראו מה משחק לטובתכם. בעיקר בעיקר אל תירתעו מהחוסר פופולריות של SAT בארץ ותהיו עם ראש פתוח.</p>
@@ -1017,7 +1002,6 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
 <section id="israel" class="page page-section" data-page="israel">
   <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
-    <div class="sec-num">2</div>
     <div>
       <h2>איפה ואיך מקבלות אוניברסיטאות SAT</h2>
       <p>אוניברסיטאות בישראל מכירות ב־SAT כתחליף לפסיכומטרי וממירות את הציון לסולם הפסיכומטרי (200–800), ואז משקללות אותו עם הבגרות כמו כל ציון אחר.</p>
@@ -1308,7 +1292,6 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
 <section id="structure" class="page page-section" data-page="structure">
   <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
-    <div class="sec-num">3</div>
     <div>
       <h2>מבנה הבחינה ורקע</h2>
       <p>ה־SAT היא בחינת הקבלה לאוניברסיטאות של College Board האמריקאי. מאז 2023 (בחו״ל) היא דיגיטלית לגמרי: נבחנים באפליקציית Bluebook על לפטופ או טאבלט, הבחינה קצרה מבעבר, והיא אדפטיבית — רמת הקושי של החצי השני בכל חלק נקבעת לפי הביצועים בחצי הראשון.</p>
@@ -1406,7 +1389,6 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
 <section id="steps" class="page page-section" data-page="steps">
   <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
-    <div class="sec-num">4</div>
     <div>
       <h2>צעדים ראשונים להתחלת הלמידה</h2>
       <p>שלושה דברים עושים ממש בהתחלה, לפני שמתחילים ללמוד: פותחים יוזר ב־College Board, מכירים את Bluebook, ונרשמים למועד בחינה.</p>
@@ -1463,7 +1445,6 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
 <section id="where" class="page page-section" data-page="where">
   <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
-    <div class="sec-num">5</div>
     <div>
       <h2>איפה ללמוד כל דבר — מתמטיקה ואנגלית בנפרד</h2>
       <p>ל־SAT יש שני חלקים, ולכל אחד מהם פרפ משלו: מה ללמוד, באיזה סדר, ואיפה — במקורות הרשמיים והחינמיים בלבד. התחילו מהחלק החלש יותר אצלכם לפי מבחן האבחון, אבל אל תזניחו את השני: בארץ, במשקל של המתמטיקה בהמרה, כל נקודה שם שווה יותר.</p>
@@ -1951,7 +1932,6 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
 <section id="dictionary" class="page page-section dict" data-page="dictionary">
   <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
-    <div class="sec-num">6</div>
     <div>
       <h2>מילון SAT לישראלים</h2>
       <p>המילים שחוזרות שוב ושוב בשאלות המתמטיקה, שבהן לפעמים הקושי הוא לא החישוב אלא להבין מה בכלל שואלים. חפשו מילה באנגלית או בעברית, או הסתירו את התרגומים ובחנו את עצמכם: לחיצה על כרטיס חושפת את התרגום.</p>
@@ -2059,7 +2039,6 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
 <section id="faq" class="page page-section" data-page="faq">
   <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
-    <div class="sec-num" aria-hidden="true">?</div>
     <div><h2>שאלות נפוצות</h2></div>
   </div>
   <details id="howlong">
@@ -2142,7 +2121,6 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
 <section id="mentoring" class="page page-section" data-page="mentoring">
   <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
-    <div class="sec-num" aria-hidden="true">✦</div>
     <div>
       <h2>ליווי אישי</h2>
       <p>במידה ואתם מעוניינים בליווי / הדרכה אישיים, מוזמנים להשאיר כאן פרטים ונחזור אליכם בהקדם.</p>
@@ -2457,26 +2435,6 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
   PAGES.forEach(function(p){ pageEls[p.id] = document.querySelector('[data-page="' + p.id + '"]'); });
   /* the Noa thanks strip belongs to the home page only */
   var siteFooter = document.getElementById("site-footer");
-
-  /* prev / next links at the foot of every category page;
-     the sources page is a landing page that ends at its two prep buttons */
-  ORDER.forEach(function(p, i){
-    if(p.id === "home" || p.id === "where" || !pageEls[p.id]) return;
-    var prev = ORDER[i - 1], next = ORDER[i + 1];
-    var nav = document.createElement("nav");
-    nav.className = "page-nav";
-    nav.setAttribute("aria-label", "מעבר בין עמודי המדריך");
-    var html = '<a class="prev" href="#' + prev.id + '"><small>→ ' +
-      (prev.id === "home" ? "חזרה" : "העמוד הקודם") + '</small><b>' +
-      (prev.id === "home" ? "כלים" : prev.title) + '</b></a>';
-    if(next){
-      html += '<a class="next" href="#' + next.id + '"><small>העמוד הבא ←</small><b>' + next.title + '</b></a>';
-    } else {
-      html += '<a class="next" href="#home"><small>סיימתם? ←</small><b>חזרה לכלים</b></a>';
-    }
-    nav.innerHTML = html;
-    pageEls[p.id].appendChild(nav);
-  });
 
   /* every page change lands at the top: no browser scroll restoration,
      and the jump is instant even though in-page scrolling is smooth */
