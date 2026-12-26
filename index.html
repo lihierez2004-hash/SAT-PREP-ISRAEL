@@ -199,35 +199,63 @@ tbody th{font-weight:800; white-space:nowrap; color:var(--muted)}
 tbody tr:hover{background:#f7fbff}
 tr:last-child th,tr:last-child td{border-bottom:none}
 td .sat{font-weight:800; color:var(--blue)}
-/* category 1 comparison: SAT column wider, larger and centred; meaning column last */
+/* category 1 comparison: the SAT and psychometric sides sit side by side
+   in one row (same height, aligned), with the meaning in its own row below */
 table.compare{table-layout:fixed}
 table.compare .col-label{width:13%}
-table.compare .col-sat{width:32%}
-table.compare .col-psych{width:25%}
-table.compare .col-meaning{width:30%}
-table.compare thead th.sat-head{font-size:1.75rem; text-align:center; padding:16px 18px}
+table.compare .col-sat{width:46%}
+table.compare .col-psych{width:41%}
+table.compare thead th{text-align:center}
+table.compare thead th.sat-head{font-size:1.75rem; padding:16px 18px}
+table.compare thead th.psych-head{font-size:1.25rem; padding:16px 18px}
+table.compare tbody tr:hover{background:transparent}
+table.compare tr.compare-pair th,
+table.compare tr.compare-pair td{vertical-align:middle; border-bottom:none}
+table.compare tr.compare-pair th{color:var(--ink); font-size:1.08rem}
 table.compare td.sat-cell{
-  text-align:center; vertical-align:middle; font-size:1.1rem; line-height:1.55;
+  text-align:center; font-size:1.1rem; line-height:1.55;
   background:#eef6fd;
 }
-table.compare td.meaning-cell{font-weight:600; color:var(--ink)}
+table.compare td.psych-cell{text-align:center; line-height:1.55}
+table.compare tr.compare-meaning td.meaning-cell{
+  background:#fff7e0; font-weight:600; color:var(--ink);
+  padding:12px 18px 14px;
+}
+table.compare .meaning-label{font-weight:800; color:#7a5200; margin-inline-end:6px}
+table.compare .compare-conv-note{display:block; margin-top:6px; font-weight:600}
+table.compare a.compare-conv-link{
+  display:inline-flex; align-items:center; justify-content:center; text-align:center;
+  min-height:48px; margin-top:12px; padding:9px 22px; border-radius:999px;
+  background:#e2eaf3; border:1.5px solid #c3d2e3; color:#14324f;
+  text-decoration:none; font-weight:700; line-height:1.3;
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
+}
+table.compare a.compare-conv-link:hover{background:#d3e0ef; border-color:#a9bfd6; color:#0d2a44}
 @media (max-width:820px){
-  table.compare,table.compare tbody,table.compare tr,table.compare th,table.compare td{display:block; width:auto}
+  table.compare,table.compare tbody{display:block; width:auto}
   table.compare thead{display:none}
-  table.compare tbody tr{padding:14px 0 16px; border-bottom:1px solid var(--line)}
-  table.compare tbody tr:last-child{border-bottom:none}
-  table.compare tbody th{white-space:normal; color:var(--ink); font-size:1.15rem; padding:0 16px 8px; border-bottom:none}
-  table.compare td{padding:7px 16px; border-bottom:none}
-  table.compare td::before{
-    content:attr(data-label); display:block; font-size:.82rem; font-weight:800;
-    letter-spacing:.06em; color:var(--muted); margin-bottom:2px;
+  /* topic title full width, then the two sides side by side at equal
+     height (grid stretch), then the meaning row underneath */
+  table.compare tr.compare-pair{
+    display:grid; grid-template-columns:1fr 1fr; width:auto;
   }
-  table.compare td.sat-cell{
-    margin:4px 12px 8px; padding:14px 16px; border-radius:var(--radius); font-size:1.15rem;
+  table.compare tr.compare-pair th{
+    grid-column:1 / -1; display:block; width:auto; white-space:normal;
+    font-size:1.15rem; padding:16px 16px 8px;
   }
-  table.compare td.sat-cell::before{color:var(--blue); font-size:.95rem; letter-spacing:.1em}
-  table.compare td.meaning-cell{margin:8px 12px 0; padding:12px 16px; border-radius:var(--radius); background:#fff7e0}
-  table.compare td.meaning-cell::before{color:#7a5200}
+  table.compare tr.compare-pair td{
+    display:block; width:auto; padding:12px 14px 14px; font-size:1rem;
+  }
+  table.compare tr.compare-pair td::before{
+    content:attr(data-label); display:block; font-size:.9rem; font-weight:800;
+    letter-spacing:.06em; color:var(--muted); margin-bottom:4px;
+  }
+  table.compare td.sat-cell{font-size:1.05rem}
+  table.compare td.sat-cell::before{color:var(--blue)}
+  table.compare tr.compare-meaning{display:block; width:auto}
+  table.compare tr.compare-meaning td.meaning-cell{
+    display:block; width:auto; padding:12px 16px 14px;
+  }
 }
 
 /* interactive panels */
@@ -421,17 +449,15 @@ select,input[type=number]{
 .prep-jump{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:26px}
 .prep-jump a{
   display:flex; align-items:center; justify-content:center; text-align:center;
-  min-height:76px; padding:17px 28px; border-radius:999px;
-  color:#ffffff; text-decoration:none; font-size:clamp(1.18rem,2.4vw,1.5rem);
-  font-weight:800; line-height:1.25;
-  transition:filter .15s ease, box-shadow .15s ease;
+  min-height:76px; padding:16px 30px; border-radius:999px;
+  background:#e2eaf3; border:1.5px solid #c3d2e3; color:#14324f;
+  text-decoration:none; font-size:1.38rem; font-weight:700; line-height:1.3;
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
 }
-.prep-jump a.eng,.prep-jump a.math{background:var(--hero-grad)}
-.prep-jump a:hover{filter:brightness(1.14); box-shadow:0 8px 20px rgba(0,62,110,.2); text-decoration:underline; text-underline-offset:4px}
-.prep-jump a:active{filter:brightness(1.06)}
-@media (max-width:700px){
+.prep-jump a:hover{background:#d3e0ef; border-color:#a9bfd6; color:#0d2a44}
+@media (max-width:760px){
   .prep-jump{grid-template-columns:1fr; gap:12px; margin-bottom:22px}
-  .prep-jump a{min-height:64px; padding:15px 22px; font-size:1.22rem}
+  .prep-jump a{min-height:64px; padding:14px 24px; font-size:1.24rem}
 }
 .prep-track{background:#ffffff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; scroll-margin-top:16px}
 .prep-head{padding:26px 26px 20px; color:#fff}
@@ -476,14 +502,14 @@ select,input[type=number]{
 /* question-type maps: share bar + domain cards, collapsed behind a toggle */
 .qmap-toggle{
   display:flex; align-items:center; justify-content:space-between; gap:14px;
-  width:100%; min-height:60px; padding:14px 24px; margin-bottom:20px;
-  border:2px solid var(--deep); border-radius:999px;
-  background:var(--hero-grad); color:#ffffff;
-  font:inherit; font-size:1.15rem; font-weight:800; line-height:1.3;
+  width:100%; min-height:76px; padding:16px 30px; margin-bottom:20px;
+  border:1.5px solid #c3d2e3; border-radius:999px;
+  background:#e2eaf3; color:#14324f;
+  font:inherit; font-size:1.38rem; font-weight:700; line-height:1.3;
   text-align:right; cursor:pointer;
-  transition:background .15s ease, color .15s ease, filter .15s ease;
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
 }
-.qmap-toggle:hover{filter:brightness(1.14)}
+.qmap-toggle:hover{background:#d3e0ef; border-color:#a9bfd6; color:#0d2a44}
 .qmap-toggle .chev{flex:none; transition:transform .2s ease}
 .qmap-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
 @media (prefers-reduced-motion: reduce){.qmap-toggle .chev{transition:none}}
@@ -542,32 +568,29 @@ select,input[type=number]{
    headings, intros and each page's main thing stay visible. */
 .fold-stack{display:grid; gap:14px}
 .fold-toggle{margin-bottom:0}
-.qmap-toggle[aria-expanded="true"]{background:color-mix(in srgb, var(--deep) 10%, #ffffff); color:var(--deep)}
-.qmap-toggle[aria-expanded="true"]:hover{filter:none; background:color-mix(in srgb, var(--deep) 17%, #ffffff)}
+.qmap-toggle[aria-expanded="true"]{background:#d3e0ef; border-color:#a9bfd6; color:#0d2a44}
+.qmap-toggle[aria-expanded="true"]:hover{background:#c9daec}
 .fold-panel{margin-top:18px}
 .fold-panel[hidden]{display:none!important}
 .fold-panel > .note{margin-top:0}
-.topic .fold-toggle{min-height:54px; font-size:1.05rem}
-.card .fold-toggle{margin-top:14px; min-height:52px; font-size:1.02rem}
+.card .fold-toggle{margin-top:14px}
 .prep-body h4.fold-heading{margin:22px 0 0}
 #fold-dict-pdf{margin-bottom:26px}
 #fold-dict-pdf .dict-pdf{margin-bottom:0}
-@media (max-width:560px){.fold-toggle{padding:13px 20px; font-size:1.05rem}}
-/* the two main folds on the universities page sit one level above the rest */
-.main-fold-toggle{min-height:68px; padding:16px 28px; font-size:1.3rem}
-@media (max-width:560px){.main-fold-toggle{min-height:62px; padding:14px 20px; font-size:1.18rem}}
+@media (max-width:760px){.qmap-toggle{min-height:64px; padding:14px 24px; font-size:1.24rem}}
 .fold-panel .uni-legend{margin-top:0}
 .conv-intro{color:var(--muted); font-size:1.05rem; max-width:52em}
 
 /* topic sections with drawn icons (prep pages, tools page, first steps) */
 .tools-jump{
   display:flex; align-items:center; justify-content:center; text-align:center;
-  min-height:66px; padding:15px 28px; margin-bottom:18px; border-radius:999px;
-  border:2px solid var(--deep); background:var(--hero-grad); color:#ffffff;
-  text-decoration:none; font-size:clamp(1.18rem,2.4vw,1.5rem); font-weight:800; line-height:1.25;
-  transition:filter .15s ease;
+  min-height:76px; padding:16px 30px; margin-bottom:18px; border-radius:999px;
+  background:#e2eaf3; border:1.5px solid #c3d2e3; color:#14324f;
+  text-decoration:none; font-size:1.38rem; font-weight:700; line-height:1.3;
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
 }
-.tools-jump:hover{filter:brightness(1.14); text-decoration:underline; text-underline-offset:4px}
+.tools-jump:hover{background:#d3e0ef; border-color:#a9bfd6; color:#0d2a44}
+@media (max-width:760px){.tools-jump{min-height:64px; padding:14px 24px; font-size:1.24rem}}
 .topic{padding:24px 0 6px; border-top:1px solid var(--line); margin-top:8px}
 .topic:first-of-type{border-top:none; padding-top:6px}
 .topic-head{display:flex; align-items:center; gap:14px; margin-bottom:12px}
@@ -689,18 +712,19 @@ select,input[type=number]{
 details{margin-bottom:14px}
 summary{
   display:flex; align-items:center; justify-content:space-between; gap:14px;
-  min-height:60px; padding:14px 24px; cursor:pointer; list-style:none;
-  border:2px solid var(--deep); border-radius:999px;
-  background:var(--hero-grad); color:#ffffff;
-  font-weight:800; font-size:1.15rem; line-height:1.3;
-  transition:background .15s ease, color .15s ease, filter .15s ease;
+  min-height:76px; padding:16px 30px; cursor:pointer; list-style:none;
+  border:1.5px solid #c3d2e3; border-radius:999px;
+  background:#e2eaf3; color:#14324f;
+  font-weight:700; font-size:1.38rem; line-height:1.3;
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
 }
+@media (max-width:760px){summary{min-height:64px; padding:14px 24px; font-size:1.24rem}}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"▾"; flex:none; font-size:1.35rem; line-height:1; transition:transform .2s ease}
 details[open] summary::after{transform:rotate(180deg)}
-summary:hover{filter:brightness(1.14)}
-details[open] summary{background:color-mix(in srgb, var(--deep) 10%, #ffffff); color:var(--deep)}
-details[open] summary:hover{filter:none; background:color-mix(in srgb, var(--deep) 17%, #ffffff)}
+summary:hover{background:#d3e0ef; border-color:#a9bfd6; color:#0d2a44}
+details[open] summary{background:#d3e0ef; border-color:#a9bfd6; color:#0d2a44}
+details[open] summary:hover{background:#c9daec}
 details p{padding:16px 8px 4px; color:var(--muted); max-width:52em}
 details .faq-body{padding:18px 2px 6px}
 details .faq-body>p{padding-bottom:0; margin-bottom:18px}
@@ -833,19 +857,29 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
   <div class="fold-panel" id="fold-compare" hidden>
   <div class="table-wrap">
     <table class="compare">
-      <colgroup><col class="col-label"><col class="col-sat"><col class="col-psych"><col class="col-meaning"></colgroup>
-      <thead><tr><th></th><th class="sat-head">SAT</th><th>פסיכומטרי</th><th>משמעות</th></tr></thead>
+      <colgroup><col class="col-label"><col class="col-sat"><col class="col-psych"></colgroup>
+      <thead><tr><th></th><th class="sat-head" scope="col">SAT</th><th class="psych-head" scope="col">פסיכומטרי</th></tr></thead>
       <tbody>
-        <tr><th>שפה</th><td class="sat-cell" data-label="SAT"><span class="sat">כולה באנגלית</span> — קריאה ומתמטיקה</td><td data-label="פסיכומטרי">עברית (או שפות נוספות), בלי פרק אנגלית</td><td class="meaning-cell" data-label="משמעות">אם האנגלית שלכם חזקה, ה־SAT מנצל אותה; אם העברית חזקה בהרבה, לפסיכומטרי יש יתרון טבעי.</td></tr>
-        <tr><th>מבנה</th><td class="sat-cell" data-label="SAT">2 חלקים: Reading and Writing ו־Math, כל אחד ב־2 מודולים</td><td data-label="פסיכומטרי">מטלת כתיבה + 5 פרקים: מילולי וכמותי (אחד ניסיוני)</td><td class="meaning-cell" data-label="משמעות">ה־SAT ממוקד בשני תחומים בלבד; בפסיכומטרי מתמודדים גם עם כתיבה וגם עם פרק ניסיוני שלא נספר בציון.</td></tr>
-        <tr><th>זמן</th><td class="sat-cell" data-label="SAT">שעתיים ו־14 דקות + הפסקה של 10 דקות</td><td data-label="פסיכומטרי">כ־2 שעות ו־10 דקות, בלי הפסקות</td><td class="meaning-cell" data-label="משמעות">משך הבחינה דומה, אבל ב־SAT יש הפסקה באמצע — לא צריך להחזיק ריכוז ברצף אחד ארוך.</td></tr>
-        <tr><th>חיבור</th><td class="sat-cell" data-label="SAT"><span class="sat">אין חיבור</span> — רק שאלות בחירה ומעט שאלות פתוחות במתמטיקה</td><td data-label="פסיכומטרי">חיבור של 30 דקות, שווה 25% מהציון המילולי</td><td class="meaning-cell" data-label="משמעות">מי שמתקשה לכתוב חיבור בעברית תחת לחץ זמן חוסך ב־SAT חלק משמעותי מהציון.</td></tr>
-        <tr><th>מחשבון</th><td class="sat-cell" data-label="SAT"><span class="sat">יש</span> — מחשבון Desmos מובנה לכל חלק המתמטיקה</td><td data-label="פסיכומטרי">אין מחשבון</td><td class="meaning-cell" data-label="משמעות">ב־SAT לא צריך לחשב הכול בראש — הדגש עובר להבנת השאלה ולדרך הפתרון.</td></tr>
-        <tr><th>פורמט</th><td class="sat-cell" data-label="SAT">דיגיטלי, באפליקציית Bluebook, ואדפטיבי: המודול השני מתאים את רמתו לביצועים בראשון</td><td data-label="פסיכומטרי">חוברת מודפסת וגיליון תשובות</td><td class="meaning-cell" data-label="משמעות">ב־SAT הבחינה מותאמת לרמה שלכם תוך כדי; בפסיכומטרי כולם מקבלים בדיוק את אותה חוברת.</td></tr>
-        <tr><th>סולם ציונים</th><td class="sat-cell" data-label="SAT">400–1600 (200–800 לכל חלק)</td><td data-label="פסיכומטרי">200–800</td><td class="meaning-cell" data-label="משמעות">אי אפשר להשוות את הציונים ישירות — בארץ ממירים את ציון ה־SAT לסולם הפסיכומטרי לפי נוסחת המוסד.</td></tr>
-        <tr><th>מועדים</th><td class="sat-cell" data-label="SAT">8 מועדים בשנה — מרץ, מאי, יוני, אוגוסט, ספטמבר, אוקטובר, נובמבר ודצמבר; בישראל נבחנים ביום ראשון</td><td data-label="פסיכומטרי">4 מועדים בשנה בישראל בלבד — אפריל (אביב), יולי (קיץ), ספטמבר (סתיו) ודצמבר (חורף)</td><td class="meaning-cell" data-label="משמעות">ל־SAT יש יותר הזדמנויות לגשת ולשפר, ואפשר להיבחן גם מחוץ לישראל.</td></tr>
-        <tr><th>עלות</th><td class="sat-cell" data-label="SAT">הבחינה עצמה <span class="sat">111 דולר</span> בישראל (בערך 350–400 ₪), וההכנה יכולה להיות <span class="sat">חינמית לגמרי</span> — כל החומר הרשמי של College Board ו־Khan Academy פתוח לכולם</td><td data-label="פסיכומטרי">אגרת הבחינה 495 ₪ (ועוד 315 ₪ לאמירנ״ט באנגלית), אבל רוב הניגשים לוקחים קורס הכנה שעולה בדרך כלל אלפי שקלים — לרוב 5,000–10,000 ₪ לקורס כיתתי</td><td class="meaning-cell" data-label="משמעות">הפער האמיתי הוא בהכנה: ב־SAT אפשר להגיע מוכנים בלי להוציא שקל על קורס, ובפסיכומטרי ההוצאה הכוללת לרוב גדולה בהרבה.</td></tr>
-        <tr><th>שימוש נוסף</th><td class="sat-cell" data-label="SAT"><span class="sat">מתקבל באוניברסיטאות בארץ ובעולם</span>, ובחלק מהמוסדות גם קובע רמת אנגלית</td><td data-label="פסיכומטרי">קבלה למוסדות בישראל; האנגלית נבחנת בנפרד באמירנ״ט</td><td class="meaning-cell" data-label="משמעות">ציון SAT אחד יכול לשרת קבלה גם בארץ וגם בחו״ל; הפסיכומטרי משרת רק את הארץ, והאנגלית נבחנת בנפרד.</td></tr>
+        <tr class="compare-pair"><th scope="row">שפה</th><td class="sat-cell" data-label="SAT"><span class="sat">כולה באנגלית</span> — קריאה ומתמטיקה</td><td class="psych-cell" data-label="פסיכומטרי">עברית, בלי פרק אנגלית</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>אם האנגלית שלכם חזקה, ה־SAT מנצל אותה; אם העברית חזקה בהרבה, לפסיכומטרי יש יתרון טבעי.</td></tr>
+        <tr class="compare-pair"><th scope="row">מבנה</th><td class="sat-cell" data-label="SAT">2 חלקים: Reading and Writing ו־Math, כל אחד ב־2 מודולים</td><td class="psych-cell" data-label="פסיכומטרי">מטלת כתיבה + 5 פרקים: מילולי וכמותי (אחד ניסיוני)</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ה־SAT ממוקד בשני תחומים בלבד; בפסיכומטרי מתמודדים גם עם כתיבה וגם עם פרק ניסיוני שלא נספר בציון.</td></tr>
+        <tr class="compare-pair"><th scope="row">זמן</th><td class="sat-cell" data-label="SAT">שעתיים ו־14 דקות + הפסקה של 10 דקות</td><td class="psych-cell" data-label="פסיכומטרי">כ־2 שעות ו־10 דקות, בלי הפסקות</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>משך הבחינה דומה, אבל ב־SAT יש הפסקה באמצע — לא צריך להחזיק ריכוז ברצף אחד ארוך.</td></tr>
+        <tr class="compare-pair"><th scope="row">חיבור</th><td class="sat-cell" data-label="SAT"><span class="sat">אין חיבור</span> — רק שאלות בחירה ומעט שאלות פתוחות במתמטיקה</td><td class="psych-cell" data-label="פסיכומטרי">חיבור של 30 דקות, שווה 25% מהציון המילולי</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>מי שמתקשה לכתוב חיבור בעברית תחת לחץ זמן חוסך ב־SAT חלק משמעותי מהציון.</td></tr>
+        <tr class="compare-pair"><th scope="row">מחשבון</th><td class="sat-cell" data-label="SAT"><span class="sat">יש</span> — מחשבון Desmos מובנה לכל חלק המתמטיקה</td><td class="psych-cell" data-label="פסיכומטרי">אין מחשבון</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ב־SAT לא צריך לחשב הכול בראש — הדגש עובר להבנת השאלה ולדרך הפתרון.</td></tr>
+        <tr class="compare-pair"><th scope="row">פורמט</th><td class="sat-cell" data-label="SAT">דיגיטלי, באפליקציית Bluebook, ואדפטיבי: המודול השני מתאים את רמתו לביצועים בראשון</td><td class="psych-cell" data-label="פסיכומטרי">חוברת מודפסת וגיליון תשובות</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ב־SAT הבחינה מותאמת לרמה שלכם תוך כדי; בפסיכומטרי כולם מקבלים בדיוק את אותה חוברת.</td></tr>
+        <tr class="compare-pair"><th scope="row">סולם ציונים</th><td class="sat-cell" data-label="SAT">400–1600 (200–800 לכל חלק)<span class="compare-conv-note">מומר בארץ לפי נוסחת המרה של כל מוסד</span><a class="compare-conv-link" href="#fold-conversion">לנוסחאות ההמרה באתר</a></td><td class="psych-cell" data-label="פסיכומטרי">200–800</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>אי אפשר להשוות את הציונים ישירות — בארץ ממירים את ציון ה־SAT לסולם הפסיכומטרי.</td></tr>
+        <tr class="compare-pair"><th scope="row">מועדים</th><td class="sat-cell" data-label="SAT">8 מועדים בשנה — מרץ, מאי, יוני, אוגוסט, ספטמבר, אוקטובר, נובמבר ודצמבר; בישראל נבחנים ביום ראשון</td><td class="psych-cell" data-label="פסיכומטרי">4 מועדים בשנה בישראל בלבד — אפריל (אביב), יולי (קיץ), ספטמבר (סתיו) ודצמבר (חורף)</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ל־SAT יש יותר הזדמנויות לגשת ולשפר, ואפשר להיבחן גם מחוץ לישראל.</td></tr>
+        <tr class="compare-pair"><th scope="row">עלות</th><td class="sat-cell" data-label="SAT">הבחינה עצמה <span class="sat">111 דולר</span> בישראל (בערך 350–400 ₪), וההכנה יכולה להיות <span class="sat">חינמית לגמרי</span> — כל החומר הרשמי של College Board ו־Khan Academy פתוח לכולם</td><td class="psych-cell" data-label="פסיכומטרי">אגרת הבחינה 495 ₪ (ועוד 315 ₪ לאמירנ״ט באנגלית), אבל רוב הניגשים לוקחים קורס הכנה שעולה בדרך כלל אלפי שקלים — לרוב 5,000–10,000 ₪ לקורס כיתתי</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>הפער האמיתי הוא בהכנה: ב־SAT אפשר להגיע מוכנים בלי להוציא שקל על קורס, ובפסיכומטרי ההוצאה הכוללת לרוב גדולה בהרבה.</td></tr>
+        <tr class="compare-pair"><th scope="row">שימוש נוסף</th><td class="sat-cell" data-label="SAT"><span class="sat">מתקבל באוניברסיטאות בארץ ובעולם</span>, ובחלק מהמוסדות גם קובע רמת אנגלית</td><td class="psych-cell" data-label="פסיכומטרי">קבלה למוסדות בישראל; האנגלית נבחנת בנפרד באמירנ״ט</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ציון SAT אחד יכול לשרת קבלה גם בארץ וגם בחו״ל; הפסיכומטרי משרת רק את הארץ, והאנגלית נבחנת בנפרד.</td></tr>
       </tbody>
     </table>
   </div>
