@@ -363,6 +363,12 @@ select,input[type=number]{
 .yn li::before{position:absolute; inset-inline-start:2px; top:0; font-weight:800}
 .yn.yes li::before{content:"✓"; color:var(--mint)}
 .yn.no li::before{content:"✕"; color:#b3261e}
+/* the Amirnet line in each university: the line itself highlighted yellow */
+.yn li.amirnet{
+  background:#fff1a8; color:#3d2c00; border-radius:6px;
+  padding-block:7px; padding-inline-start:34px; padding-inline-end:12px;
+}
+.yn li.amirnet::before{top:7px; inset-inline-start:10px}
 .uni-source{margin-top:18px; padding-top:16px; border-top:1px solid var(--line)}
 .uni-source a{display:inline-flex; align-items:center; min-height:44px; text-decoration:none}
 .uni-source a:hover{text-decoration:underline; text-underline-offset:4px}
@@ -1184,7 +1190,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
             <li><b>SAT מתקבל</b> ומומר לציון פסיכומטרי בנוסחה מפורסמת.</li>
             <li>המשקל: <b>מתמטיקה 67%</b>, קריאה וכתיבה 33%.</li>
             <li>יש כמה ציוני SAT תקפים, או גם פסיכומטרי? <b>נספר הגבוה</b> מביניהם.</li>
-            <li><b>תחליף לאמירנט:</b> ציון הקריאה והכתיבה קובע את רמת האנגלית, פטור מ־670 ומעלה.</li>
+            <li class="amirnet"><b>תחליף לאמירנט:</b> ציון הקריאה והכתיבה קובע את רמת האנגלית, פטור מ־670 ומעלה.</li>
           </ul>
         </div>
         <div class="yn no">
@@ -1217,7 +1223,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
             <li><b>SAT מתקבל</b> ומומר באחת משלוש נוסחאות, לפי סוג החוג.</li>
             <li><b>רב־תחומי:</b> 50% מתמטיקה, 50% קריאה וכתיבה.</li>
             <li><b>דגש כמותי:</b> מתמטיקה 67%. <b>דגש מילולי:</b> קריאה וכתיבה 67%.</li>
-            <li><b>תחליף לאמירנט:</b> פטור מאנגלית מ־670 ומעלה בקריאה וכתיבה.</li>
+            <li class="amirnet"><b>תחליף לאמירנט:</b> פטור מאנגלית מ־670 ומעלה בקריאה וכתיבה.</li>
           </ul>
         </div>
         <div class="yn no">
@@ -1250,7 +1256,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
           <h4><span class="mark" aria-hidden="true">✓</span> מה כן</h4>
           <ul>
             <li><b>SAT מתקבל לרוב המסלולים</b>.</li>
-            <li><b>תחליף לאמירנט:</b> רמת האנגלית נקבעת לפי הקריאה והכתיבה (מ־350 ומעלה), פטור מ־670 ומעלה.</li>
+            <li class="amirnet"><b>תחליף לאמירנט:</b> רמת האנגלית נקבעת לפי הקריאה והכתיבה (מ־350 ומעלה), פטור מ־670 ומעלה.</li>
           </ul>
         </div>
         <div class="yn no">
@@ -1292,7 +1298,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
           <h4><span class="mark" aria-hidden="true">✕</span> מה לא</h4>
           <ul>
             <li>אין חריגים לסף הרפואה — מתחת ל־1360 לא ניגשים למיון לרפואה עם SAT.</li>
-            <li><b>לא תחליף לאמירנט</b> ממועדי SAT מ־1.1.2027 ואילך — צריך גם מבחן סיווג אנגלית של מאל״ו; רק SAT שנעשה לפני כן קובע את רמת האנגלית.</li>
+            <li class="amirnet"><b>לא תחליף לאמירנט</b> ממועדי SAT מ־1.1.2027 ואילך — צריך גם מבחן סיווג אנגלית של מאל״ו; רק SAT שנעשה לפני כן קובע את רמת האנגלית.</li>
           </ul>
         </div>
       </div>
@@ -1323,7 +1329,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
           <h4><span class="mark" aria-hidden="true">✕</span> מה לא</h4>
           <ul>
             <li>הטבלה מיועדת <b>בעיקר לבעלי תעודות מחו״ל</b> — אם יש לכם בגרות ישראלית, בדקו קודם שהחוג שלכם מקבל SAT.</li>
-            <li><b>לא תחליף לאמירנט</b> — אין בבר־אילן מסלול לרמת אנגלית דרך SAT.</li>
+            <li class="amirnet"><b>לא תחליף לאמירנט</b> — אין בבר־אילן מסלול לרמת אנגלית דרך SAT.</li>
           </ul>
         </div>
       </div>
@@ -1356,7 +1362,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
           <ul>
             <li>במדעי המחשב SAT <b>לא אופציונלי</b> — הוא חובה (או ACT), ואי אפשר להתקבל בלי אחד מהם.</li>
             <li>מדובר בבית הספר הבינלאומי — <b>לא בהכרח</b> בכל מסלולי רייכמן.</li>
-            <li><b>לא פורסם כתחליף לאמירנט</b> — בבית הספר הבינלאומי הלימודים באנגלית.</li>
+            <li class="amirnet"><b>לא פורסם כתחליף לאמירנט</b> — בבית הספר הבינלאומי הלימודים באנגלית.</li>
           </ul>
         </div>
       </div>
@@ -1383,7 +1389,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
             <li><b>SAT מתקבל</b> ומומר בנוסחה מפורסמת.</li>
             <li><b>רב־תחומי:</b> 50/50. <b>דגש כמותי:</b> מתמטיקה 67%.</li>
             <li>יש גם פסיכומטרי? <b>נספר הגבוה</b> מבין השניים.</li>
-            <li><b>תחליף לאמירנט:</b> רמת האנגלית נקבעת לפי חלק הקריאה והכתיבה, פטור מ־670 ומעלה.</li>
+            <li class="amirnet"><b>תחליף לאמירנט:</b> רמת האנגלית נקבעת לפי חלק הקריאה והכתיבה, פטור מ־670 ומעלה.</li>
           </ul>
         </div>
         <div class="yn no">
