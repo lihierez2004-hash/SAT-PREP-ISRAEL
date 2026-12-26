@@ -179,6 +179,11 @@ ul.ticks li::before{
   border-inline-start:3px solid var(--blue); border-bottom:3px solid var(--blue); transform:rotate(-45deg);
 }
 ul.cross li::before{border:none; transform:none; width:13px; height:3px; top:.72em; background:#9a9a9a}
+ul.ticks.sat-checks li::before{
+  content:"\2713"; border:none; transform:none; width:auto; height:auto;
+  inset-inline-start:0; top:0; color:var(--blue);
+  font-weight:800; font-size:1.15rem; line-height:1.45;
+}
 .note{
   position:relative; background:var(--chip); border-radius:var(--radius);
   padding:18px 20px; padding-inline-start:62px; margin-top:20px;
@@ -858,74 +863,7 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
     </div>
   </div>
 
-  <div class="fold-stack">
-  <div class="fold">
-  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-compare">
-    <span>טבלת ההשוואה המלאה: SAT מול פסיכומטרי</span>
-    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-  </button>
-  <div class="fold-panel" id="fold-compare" hidden>
-  <div class="table-wrap">
-    <table class="compare">
-      <colgroup><col class="col-label"><col class="col-sat"><col class="col-psych"></colgroup>
-      <thead><tr><th></th><th class="sat-head" scope="col">SAT</th><th class="psych-head" scope="col">פסיכומטרי</th></tr></thead>
-      <tbody>
-        <tr class="compare-pair"><th scope="row">שפה</th><td class="sat-cell" data-label="SAT"><span class="sat">כולה באנגלית</span> — קריאה ומתמטיקה</td><td class="psych-cell" data-label="פסיכומטרי">עברית, בלי פרק אנגלית</td></tr>
-        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>אם האנגלית שלכם חזקה, ה־SAT מנצל אותה; אם העברית חזקה בהרבה, לפסיכומטרי יש יתרון טבעי.</td></tr>
-        <tr class="compare-pair"><th scope="row">מבנה</th><td class="sat-cell" data-label="SAT">2 חלקים: Reading and Writing ו־Math, כל אחד ב־2 מודולים</td><td class="psych-cell" data-label="פסיכומטרי">מטלת כתיבה + 5 פרקים: מילולי וכמותי (אחד ניסיוני)</td></tr>
-        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ה־SAT ממוקד בשני תחומים בלבד; בפסיכומטרי מתמודדים גם עם כתיבה וגם עם פרק ניסיוני שלא נספר בציון.</td></tr>
-        <tr class="compare-pair"><th scope="row">זמן</th><td class="sat-cell" data-label="SAT">שעתיים ו־14 דקות + הפסקה של 10 דקות</td><td class="psych-cell" data-label="פסיכומטרי">כ־2 שעות ו־10 דקות, בלי הפסקות</td></tr>
-        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>משך הבחינה דומה, אבל ב־SAT יש הפסקה באמצע — לא צריך להחזיק ריכוז ברצף אחד ארוך.</td></tr>
-        <tr class="compare-pair"><th scope="row">חיבור</th><td class="sat-cell" data-label="SAT"><span class="sat">אין חיבור</span> — רק שאלות בחירה ומעט שאלות פתוחות במתמטיקה</td><td class="psych-cell" data-label="פסיכומטרי">חיבור של 30 דקות, שווה 25% מהציון המילולי</td></tr>
-        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>מי שמתקשה לכתוב חיבור בעברית תחת לחץ זמן חוסך ב־SAT חלק משמעותי מהציון.</td></tr>
-        <tr class="compare-pair"><th scope="row">מחשבון</th><td class="sat-cell" data-label="SAT"><span class="sat">יש</span> — מחשבון Desmos מובנה לכל חלק המתמטיקה</td><td class="psych-cell" data-label="פסיכומטרי">אין מחשבון</td></tr>
-        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ב־SAT לא צריך לחשב הכול בראש — הדגש עובר להבנת השאלה ולדרך הפתרון.</td></tr>
-        <tr class="compare-pair"><th scope="row">פורמט</th><td class="sat-cell" data-label="SAT">דיגיטלי, באפליקציית Bluebook, ואדפטיבי: המודול השני מתאים את רמתו לביצועים בראשון</td><td class="psych-cell" data-label="פסיכומטרי">חוברת מודפסת וגיליון תשובות</td></tr>
-        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ב־SAT הבחינה מותאמת לרמה שלכם תוך כדי; בפסיכומטרי כולם מקבלים בדיוק את אותה חוברת.</td></tr>
-        <tr class="compare-pair"><th scope="row">סולם ציונים</th><td class="sat-cell" data-label="SAT">400–1600 (200–800 לכל חלק)<span class="compare-conv-note">מומר בארץ לפי נוסחת המרה של כל מוסד</span><a class="compare-conv-link" href="#fold-conversion">לנוסחאות ההמרה באתר</a></td><td class="psych-cell" data-label="פסיכומטרי">200–800</td></tr>
-        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>אי אפשר להשוות את הציונים ישירות — בארץ ממירים את ציון ה־SAT לסולם הפסיכומטרי.</td></tr>
-        <tr class="compare-pair"><th scope="row">מועדים</th><td class="sat-cell" data-label="SAT">8 מועדים בשנה — מרץ, מאי, יוני, אוגוסט, ספטמבר, אוקטובר, נובמבר ודצמבר; בישראל נבחנים ביום ראשון</td><td class="psych-cell" data-label="פסיכומטרי">4 מועדים בשנה בישראל בלבד — אפריל (אביב), יולי (קיץ), ספטמבר (סתיו) ודצמבר (חורף)</td></tr>
-        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ל־SAT יש יותר הזדמנויות לגשת ולשפר, ואפשר להיבחן גם מחוץ לישראל.</td></tr>
-        <tr class="compare-pair"><th scope="row">עלות</th><td class="sat-cell" data-label="SAT">הבחינה עצמה <span class="sat">111 דולר</span> בישראל (בערך 350–400 ₪), וההכנה יכולה להיות <span class="sat">חינמית לגמרי</span> — כל החומר הרשמי של College Board ו־Khan Academy פתוח לכולם</td><td class="psych-cell" data-label="פסיכומטרי">אגרת הבחינה 495 ₪ (ועוד 315 ₪ לאמירנ״ט באנגלית), אבל רוב הניגשים לוקחים קורס הכנה שעולה בדרך כלל אלפי שקלים — לרוב 5,000–10,000 ₪ לקורס כיתתי</td></tr>
-        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>הפער האמיתי הוא בהכנה: ב־SAT אפשר להגיע מוכנים בלי להוציא שקל על קורס, ובפסיכומטרי ההוצאה הכוללת לרוב גדולה בהרבה.</td></tr>
-        <tr class="compare-pair"><th scope="row">שימוש נוסף</th><td class="sat-cell" data-label="SAT"><span class="sat">מתקבל באוניברסיטאות בארץ ובעולם</span>, ובחלק מהמוסדות גם קובע רמת אנגלית</td><td class="psych-cell" data-label="פסיכומטרי">קבלה למוסדות בישראל; האנגלית נבחנת בנפרד באמירנ״ט</td></tr>
-        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ציון SAT אחד יכול לשרת קבלה גם בארץ וגם בחו״ל; הפסיכומטרי משרת רק את הארץ, והאנגלית נבחנת בנפרד.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  </div>
-  </div>
-  <div class="fold">
-  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-fit">
-    <span>למי SAT כנראה יתאים, ולמי פסיכומטרי?</span>
-    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-  </button>
-  <div class="fold-panel" id="fold-fit" hidden>
-  <div class="grid2">
-    <div class="card">
-      <h3>SAT כנראה יתאים לכם אם…</h3>
-      <ul class="ticks">
-        <li>האנגלית שלכם חזקה — אתם קוראים ספרים, רואים סדרות בלי כתוביות, או למדתם באנגלית.</li>
-        <li>אתם שוקלים גם לימודים בחו״ל, או תוכנית בינלאומית באנגלית בארץ.</li>
-        <li>חיבור בעברית תחת לחץ זמן הוא נקודת החולשה שלכם.</li>
-        <li>אתם מעדיפים בחינה קצרה ודיגיטלית, עם מחשבון, ובלי הפתעות של סדר פרקים.</li>
-        <li>אתם גרים בחו״ל בתקופה שלפני הלימודים — אפשר להיבחן כמעט בכל מדינה.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>פסיכומטרי כנראה יתאים לכם אם…</h3>
-      <ul class="ticks cross">
-        <li>אתם מכוונים לרפואה או לרפואת שיניים בתל אביב או באוניברסיטה העברית — שם SAT לא מתקבל.</li>
-        <li>העברית שלכם חזקה מהאנגלית, במיוחד בקריאה מהירה.</li>
-        <li>אתם רוצים את המסלול המוכר, עם קורסים וספרים בעברית בכל פינה.</li>
-      </ul>
-    </div>
-  </div>
-  </div>
-  </div>
-  </div>
-
-  <div class="panel" style="margin-top:18px" id="fit-checker">
+  <div class="panel" id="fit-checker">
     <h3>שאלון ההתאמה: SAT או פסיכומטרי?</h3>
     <button type="button" class="qmap-toggle fold-toggle" style="margin-top:14px" aria-expanded="false" aria-controls="fold-quiz">
       <span>התחילו את שאלון ההתאמה — 10 שאלות</span>
@@ -1039,6 +977,74 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
     <div class="score-result" id="fit-result" role="status"></div>
     </div>
   </div>
+
+  <div class="fold-stack" style="margin-top:18px">
+  <div class="fold">
+  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-compare">
+    <span>טבלת ההשוואה המלאה: SAT מול פסיכומטרי</span>
+    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </button>
+  <div class="fold-panel" id="fold-compare" hidden>
+  <div class="table-wrap">
+    <table class="compare">
+      <colgroup><col class="col-label"><col class="col-sat"><col class="col-psych"></colgroup>
+      <thead><tr><th></th><th class="sat-head" scope="col">SAT</th><th class="psych-head" scope="col">פסיכומטרי</th></tr></thead>
+      <tbody>
+        <tr class="compare-pair"><th scope="row">שפה</th><td class="sat-cell" data-label="SAT"><span class="sat">כולה באנגלית</span> — קריאה ומתמטיקה</td><td class="psych-cell" data-label="פסיכומטרי">עברית, בלי פרק אנגלית</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>אם האנגלית שלכם חזקה, ה־SAT מנצל אותה; אם העברית חזקה בהרבה, לפסיכומטרי יש יתרון טבעי.</td></tr>
+        <tr class="compare-pair"><th scope="row">מבנה</th><td class="sat-cell" data-label="SAT">2 חלקים: Reading and Writing ו־Math, כל אחד ב־2 מודולים</td><td class="psych-cell" data-label="פסיכומטרי">מטלת כתיבה + 5 פרקים: מילולי וכמותי (אחד ניסיוני)</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ה־SAT ממוקד בשני תחומים בלבד; בפסיכומטרי מתמודדים גם עם כתיבה וגם עם פרק ניסיוני שלא נספר בציון.</td></tr>
+        <tr class="compare-pair"><th scope="row">זמן</th><td class="sat-cell" data-label="SAT">שעתיים ו־14 דקות + הפסקה של 10 דקות</td><td class="psych-cell" data-label="פסיכומטרי">כ־2 שעות ו־10 דקות, בלי הפסקות</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>משך הבחינה דומה, אבל ב־SAT יש הפסקה באמצע — לא צריך להחזיק ריכוז ברצף אחד ארוך.</td></tr>
+        <tr class="compare-pair"><th scope="row">חיבור</th><td class="sat-cell" data-label="SAT"><span class="sat">אין חיבור</span> — רק שאלות בחירה ומעט שאלות פתוחות במתמטיקה</td><td class="psych-cell" data-label="פסיכומטרי">חיבור של 30 דקות, שווה 25% מהציון המילולי</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>מי שמתקשה לכתוב חיבור בעברית תחת לחץ זמן חוסך ב־SAT חלק משמעותי מהציון.</td></tr>
+        <tr class="compare-pair"><th scope="row">מחשבון</th><td class="sat-cell" data-label="SAT"><span class="sat">יש</span> — מחשבון Desmos מובנה לכל חלק המתמטיקה</td><td class="psych-cell" data-label="פסיכומטרי">אין מחשבון</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ב־SAT לא צריך לחשב הכול בראש — הדגש עובר להבנת השאלה ולדרך הפתרון.</td></tr>
+        <tr class="compare-pair"><th scope="row">פורמט</th><td class="sat-cell" data-label="SAT">דיגיטלי, באפליקציית Bluebook, ואדפטיבי: המודול השני מתאים את רמתו לביצועים בראשון</td><td class="psych-cell" data-label="פסיכומטרי">חוברת מודפסת וגיליון תשובות</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ב־SAT הבחינה מותאמת לרמה שלכם תוך כדי; בפסיכומטרי כולם מקבלים בדיוק את אותה חוברת.</td></tr>
+        <tr class="compare-pair"><th scope="row">סולם ציונים</th><td class="sat-cell" data-label="SAT">400–1600 (200–800 לכל חלק)<span class="compare-conv-note">מומר בארץ לפי נוסחת המרה של כל מוסד</span><a class="compare-conv-link" href="#fold-conversion">לנוסחאות ההמרה באתר</a></td><td class="psych-cell" data-label="פסיכומטרי">200–800</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>אי אפשר להשוות את הציונים ישירות — בארץ ממירים את ציון ה־SAT לסולם הפסיכומטרי.</td></tr>
+        <tr class="compare-pair"><th scope="row">מועדים</th><td class="sat-cell" data-label="SAT">8 מועדים בשנה — מרץ, מאי, יוני, אוגוסט, ספטמבר, אוקטובר, נובמבר ודצמבר; בישראל נבחנים ביום ראשון</td><td class="psych-cell" data-label="פסיכומטרי">4 מועדים בשנה בישראל בלבד — אפריל (אביב), יולי (קיץ), ספטמבר (סתיו) ודצמבר (חורף)</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ל־SAT יש יותר הזדמנויות לגשת ולשפר, ואפשר להיבחן גם מחוץ לישראל.</td></tr>
+        <tr class="compare-pair"><th scope="row">עלות</th><td class="sat-cell" data-label="SAT">הבחינה עצמה <span class="sat">111 דולר</span> בישראל (בערך 350–400 ₪), וההכנה יכולה להיות <span class="sat">חינמית לגמרי</span> — כל החומר הרשמי של College Board ו־Khan Academy פתוח לכולם</td><td class="psych-cell" data-label="פסיכומטרי">אגרת הבחינה 495 ₪ (ועוד 315 ₪ לאמירנ״ט באנגלית), אבל רוב הניגשים לוקחים קורס הכנה שעולה בדרך כלל אלפי שקלים — לרוב 5,000–10,000 ₪ לקורס כיתתי</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>הפער האמיתי הוא בהכנה: ב־SAT אפשר להגיע מוכנים בלי להוציא שקל על קורס, ובפסיכומטרי ההוצאה הכוללת לרוב גדולה בהרבה.</td></tr>
+        <tr class="compare-pair"><th scope="row">שימוש נוסף</th><td class="sat-cell" data-label="SAT"><span class="sat">מתקבל באוניברסיטאות בארץ ובעולם</span>, ובחלק מהמוסדות גם קובע רמת אנגלית</td><td class="psych-cell" data-label="פסיכומטרי">קבלה למוסדות בישראל; האנגלית נבחנת בנפרד באמירנ״ט</td></tr>
+        <tr class="compare-meaning"><td class="meaning-cell" colspan="3"><span class="meaning-label">משמעות:</span>ציון SAT אחד יכול לשרת קבלה גם בארץ וגם בחו״ל; הפסיכומטרי משרת רק את הארץ, והאנגלית נבחנת בנפרד.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+  </div>
+  <div class="fold">
+  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-fit">
+    <span>למי SAT כנראה יתאים, ולמי פסיכומטרי?</span>
+    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </button>
+  <div class="fold-panel" id="fold-fit" hidden>
+  <div class="grid2">
+    <div class="card">
+      <h3>SAT כנראה יתאים לכם אם…</h3>
+      <ul class="ticks sat-checks">
+        <li>האנגלית שלכם חזקה — אתם קוראים ספרים, רואים סדרות בלי כתוביות, או למדתם באנגלית.</li>
+        <li>אתם שוקלים גם לימודים בחו״ל, או תוכנית בינלאומית באנגלית בארץ.</li>
+        <li>חיבור בעברית תחת לחץ זמן הוא נקודת החולשה שלכם.</li>
+        <li>אתם מעדיפים בחינה קצרה ודיגיטלית, עם מחשבון, ובלי הפתעות של סדר פרקים.</li>
+        <li>אתם גרים בחו״ל בתקופה שלפני הלימודים — אפשר להיבחן כמעט בכל מדינה.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>פסיכומטרי כנראה יתאים לכם אם…</h3>
+      <ul class="ticks cross">
+        <li>אתם מכוונים לרפואה או לרפואת שיניים בתל אביב או באוניברסיטה העברית — שם SAT לא מתקבל.</li>
+        <li>העברית שלכם חזקה מהאנגלית, במיוחד בקריאה מהירה.</li>
+        <li>אתם רוצים את המסלול המוכר, עם קורסים וספרים בעברית בכל פינה.</li>
+      </ul>
+    </div>
+  </div>
+  </div>
+  </div>
+  </div>
+
 </section>
 
 <!-- 2 -->
