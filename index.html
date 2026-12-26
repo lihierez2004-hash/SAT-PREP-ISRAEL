@@ -841,6 +841,38 @@ html.inner-page .break-chip{background:#ffffff; color:var(--deep)}
 /* deep-blue cards need a rim so they don't melt into the page */
 html.inner-page .shared-prep,
 html.inner-page .dict-pdf{border:1px solid rgba(255,255,255,.45)}
+/* universities: a closed university is a plain title on the blue page
+   background — no bubble/card behind it. The white bubble appears only
+   around an opened university, title and content together. */
+html.inner-page .uni-grid{gap:6px}
+html.inner-page .uni{
+  background:transparent; border:1px solid transparent;
+  border-bottom:1px solid rgba(255,255,255,.28); border-radius:0;
+  overflow:visible;
+  transition:background-color .15s ease, border-color .15s ease;
+}
+html.inner-page .uni:has(.uni-toggle[aria-expanded="true"]){
+  background:#ffffff; border:1px solid var(--line); border-top:4px solid var(--ink);
+  border-radius:var(--radius); overflow:hidden; margin:10px 0;
+}
+html.inner-page .uni-toggle{color:#ffffff; padding-inline:6px}
+html.inner-page .uni:has(.uni-toggle[aria-expanded="true"]) .uni-toggle{
+  color:var(--ink); padding-inline:26px;
+}
+html.inner-page .uni-toggle:hover{background:rgba(255,255,255,.08)}
+html.inner-page .uni-toggle:hover .uni-name{color:#ffffff}
+html.inner-page .uni:has(.uni-toggle[aria-expanded="true"]) .uni-toggle:hover{background:#f7fbff}
+html.inner-page .uni:has(.uni-toggle[aria-expanded="true"]) .uni-toggle:hover .uni-name{color:var(--deep)}
+html.inner-page .uni-toggle:focus-visible{outline-color:#ffcf3f}
+html.inner-page .uni:has(.uni-toggle[aria-expanded="true"]) .uni-toggle:focus-visible{outline-color:var(--royal)}
+html.inner-page .uni .tag{background:transparent; color:#bfe3f7; padding-inline:0}
+html.inner-page .uni:has(.uni-toggle[aria-expanded="true"]) .tag{
+  background:var(--chip); color:var(--deep); padding-inline:14px;
+}
+html.inner-page .uni-chev{background:transparent; color:#ffffff}
+@media (max-width:700px){
+  html.inner-page .uni:has(.uni-toggle[aria-expanded="true"]) .uni-toggle{padding-inline:18px}
+}
 @media print{
   html.inner-page{background:#ffffff}
   html.inner-page body{background:#ffffff}
@@ -856,6 +888,11 @@ html.inner-page .dict-pdf{border:1px solid rgba(255,255,255,.45)}
   html.inner-page .faq-body>p{color:var(--muted)}
   html.inner-page .sec-head a,
   html.inner-page .q-num{color:var(--blue)}
+  html.inner-page .uni{border-bottom-color:var(--line)}
+  html.inner-page .uni-toggle,
+  html.inner-page .uni-toggle:hover .uni-name,
+  html.inner-page .uni-chev{color:var(--ink)}
+  html.inner-page .uni .tag{color:var(--muted)}
 }
 </style>
 </head>
