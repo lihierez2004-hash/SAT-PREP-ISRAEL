@@ -799,6 +799,64 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
   a.tool-bubble{min-height:64px; padding:14px 24px}
   a.tool-bubble h3{font-size:1.24rem}
 }
+
+/* ---------- inner pages: deep-blue background like the home hero ----------
+   Every category page sits on the hero gradient. The light bubbles and
+   cards keep their dark text; only text that sits directly on the blue
+   (page title, intro, back link, and bare fold content like the quiz
+   questions and FAQ answers) turns white / pale blue. The home page
+   keeps its white background. */
+html.inner-page{background:var(--deep)}
+html.inner-page body{
+  background:var(--hero-grad); background-attachment:fixed;
+  min-height:100dvh;
+}
+html.inner-page main section.page-section{
+  padding-bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+html.inner-page .back-link{color:#ffffff}
+html.inner-page .back-link:focus-visible{outline-color:#ffcf3f}
+html.inner-page .sec-head h2{color:#ffffff}
+html.inner-page .sec-head p{color:#d7ecfa}
+html.inner-page .sec-head a{color:#8fd8f8}
+/* bare fold content on the blue */
+html.inner-page .quiz-progress{color:#d7ecfa}
+html.inner-page .quiz-progress .track{background:rgba(255,255,255,.28)}
+html.inner-page .quiz-progress .track i{background:#ffcf3f}
+html.inner-page .q p{color:#ffffff}
+html.inner-page .q-num{color:#8fd8f8}
+html.inner-page .opts button[aria-pressed="true"],
+html.inner-page .dict-toggle[aria-pressed="true"]{border-color:#ffffff}
+html.inner-page .quiz-actions .btn-solid{background:#ffffff; border-color:#ffffff; color:var(--deep)}
+html.inner-page .quiz-actions .btn-solid:disabled{
+  background:rgba(255,255,255,.25); border-color:transparent; color:#d7ecfa;
+}
+html.inner-page .uni-legend{color:#ffffff}
+html.inner-page .conv-intro{color:#d7ecfa}
+html.inner-page .dict-count{color:#d7ecfa}
+html.inner-page details>p,
+html.inner-page .faq-body>p{color:#d7ecfa}
+html.inner-page .arrow{color:#bfe3f7}
+html.inner-page .break-chip{background:#ffffff; color:var(--deep)}
+/* deep-blue cards need a rim so they don't melt into the page */
+html.inner-page .shared-prep,
+html.inner-page .dict-pdf{border:1px solid rgba(255,255,255,.45)}
+@media print{
+  html.inner-page{background:#ffffff}
+  html.inner-page body{background:#ffffff}
+  html.inner-page .back-link{color:var(--blue)}
+  html.inner-page .sec-head h2,
+  html.inner-page .q p,
+  html.inner-page .uni-legend{color:var(--ink)}
+  html.inner-page .sec-head p,
+  html.inner-page .quiz-progress,
+  html.inner-page .conv-intro,
+  html.inner-page .dict-count,
+  html.inner-page details>p,
+  html.inner-page .faq-body>p{color:var(--muted)}
+  html.inner-page .sec-head a,
+  html.inner-page .q-num{color:var(--blue)}
+}
 </style>
 </head>
 <body>
@@ -2523,6 +2581,8 @@ a.tool-bubble.mentor-bubble:hover{background:#ffeaa3; border-color:#cfa63a; colo
   function show(id, targetId, focusHeading){
     if(!pageEls[id]) id = "home";
     PAGES.forEach(function(p){ if(pageEls[p.id]) pageEls[p.id].classList.toggle("active", p.id === id); });
+    /* category pages get the hero's deep-blue background; home stays white */
+    document.documentElement.classList.toggle("inner-page", id !== "home");
     if(siteFooter) siteFooter.hidden = id !== "home";
     var entry = PAGES.filter(function(p){ return p.id === id; })[0];
     document.title = id === "home" ? entry.title : entry.title + " | המדריך המלא לניגש הישראלי ל-SAT";
