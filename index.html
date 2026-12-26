@@ -199,25 +199,35 @@ tbody th{font-weight:800; white-space:nowrap; color:var(--muted)}
 tbody tr:hover{background:#f7fbff}
 tr:last-child th,tr:last-child td{border-bottom:none}
 td .sat{font-weight:800; color:var(--blue)}
-/* category 1 comparison: the SAT and psychometric sides sit side by side
-   in one row (same height, aligned), with the meaning in its own row below */
-table.compare{table-layout:fixed}
-table.compare .col-label{width:13%}
-table.compare .col-sat{width:46%}
-table.compare .col-psych{width:41%}
+/* category 1 comparison: each topic title sits centered above the two
+   sides; the SAT side (light blue) and the psychometric side (light gray,
+   so it stands apart from the white title/page background) share one row
+   at equal height, with the meaning in its own row below */
+table.compare,table.compare thead,table.compare tbody{display:block; width:auto}
+table.compare thead tr{display:grid; grid-template-columns:1.12fr 1fr}
+table.compare thead th:first-child{display:none}
 table.compare thead th{text-align:center}
 table.compare thead th.sat-head{font-size:1.75rem; padding:16px 18px}
 table.compare thead th.psych-head{font-size:1.25rem; padding:16px 18px}
 table.compare tbody tr:hover{background:transparent}
-table.compare tr.compare-pair th,
-table.compare tr.compare-pair td{vertical-align:middle; border-bottom:none}
-table.compare tr.compare-pair th{color:var(--ink); font-size:1.08rem}
+table.compare tr.compare-pair{display:grid; grid-template-columns:1.12fr 1fr}
+table.compare tr.compare-pair th{
+  grid-column:1 / -1; display:block; width:auto; white-space:normal;
+  text-align:center; color:var(--ink); font-size:1.2rem;
+  padding:18px 16px 10px; border-bottom:none;
+}
+table.compare tr.compare-pair td{
+  display:block; width:auto; border-bottom:none; align-content:center;
+  padding:16px 20px 18px; line-height:1.55;
+}
 table.compare td.sat-cell{
-  text-align:center; font-size:1.1rem; line-height:1.55;
+  text-align:center; font-size:1.1rem;
   background:#eef6fd;
 }
-table.compare td.psych-cell{text-align:center; line-height:1.55}
+table.compare td.psych-cell{text-align:center; background:#efefef}
+table.compare tr.compare-meaning{display:block; width:auto}
 table.compare tr.compare-meaning td.meaning-cell{
+  display:block; width:auto;
   background:#fff7e0; font-weight:600; color:var(--ink);
   padding:12px 18px 14px;
 }
