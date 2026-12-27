@@ -1019,6 +1019,9 @@ details[open] summary::after{transform:rotate(225deg); margin-top:6px}
 .dict-pdf .pdf-badge{background:#fff; color:var(--deep)}
 .mentor-form input,.mentor-form textarea{font-weight:400}
 #mentoring .grid2{align-items:start}
+.hero-grid{grid-template-columns:minmax(0,780px)}
+.mentor-side{display:grid; gap:20px; align-content:start}
+#mentoring .scorecard{border:1px solid #c3d2e3}
 /* next page */
 .next-page{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:48px; padding:20px 0 0; border-top:1px solid var(--line); text-decoration:none; color:var(--deep)}
 .next-page span{color:var(--muted); font-weight:600}
@@ -1283,11 +1286,6 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
 <h1>המדריך המלא לניגש הישראלי ל־<span class="accent">SAT</span></h1>
 <p class="lede">שוקלים SAT במקום פסיכומטרי? כאן תמצאו מה ההבדל, איפה זה מתקבל בארץ ואיך מתכוננים. הכול בעברית ובחינם.</p>
 <div class="hero-cta"><a class="btn" href="#fold-quiz">בדקו אם SAT מתאים לכם</a><a class="btn ghost" href="#fold-compare">השוואה לפסיכומטרי</a></div>
-</div><div class="scorecard">
-<p class="scale-title">אנגלית היא לא שפת האם שלנו, ואלה הציונים שקיבלנו</p>
-<div class="scale" role="img" aria-label="הציונים 1510 ו־1550 על סולם של 400 עד 1600"><b>1510 · 1550</b><i style="left:92.5%"></i><i style="left:95.8%"></i></div>
-<div class="bar-labels"><span>400</span><span>1000</span><span>1600</span></div>
-<div class="stat-row"><div class="stat"><b>2:14</b><span>שעות בחינה</span></div><div class="stat"><b>98</b><span>שאלות</span></div><div class="stat"><b>7</b><span>מועדים בשנה בארץ</span></div></div>
 </div></div></div>
 <div class="path"><div class="wrap"><h2>מאיפה מתחילים?</h2><p class="intro">לפי הסדר, או ישר למה שחסר לכם.</p><nav class="stages" aria-label="כל הכלים באתר"><div class="stage"><h3>1. מחליטים</h3><a href="#why"><b>מתי SAT על פסיכומטרי?</b>שאלון התאמה של 10 שאלות וטבלת השוואה מלאה</a><a href="#israel"><b>איפה ואיך מקבלות אוניברסיטאות SAT</b>מה מתקבל בכל אוניברסיטה, ומחשבון המרת ציון</a><a href="#structure"><b>מבנה הבחינה ורקע</b>ארבעה מודולים, ציון, ומה זה ״אדפטיבי״</a></div><div class="stage"><h3>2. לומדים</h3><a href="#steps"><b>צעדים ראשונים להתחלת הלמידה</b>יוזר ב־College Board, היכרות עם Bluebook והרשמה</a><a href="#where"><b>איפה ללמוד כל דבר</b>המקורות שאהבנו למתמטיקה ולאנגלית</a><a href="#dictionary"><b>מילון SAT לישראלים</b>54 מילות מתמטיקה, עם חיפוש ו־PDF להורדה</a></div><div class="stage"><h3>3. ניגשים</h3><a href="#exam-day"><b>יום הבחינה ואחריו</b>מה להביא, מתי מגיע הציון ואיך שולחים אותו</a><a href="#faq"><b>שאלות נפוצות</b>כמה זמן ללמוד, מתי נבחנים וכמה פעמים אפשר</a></div></nav></div></div>
 <div class="about"><div class="wrap"><div><h2>מי אנחנו</h2><p>האתר הזה נבנה עבור החברים של ליהיא והראל, החברים שלהם וכל מי שמתעניין. לגשת ל־SAT זה צעד אמיץ ומשתלם, וקיבצנו כאן את הטיפים וההבהרות שהיינו רוצים לקבל בתחילת הלמידה.</p></div><a class="btn" href="#mentoring">ליווי אישי</a></div></div>
@@ -2584,11 +2582,19 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
   </div>
 
   <div class="grid2">
+    <div class="mentor-side">
     <article class="card mentor-about">
       <p>אנחנו ליהי והראל, שנינו ניגשנו ל־SAT בשנה האחרונה. קיבלנו <b>1550</b> ו־<b>1510</b>, שנינו ישראלים ולא דוברים אנגלית כשפת אם.</p>
       <p>אנחנו מכירים את הדרך ונשמח לעזור לכוון ולתמוך במהלך ההכנה לשלב המלחיץ הזה.</p>
       <p class="mentor-offer">שיעורים פרטיים, שיחת טלפון לבירור מידע או כל דבר!</p>
     </article>
+    <div class="scorecard">
+<p class="scale-title">אנגלית היא לא שפת האם שלנו, ואלה הציונים שקיבלנו</p>
+<div class="scale" role="img" aria-label="הציונים 1510 ו־1550 על סולם של 400 עד 1600"><b>1510 · 1550</b><i style="left:92.5%"></i><i style="left:95.8%"></i></div>
+<div class="bar-labels"><span>400</span><span>1000</span><span>1600</span></div>
+<div class="stat-row"><div class="stat"><b>2:14</b><span>שעות בחינה</span></div><div class="stat"><b>98</b><span>שאלות</span></div><div class="stat"><b>7</b><span>מועדים בשנה בארץ</span></div></div>
+</div>
+    </div>
 
     <div class="panel">
       <h3>השאירו פרטים</h3>
