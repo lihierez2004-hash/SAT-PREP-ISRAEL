@@ -1020,11 +1020,12 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
    opposite sides. Long body text inside opened bubbles and cards
    stays right-aligned as usual. */
 
-/* home: hero title + lede, and the "מה יש כאן?" heading + explanation */
-.hero-grid > div:first-child{text-align:center}
-.hero-eyebrow::before{margin-inline:auto}
-.lede{margin-inline:auto}
-.hero-cta{justify-content:center}
+/* home hero exception: the title + explanation (and the buttons under
+   them) stay side-aligned as they were before the centering pass;
+   only the "מה יש כאן?" heading + explanation below are centered */
+.hero-grid > div:first-child{text-align:start}
+.lede{margin-inline:0}
+.hero-cta{justify-content:flex-start}
 .scorecard{text-align:center}
 .purpose .wrap:first-child{
   grid-template-columns:1fr; justify-items:center; text-align:center; gap:14px;
