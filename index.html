@@ -1291,9 +1291,14 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
   .modules>.module:nth-child(5),.modules>.module:nth-child(7){order:2}
 }
 .opts button[aria-pressed="true"],.opts button[aria-pressed="true"]:hover{background:var(--deep); border-color:var(--deep); color:#fff}
+#loader{position:fixed; inset:0; z-index:9999; background:#aee3f5; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; transition:opacity .35s ease}
+#loader p{margin:0; font-size:clamp(28px,7vw,44px); font-weight:800; color:#003a70}
+#loader.done{opacity:0; pointer-events:none}
 </style>
+<noscript><style>#loader{display:none}</style></noscript>
 </head>
 <body>
+<div id="loader" role="status" aria-label="הדף נטען"><p>סבלנות = <span dir="ltr" lang="en">patience</span></p></div>
 
 
 
@@ -3838,6 +3843,21 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
     var p=document.getElementById(id), b=document.querySelector('[aria-controls="'+id+'"]');
     if(p&&b){ p.hidden=false; b.setAttribute("aria-expanded","true"); }
   });
+})();
+</script>
+<script>
+(function(){
+  var loader=document.getElementById("loader");
+  if(!loader) return;
+  var hidden=false;
+  function hide(){
+    if(hidden) return; hidden=true;
+    loader.classList.add("done");
+    setTimeout(function(){ loader.remove(); },400);
+  }
+  if(document.readyState==="complete") hide();
+  else window.addEventListener("load",hide);
+  setTimeout(hide,6000);
 })();
 </script>
 </body>
