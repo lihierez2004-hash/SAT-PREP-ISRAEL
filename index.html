@@ -105,7 +105,7 @@
 :root{
   --bg:#ffffff; --band:#f4f4f4; --surface:#ffffff; --surface2:#f4f4f4;
   --ink:#111111; --muted:#454545; --line:#d8d8d8;
-  --blue:#0057b8; --deep:#004e8a; --royal:#2f46c8; --teal:#0077a8;
+  --blue:#004e8a; --deep:#004e8a; --royal:#004e8a; --teal:#0077a8;
   --mint:#007a6e; --amber:#8a5a00; --chip:#e8f1fb; --radius:8px;
   --hero-grad:linear-gradient(100deg,#003a70 0%,var(--deep) 55%,#00639e 100%);
 }
@@ -453,7 +453,7 @@ select,input[type=number]{
 .score-verdict{font-size:1.45rem; font-weight:800; line-height:1.3}
 .score-result>p{margin-top:14px; color:var(--muted); max-width:52em}
 .score-meter{height:14px; border-radius:99px; margin:20px 0 6px; direction:ltr; position:relative;
-  background:linear-gradient(90deg,#b3261e 0%,#e07b00 38%,#f2c200 52%,#2e9e5b 72%,#0057b8 100%)}
+  background:linear-gradient(90deg,#b3261e 0%,#e07b00 38%,#f2c200 52%,#2e9e5b 72%,#004e8a 100%)}
 .score-meter i{position:absolute; top:-5px; width:6px; height:24px; border-radius:3px; background:#111; transform:translateX(-50%)}
 .meter-labels{display:flex; justify-content:space-between; color:var(--muted); font-size:.88rem; font-weight:700; direction:ltr}
 .score-result{scroll-margin-top:24px}
@@ -483,20 +483,20 @@ select,input[type=number]{
   .prep-jump a{min-height:64px; padding:14px 24px; font-size:1.24rem}
 }
 /* clean prep pages: bubbles straight on the blue page, one subtle
-   distinguishing tint per prep (indigo for English, teal for Math)
+   distinguishing tint per prep (the home page's deep blue for English, teal for Math)
    carried by the title rule, the bubbles and the panel accents */
 .prep-eng{
-  --prep-accent:#2f46c8; --prep-accent-soft:#eef0fc;
-  --prep-bubble:#e8ebfc; --prep-bubble-border:#c4cbf1; --prep-bubble-hover:#dbe0f9;
-  --prep-bubble-ink:#1d2966; --prep-on-blue:#aab6ff;
+  --prep-accent:#004e8a; --prep-accent-soft:#e8f1fb;
+  --prep-bubble:#e2eaf3; --prep-bubble-border:#c3d2e3; --prep-bubble-hover:#d3e0ef;
+  --prep-bubble-ink:#14324f; --prep-on-blue:#8fd8f8;
 }
 .prep-math{
   --prep-accent:#006b8f; --prep-accent-soft:#eaf6fa;
   --prep-bubble:#dff2f8; --prep-bubble-border:#aad9e9; --prep-bubble-hover:#cfeaf3;
   --prep-bubble-ink:#06455c; --prep-on-blue:#7fd8f2;
 }
-.prep-jump a.eng{background:#e8ebfc; border-color:#c4cbf1; color:#1d2966}
-.prep-jump a.eng:hover{background:#dbe0f9; border-color:#aab6ec; color:#16205a}
+.prep-jump a.eng{background:#e2eaf3; border-color:#c3d2e3; color:#14324f}
+.prep-jump a.eng:hover{background:#d3e0ef; border-color:#a9bfd6; color:#0d2a44}
 .prep-jump a.math{background:#dff2f8; border-color:#aad9e9; color:#06455c}
 .prep-jump a.math:hover{background:#cfeaf3; border-color:#8ecadd; color:#04384b}
 .prep-clean .sec-head{margin-bottom:28px}
@@ -1010,6 +1010,107 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
   html.inner-page .uni-toggle:hover .uni-name,
   html.inner-page .uni-chev{color:var(--ink)}
   html.inner-page .uni .tag{color:var(--muted)}
+}
+
+/* ---------- centered titles with their explanation ----------
+   Wherever a heading is followed by a Hebrew explanation — page titles
+   and intros, bubbles with a title + description, section headings —
+   both are centered, so an English title (Reading and Writing, Math,
+   Khan Academy…) and the Hebrew text under it don't start from
+   opposite sides. Long body text inside opened bubbles and cards
+   stays right-aligned as usual. */
+
+/* home: hero title + lede, and the "מה יש כאן?" heading + explanation */
+.hero-grid > div:first-child{text-align:center}
+.hero-eyebrow::before{margin-inline:auto}
+.lede{margin-inline:auto}
+.hero-cta{justify-content:center}
+.scorecard{text-align:center}
+.purpose .wrap:first-child{
+  grid-template-columns:1fr; justify-items:center; text-align:center; gap:14px;
+}
+.purpose p{margin-inline:auto}
+
+/* page titles + intros */
+.sec-head{text-align:center}
+.sec-head p{margin-inline:auto}
+.prep-page .prep-title{text-align:center}
+.prep-clean .sec-head h2::after{margin-inline:auto}
+.conv-intro{text-align:center; margin-inline:auto}
+.uni-legend{justify-content:center}
+
+/* bubbles: fold toggles, FAQ questions and prep bubbles are centered,
+   with the chevron pinned to the edge so the title sits in the middle */
+.qmap-toggle{position:relative; justify-content:center; text-align:center; padding-inline:56px}
+button.prep-bubble{padding-inline:56px}
+.prep-clean button.prep-structure-strip{padding-inline:56px}
+.qmap-toggle .chev{
+  position:absolute; inset-inline-end:26px; top:50%; transform:translateY(-50%);
+}
+.qmap-toggle[aria-expanded="true"] .chev{transform:translateY(-50%) rotate(180deg)}
+.prep-bubble-main{justify-content:center}
+.prep-bubble-text{align-items:center; text-align:center}
+.prep-bubble-title,.prep-bubble-sub{text-align:center}
+summary{position:relative; justify-content:center; text-align:center; padding-inline:56px}
+summary::after{
+  position:absolute; inset-inline-end:26px; top:50%; transform:translateY(-50%);
+}
+details[open] summary::after{transform:translateY(-50%) rotate(180deg)}
+
+/* university headings: name + tag centered, chevron at the edge */
+.uni-toggle{position:relative; justify-content:center; text-align:center}
+html.inner-page .uni-toggle,
+html.inner-page .uni:has(.uni-toggle[aria-expanded="true"]) .uni-toggle{padding-inline:64px}
+.uni-title{flex:none; justify-content:center; text-align:center}
+.uni-chev{
+  position:absolute; inset-inline-end:26px; top:50%; transform:translateY(-50%);
+}
+.uni-toggle[aria-expanded="true"] .uni-chev{transform:translateY(-50%) rotate(180deg)}
+.yn h4{justify-content:center}
+
+/* section headings with a short explanation */
+.topic-head{justify-content:center; text-align:center}
+.topic-head h4{text-align:center}
+.topic p.tool-subhead{text-align:center}
+.card h3,.panel h3{text-align:center}
+.panel .sub{text-align:center; margin-inline:auto; max-width:46em}
+.tier .when{text-align:center}
+.tier p{text-align:center}
+.dict-pdf > div:first-child{text-align:center}
+.dict-pdf p{margin-inline:auto}
+.dict-pdf .pdf-actions{justify-content:center}
+.qmap-head{text-align:center}
+.qmap-note{text-align:center}
+.domains .fold-panel > p{text-align:center}
+
+/* English title + Hebrew explanation pairs inside cards */
+.qmap-card-head{justify-content:center; text-align:center}
+.qmap-types li{padding-inline-start:0; text-align:center}
+.qmap-types li::before{display:none}
+.qt-en,.qt-he{text-align:center}
+.domains ol{padding-inline-start:0; list-style:none}
+.domains li{text-align:center}
+.dict-card{text-align:center}
+.dict-top{justify-content:center}
+.dict-en,.dict-he{text-align:center}
+.book-item{justify-content:center; text-align:center}
+.book-sub{text-align:center}
+table.compare tr.compare-meaning td.meaning-cell{text-align:center}
+
+/* link pills under the content: centered, text centered inside */
+.topic-link{justify-content:center; text-align:center}
+.fold-panel > .topic-link,.topic > .topic-link{
+  display:flex; width:fit-content; max-width:100%; margin-inline:auto;
+}
+.topic-links,.prep-sim-links{justify-content:center}
+
+@media (max-width:760px){
+  .qmap-toggle,button.prep-bubble,summary{padding-inline:48px}
+  .prep-clean button.prep-structure-strip{padding-inline:48px}
+  .qmap-toggle .chev,summary::after{inset-inline-end:20px}
+  html.inner-page .uni-toggle,
+  html.inner-page .uni:has(.uni-toggle[aria-expanded="true"]) .uni-toggle{padding-inline:56px}
+  .uni-chev{inset-inline-end:12px}
 }
 </style>
 </head>
