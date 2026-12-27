@@ -793,6 +793,7 @@ a.tool-bubble:hover{background:#d3e0ef; border-color:#a9bfd6; color:#0d2a44}
 a.tool-bubble h3{margin:0; font-size:1.38rem; line-height:1.3}
 /* personal mentoring stands apart from the free tools: soft yellow, golden rim */
 a.tool-bubble.mentor-bubble{
+  grid-column:1 / -1;
   background:#fff3c4; border:2px solid #e0bd55; color:#4d3800;
   box-shadow:0 4px 14px rgba(180,140,20,.18);
 }
@@ -944,6 +945,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
       <a class="tool-bubble" href="#where"><h3>איפה ללמוד כל דבר</h3></a>
       <a class="tool-bubble" href="#dictionary"><h3>מילון SAT לישראלים</h3></a>
       <a class="tool-bubble" href="#faq"><h3>שאלות נפוצות</h3></a>
+      <a class="tool-bubble" href="#exam-day"><h3>יום הבחינה ואחריו</h3></a>
       <a class="tool-bubble mentor-bubble" href="#mentoring"><h3>ליווי אישי</h3></a>
     </nav>
   </div>
@@ -2265,6 +2267,75 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
 </section>
 
 <!-- 8 -->
+<section id="exam-day" class="page page-section" data-page="exam-day">
+  <a class="back-link" href="#home">→ חזרה לכלים</a>
+  <div class="sec-head">
+    <div>
+      <h2>יום הבחינה ואחריו</h2>
+      <p>מה להביא, איך נראה היום עצמו, ומה עושים עם הציון כשהוא מגיע.</p>
+    </div>
+  </div>
+
+  <div class="fold-stack">
+  <div class="fold">
+    <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-exam-bring">
+      <span>מה להביא ביום הבחינה</span>
+      <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
+    <div class="fold-panel" id="fold-exam-bring" hidden>
+      <article class="card">
+        <ul class="ticks">
+          <li><b>דרכון או רישיון</b> — תעודה מזהה עם תמונה, שבה השם כתוב באנגלית ותואם בדיוק לשם בהרשמה.</li>
+          <li><b>מחשב נייד טעון</b> עם Bluebook מותקן ומעודכן מראש.</li>
+          <li><b>מטען</b> למחשב, ליתר ביטחון.</li>
+          <li><b>מחשבון רגיל</b>, אם אתם מעדיפים אותו על המחשבון המובנה ב־Bluebook.</li>
+          <li><b>מים וחטיף</b> להפסקה.</li>
+          <li><b>להגיע מוקדם</b> — הבחינה מתחילה ב־8:00, וכדאי להשאיר זמן לצ׳ק־אין ולהתמקמות בלי לחץ.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+
+  <div class="fold">
+    <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-exam-how">
+      <span>איך נראה יום הבחינה</span>
+      <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
+    <div class="fold-panel" id="fold-exam-how" hidden>
+      <article class="card">
+        <p>מגיעים למרכז הבחינה ועושים צ׳ק־אין עם התעודה המזהה. אחר כך נכנסים ל־Bluebook — בזמן הבחינה התוכנה נועלת את המחשב, ולא ניתן לפתוח אפליקציות אחרות.</p>
+        <p>הבחינה עצמה מורכבת משני חלקים — Reading and Writing ומתמטיקה — עם הפסקה ביניהם. בכל חלק יש שני מודולים, והשעון ב־Bluebook מראה כמה זמן נשאר.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="fold">
+    <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-exam-score">
+      <span>מתי מגיע הציון</span>
+      <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
+    <div class="fold-panel" id="fold-exam-score" hidden>
+      <article class="card">
+        <p>הציון מגיע בדרך כלל כשבועיים אחרי הבחינה. תקבלו הודעה במייל כשהוא מוכן, והוא יופיע גם בחשבון ה־College Board שלכם.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="fold">
+    <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-exam-send">
+      <span>שליחת הציון לאוניברסיטאות</span>
+      <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
+    <div class="fold-panel" id="fold-exam-send" hidden>
+      <article class="card">
+        <p>השליחה הרשמית נעשית דרך College Board, ועולה כ־15 דולר למוסד. אחרי השליחה, שלחו מייל למוסד עם הוכחת השליחה — לפי ההנחיות שלו — כדי שיידעו לחפש את הציון ולשייך אותו לתיק שלכם.</p>
+      </article>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- 9 -->
 <section id="mentoring" class="page page-section" data-page="mentoring">
   <a class="back-link" href="#home">→ חזרה לכלים</a>
   <div class="sec-head">
@@ -2566,6 +2637,7 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
     {id:"where",      title:"איפה ללמוד כל דבר"},
     {id:"dictionary", title:"מילון SAT לישראלים"},
     {id:"faq",        title:"שאלות נפוצות"},
+    {id:"exam-day",   title:"יום הבחינה ואחריו"},
     {id:"mentoring",  title:"ליווי אישי"}
   ];
   /* sub-pages reached from a tools card or a category page.
