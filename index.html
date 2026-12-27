@@ -1028,6 +1028,17 @@ details[open] summary::after{transform:rotate(225deg); margin-top:6px}
 .dict-pdf .pdf-badge{background:#fff; color:var(--deep)}
 .mentor-form input,.mentor-form textarea{font-weight:400}
 #mentoring .grid2{align-items:start}
+#mentoring .scale-title{font-weight:800; font-size:1.2rem; line-height:1.35}
+#mentoring .scale-sub{color:var(--muted); font-size:1rem; margin-top:4px}
+#mentoring .scale{direction:ltr; position:relative; height:10px; border-radius:99px; background:#dbe6f1; margin:52px 8px 8px}
+#mentoring .scale i{position:absolute; top:50%; width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%; background:var(--deep); border:3px solid #fff; box-shadow:0 0 0 1.5px var(--deep)}
+#mentoring .scale b{position:absolute; bottom:18px; right:0; font-size:1.35rem; font-weight:800; line-height:1; color:var(--deep)}
+#mentoring .stat-row{grid-template-columns:repeat(3,1fr)}
+#mentoring .stat{background:none; padding:14px 0 0; border-top:1px solid var(--line); border-radius:0}
+#mentoring .stat b{font-size:1.5rem}
+#mentoring .stat-row{gap:0}
+.mentor-side{display:grid; gap:20px; align-content:start}
+#mentoring .scorecard{border:1px solid #c3d2e3}
 /* next page */
 .next-page{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:48px; padding:20px 0 0; border-top:1px solid var(--line); text-decoration:none; color:var(--deep)}
 .next-page span{color:var(--muted); font-weight:600}
@@ -2589,11 +2600,19 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
   </div>
 
   <div class="grid2">
+    <div class="mentor-side">
     <article class="card mentor-about">
       <p>אנחנו ליהי והראל, שנינו ניגשנו ל-&#8288;SAT בשנה האחרונה. קיבלנו <b>1550</b> ו-&#8288;<b>1510</b>, שנינו ישראלים ולא דוברים אנגלית כשפת אם.</p>
       <p>אנחנו מכירים את הדרך ונשמח לעזור לכוון ולתמוך במהלך ההכנה לשלב המלחיץ הזה.</p>
       <p class="mentor-offer">שיעורים פרטיים, שיחת טלפון לבירור מידע או כל דבר!</p>
     </article>
+    <div class="scorecard">
+<p class="scale-title">אנגלית היא לא שפת האם שלנו, ואלה הציונים שקיבלנו</p>
+<div class="scale" role="img" aria-label="הציונים 1510 ו-1550 על סולם של 400 עד 1600"><b>1510 · 1550</b><i style="left:92.5%"></i><i style="left:95.8%"></i></div>
+<div class="bar-labels"><span>400</span><span>1000</span><span>1600</span></div>
+<div class="stat-row"><div class="stat"><b>2:14</b><span>שעות בחינה</span></div><div class="stat"><b>98</b><span>שאלות</span></div><div class="stat"><b>7</b><span>מועדים בשנה בארץ</span></div></div>
+</div>
+    </div>
 
     <div class="panel">
       <h3>השאירו פרטים</h3>
