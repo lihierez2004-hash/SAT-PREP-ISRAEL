@@ -641,6 +641,10 @@ select,input[type=number]{
 .step-cards .topic{border:1px solid var(--line); border-radius:var(--radius); background:#ffffff; padding:26px; margin-top:0}
 .topic ol{margin:12px 0 0; padding-inline-start:22px; display:grid; gap:10px; color:var(--muted); max-width:52em}
 .topic ol li::marker{color:var(--blue); font-weight:800}
+.topic ul{margin:12px 0 0; padding-inline-start:22px; display:grid; gap:10px; color:var(--muted); max-width:52em}
+.topic ul ul{margin-top:8px}
+.topic ul li::marker{color:var(--blue); font-weight:800}
+.topic p.tool-subhead{margin-top:18px}
 @media (max-width:560px){
   .tool-cards .topic,.step-cards .topic{padding:20px 18px}
   .topic-icon{width:46px; height:46px}
@@ -1624,6 +1628,25 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
 
   <div class="tool-cards">
 <article class="topic">
+  <div class="topic-head"><span class="topic-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3"/><path d="M9.5 10.5h5M9.5 14h5"/><circle cx="16.5" cy="17.5" r="3.6" fill="#fff1cf"/><path d="M16.5 15.7v1.8l1.3.9"/></svg></span><h4>סימולציות רשמיות</h4></div>
+  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-tool-simulations">
+    <span>איך ומתי עושים סימולציה + קישור ל־Bluebook</span>
+    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </button>
+  <div class="fold-panel" id="fold-tool-simulations" hidden>
+  <p>סימולציות רשמיות הן מצרך חשוב ויחסית נדיר, לכן לא למהר לעשות אותן על התחלת הלמידה.</p>
+  <p>ב־Bluebook מציעים 7 סימולציות, הראשונה <bdi lang="en" dir="ltr">Practice Test 4</bdi> כביכול הכי ישנה והאחרונה <bdi lang="en" dir="ltr">Practice Test 11</bdi> כביכול הכי חדשה. ממליצים להתחיל בישנה ולהתקדם לחדשות יותר עם התקרבות למועד הבחינה.</p>
+  <p>עם התחלת הלמידה כדאי לעשות סימולציה ראשונה כדי לקבל פרופורציה של מבנה המבחן ותפיסה ראשונה שלו. אין למבחן הזה שום חיזוי לציון הסופי שלכם!</p>
+  <p>הצלחה במבחן תתבסס על למידה ולא על כמה חוקים אתם זוכרים מהתיכון.</p>
+  <p>לקראת הסוף תוכלו לעשות שוב את הסימולציה הראשונה שעשיתם במידה ותרצו עוד תרגול.</p>
+  <p><b>לשמור סימולציות גם לאחרי המועד</b>, מאחר ולא בוודאות תקבלו את הציון שאתם צריכים על המועד הראשון שלכם, נמליץ לשמור לפחות סימולציה רשמית אחת לא פתורה לתרגול לקראת מועדים מאוחרים יותר.</p>
+  <p><b>כל כמה זמן לעשות סימולציה?</b> זה מאוד תלוי בכמה זמן אתם לומדים לקראת המועד. אין מה לעשות סימולציה אם אתם לא מרגישים שהשתפרתם משמעותית! חבל לבזבז את הזמן הארוך של הסימולציה אם לא עשיתם קפיצה משמעותית. עדיף בזמן הזה ללמוד עוד ולשמור את הסימולציה לכמה שיותר מאוחר.</p>
+  <p>הסימולציות הרשמיות מדמות מצב של מבחן אמיתי בכל הרמות מלבד העובדה ש־Bluebook לא משתלט על המחשב ואתם יכולים לצאת מהסימולציה לאחר שהתחילה, בשונה ממבחן אמת.</p>
+  <a class="topic-link" href="https://bluebook.collegeboard.org" target="_blank" rel="noopener">ל־Bluebook</a>
+  </div>
+</article>
+
+<article class="topic">
   <div class="topic-head"><span class="topic-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6z"/><path d="M6 3v18"/><path d="M10 8h6M10 12h6"/><path d="M17.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/></svg></span><h4 lang="en" dir="ltr">NotebookLM</h4></div>
   <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-tool-notebooklm">
     <span>איך משתמשים בזה ל־SAT + קישור</span>
@@ -1631,7 +1654,23 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
   </button>
   <div class="fold-panel" id="fold-tool-notebooklm" hidden>
   <p>כלי AI חינמי של Google שמעלים אליו מקורות — PDF, קישורים, סרטונים — והוא עונה על שאלות רק מתוך החומר שהעליתם, מסכם, יוצר כרטיסיות ומבחנים, ואפילו פודקאסט אודיו מהחומר.</p>
-  <p><b>איך משתמשים בזה ל־SAT?</b> מעלים הסברים וטעויות מהסימולציות ומבקשים הסבר חוזר במילים אחרות, סיכום של נושא חלש, או שאלות חזרה על מה שכבר למדתם. ככה מחברת הטעויות שלכם הופכת למורה פרטי שמכיר בדיוק איפה אתם נופלים.</p>
+  <p class="tool-subhead"><b>איך משתמשים בזה ל־SAT?</b></p>
+  <p>הייחודיות של הכלי הזה לעומת מודלי שפה היא היכולת להגדיר מה המידע שמודל רץ עליו. אתם יכולים להעלות רק מקורות שאתם סומכים עליהם וכך הוא יביא לכם רק מידע שהוא נכון בגזרת ה־SAT.</p>
+  <p>למשל אם תשאלו מודל שפה רגיל על דקדוק הוא עלול לתת לכם תשובה שהיא לא מדויקת למבחן. ב־NotebookLM תוכלו להעלות את כל חוברות הלימוד + בנק השאלות של קולג׳ בורד וככה לוודא שהמידע היחיד שהוא נותן לכם מתבסס על תוכן מאומת.</p>
+  <p>הכלי יכול לייצר לכם ״דריל״ רצף של שאלות שהוא מג׳נרט / מביא ממקורות שהזנתם לו. בעזרת הפיצ׳ר הזה אתם יכולים לייצר לכם מיני מודולים לקריאה וכתיבה או למתמטיקה. ככה תוכלו לתרגל רצף של שאלות מבלי לפנות לכם זמן ארוך של סימולציה.</p>
+  <p>אתם יכולים לשלוט בזה שהדריל יהיה מבוסס רק שאלות מבנק השאלות וככה להיות בטוחים שהוא לא ממציא שאלות ולייצר סימולציה איכותית.</p>
+  <p class="tool-subhead"><b>איזה תוכן להעלות לכלי?</b></p>
+  <ul>
+    <li>תורידו את בנק השאלות מהאתר של קולג׳ בורד</li>
+    <li>ספרים מומלצים לקריאה והוספה לכלי:
+      <ul>
+        <li><bdi lang="en" dir="ltr">Erica Meltzer READING</bdi></li>
+        <li><bdi lang="en" dir="ltr">Erica Meltzer GRAMMAR</bdi></li>
+        <li><bdi lang="en" dir="ltr">SAT Math - the college panda</bdi></li>
+      </ul>
+    </li>
+  </ul>
+  <p>*אתם צריכים את הגרסה הדיגיטלית כדי שתוכלו להעלות אותה ל־NotebookLM</p>
   <a class="topic-link" href="https://notebooklm.google.com" target="_blank" rel="noopener">ל־NotebookLM</a>
   </div>
 </article>
@@ -1658,25 +1697,6 @@ html.inner-page .uni-chev{background:transparent; color:#ffffff}
   <div class="fold-panel" id="fold-tool-toptier" hidden>
   <p>פלטפורמת תרגול ל־Digital SAT עם בנק שאלות, מבחני תרגול ותוכנית למידה מסודרת. יש מסלול חינמי ומסלולים בתשלום — <b>מתחילים מהחינמי</b>, ורק אם באמת חסר לכם משהו שוקלים לשלם.</p>
   <a class="topic-link" href="https://toptierprep.com" target="_blank" rel="noopener">ל־TopTier Prep</a>
-  </div>
-</article>
-
-<article class="topic">
-  <div class="topic-head"><span class="topic-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3"/><path d="M9.5 10.5h5M9.5 14h5"/><circle cx="16.5" cy="17.5" r="3.6" fill="#fff1cf"/><path d="M16.5 15.7v1.8l1.3.9"/></svg></span><h4>סימולציות רשמיות</h4></div>
-  <button type="button" class="qmap-toggle fold-toggle" aria-expanded="false" aria-controls="fold-tool-simulations">
-    <span>איך ומתי עושים סימולציה + קישור ל־Bluebook</span>
-    <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-  </button>
-  <div class="fold-panel" id="fold-tool-simulations" hidden>
-  <p>סימולציות רשמיות הן מצרך חשוב ויחסית נדיר, לכן לא למהר לעשות אותן על התחלת הלמידה.</p>
-  <p>ב־Bluebook מציעים 7 סימולציות, הראשונה <bdi lang="en" dir="ltr">Practice Test 4</bdi> כביכול הכי ישנה והאחרונה <bdi lang="en" dir="ltr">Practice Test 11</bdi> כביכול הכי חדשה. ממליצים להתחיל בישנה ולהתקדם לחדשות יותר עם התקרבות למועד הבחינה.</p>
-  <p>עם התחלת הלמידה כדאי לעשות סימולציה ראשונה כדי לקבל פרופורציה של מבנה המבחן ותפיסה ראשונה שלו. אין למבחן הזה שום חיזוי לציון הסופי שלכם!</p>
-  <p>הצלחה במבחן תתבסס על למידה ולא על כמה חוקים אתם זוכרים מהתיכון.</p>
-  <p>לקראת הסוף תוכלו לעשות שוב את הסימולציה הראשונה שעשיתם במידה ותרצו עוד תרגול.</p>
-  <p><b>לשמור סימולציות גם לאחרי המועד</b>, מאחר ולא בוודאות תקבלו את הציון שאתם צריכים על המועד הראשון שלכם, נמליץ לשמור לפחות סימולציה רשמית אחת לא פתורה לתרגול לקראת מועדים מאוחרים יותר.</p>
-  <p><b>כל כמה זמן לעשות סימולציה?</b> זה מאוד תלוי בכמה זמן אתם לומדים לקראת המועד. אין מה לעשות סימולציה אם אתם לא מרגישים שהשתפרתם משמעותית! חבל לבזבז את הזמן הארוך של הסימולציה אם לא עשיתם קפיצה משמעותית. עדיף בזמן הזה ללמוד עוד ולשמור את הסימולציה לכמה שיותר מאוחר.</p>
-  <p>הסימולציות הרשמיות מדמות מצב של מבחן אמיתי בכל הרמות מלבד העובדה ש־Bluebook לא משתלט על המחשב ואתם יכולים לצאת מהסימולציה לאחר שהתחילה, בשונה ממבחן אמת.</p>
-  <a class="topic-link" href="https://bluebook.collegeboard.org" target="_blank" rel="noopener">ל־Bluebook</a>
   </div>
 </article>
 
