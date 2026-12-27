@@ -949,18 +949,15 @@ main .page-section{overflow-x:clip}
 .hero h1{font-size:clamp(2.3rem,4.9vw,3.6rem); text-wrap:balance}
 .lede{max-width:31em}
 .hero .btn.ghost{border-color:rgba(255,255,255,.6)}
-.max1600{width:100%; max-width:420px; margin-inline:auto; color:#fff; container-type:inline-size}
-.max1600 .total{direction:ltr; text-align:center; font-size:53.5cqw; font-weight:700; line-height:.86; letter-spacing:-.045em; text-indent:-.045em; white-space:nowrap}
-.max1600 .halves{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:26px}
-.max1600 .halves div{border-top:2px solid #fff; padding-top:12px}
-.max1600 .halves b{display:block; font-size:1.5rem; font-weight:700; line-height:1.2}
-.max1600 .halves span{color:#d7ecfa; font-size:1rem}
-@media (prefers-reduced-motion:no-preference){
-  .max1600 .halves div{border-color:transparent; background:linear-gradient(#fff,#fff) no-repeat right top/100% 2px; background-origin:border-box; animation:draw .7s cubic-bezier(.2,.7,.2,1) backwards}
-  .max1600 .halves div+div{animation-delay:.45s}
-  @keyframes draw{from{background-size:0 2px}}
-}
-@media (max-width:820px){.max1600{max-width:340px; margin-inline:0}}
+.score1600{width:100%; max-width:280px; margin-inline:auto; background:#fff; color:var(--ink); border-radius:14px; text-align:left}
+.sc-in{display:grid; grid-template-columns:auto auto; justify-content:space-between; column-gap:24px; padding:22px 24px 18px}
+.sc-in span{display:block; font-size:.95rem; font-weight:600; line-height:1.3}
+.sc-in b{display:block; font-weight:800; line-height:1; letter-spacing:-.02em; margin:6px 0}
+.sc-in small{display:block; font-size:.9rem; color:var(--muted); line-height:1.3}
+.sc-total{grid-column:1/-1; padding-bottom:16px; margin-bottom:16px; border-bottom:1px solid var(--line)}
+.sc-total b{font-size:3.3rem; color:var(--deep)}
+.sc-part b{font-size:1.5rem}
+@media (max-width:820px){.score1600{margin-inline:0}}
 /* home: the path */
 .path{padding:60px 0 64px; background:#fff}
 .path h2{font-size:clamp(1.8rem,3.6vw,2.4rem)}
@@ -1284,7 +1281,7 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
 <h1>המדריך המלא לניגש הישראלי ל־<span class="accent">SAT</span></h1>
 <p class="lede">שוקלים SAT במקום פסיכומטרי? כאן תמצאו מה ההבדל, איפה זה מתקבל בארץ ואיך מתכוננים. הכול בעברית ובחינם.</p>
 <div class="hero-cta"><a class="btn" href="#fold-quiz">בדקו אם SAT מתאים לכם</a><a class="btn ghost" href="#fold-compare">השוואה לפסיכומטרי</a></div>
-</div><div class="max1600" role="img" aria-label="1600: 800 ב־Reading and Writing ועוד 800 ב־Math"><div aria-hidden="true"><div class="total">1600</div><div class="halves"><div><b>800</b><span>Reading and Writing</span></div><div><b>800</b><span>Math</span></div></div></div></div>
+</div><div class="score1600" dir="ltr" lang="en" role="img" aria-label="Total score 1600: Reading and Writing 800, Math 800"><div class="sc-in" aria-hidden="true"><div class="sc-total"><span>Total score</span><b>1600</b><small>400–1600</small></div><div class="sc-part"><span>Reading and Writing</span><b>800</b></div><div class="sc-part"><span>Math</span><b>800</b></div></div></div>
 </div></div>
 <div class="path"><div class="wrap"><h2>מאיפה מתחילים?</h2><p class="intro">לפי הסדר, או ישר למה שחסר לכם.</p><nav class="stages" aria-label="כל הכלים באתר"><div class="stage"><h3>1. מחליטים</h3><a href="#why"><b>מתי SAT על פסיכומטרי?</b>שאלון התאמה של 10 שאלות וטבלת השוואה מלאה</a><a href="#israel"><b>איפה ואיך מקבלות אוניברסיטאות SAT</b>מה מתקבל בכל אוניברסיטה, ומחשבון המרת ציון</a><a href="#structure"><b>מבנה הבחינה ורקע</b>ארבעה מודולים, ציון, ומה זה ״אדפטיבי״</a></div><div class="stage"><h3>2. לומדים</h3><a href="#steps"><b>צעדים ראשונים להתחלת הלמידה</b>יוזר ב־College Board, היכרות עם Bluebook והרשמה</a><a href="#where"><b>איפה ללמוד כל דבר</b>המקורות שאהבנו למתמטיקה ולאנגלית</a><a href="#dictionary"><b>מילון SAT לישראלים</b>54 מילות מתמטיקה, עם חיפוש ו־PDF להורדה</a></div><div class="stage"><h3>3. ניגשים</h3><a href="#exam-day"><b>יום הבחינה ואחריו</b>מה להביא, מתי מגיע הציון ואיך שולחים אותו</a><a href="#faq"><b>שאלות נפוצות</b>כמה זמן ללמוד, מתי נבחנים וכמה פעמים אפשר</a></div></nav></div></div>
 <div class="about"><div class="wrap"><div><h2>מי אנחנו</h2><p>האתר הזה נבנה עבור החברים של ליהיא והראל, החברים שלהם וכל מי שמתעניין. לגשת ל־SAT זה צעד אמיץ ומשתלם, וקיבצנו כאן את הטיפים וההבהרות שהיינו רוצים לקבל בתחילת הלמידה.</p></div><a class="btn" href="#mentoring">ליווי אישי</a></div></div>
