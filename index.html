@@ -49,7 +49,7 @@
           "name": "כמה זמן מומלץ להתחיל ללמוד מראש?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "זה מאוד תלוי בשגרה שלכם ובכמה זמן ביום אתם באמת משקיעים בלמידה. מומלץ לתת לפחות חודשיים של למידה אינטנסיבית, ולהתחיל ללמוד את החומר כמה שיותר מוקדם. גם נקודת הפתיחה משנה: מי שבונה בסיס באנגלית או במתמטיקה צריך יותר זמן. 4–6 שבועות מתאימים לחידוד אחרון, כשהציון קרוב ליעד (פער של עד כ-50 נקודות); 2–3 חודשים הם המסלול הסטנדרטי לרוב האנשים, עם פער של 50–150 נקודות ו-5–10 שעות למידה בשבוע; ו-4–6 חודשים מתאימים לבניית בסיס, כשהפער גדול מ-150 נקודות או כשהאנגלית או המתמטיקה צריכות חיזוק משמעותי. אפשר להירשם מראש לכמה מועדים, ולבטל את הבאים אחרי שמקבלים ציון טוב, בניכוי עמלת ביטול."
+            "text": "זה מאוד תלוי בשגרה שלכם ובכמה זמן ביום אתם באמת משקיעים בלמידה. מומלץ לתת לפחות חודשיים של למידה אינטנסיבית, ולהתחיל ללמוד את החומר כמה שיותר מוקדם. גם נקודת הפתיחה משנה: מי שבונה בסיס באנגלית או במתמטיקה צריך יותר זמן. 4–6 שבועות מתאימים לחידוד אחרון, למי שכבר מכיר את החומר או ניגש שוב; 2–3 חודשים הם המסלול הסטנדרטי לרוב האנשים; ו-4–6 חודשים מתאימים לבניית בסיס, כשהאנגלית או המתמטיקה צריכות חיזוק משמעותי או כשהשגרה עמוסה. אפשר להירשם מראש לכמה מועדים, ולבטל את הבאים אחרי שמקבלים ציון טוב, בניכוי עמלת ביטול."
           }
         },
         {
@@ -2353,38 +2353,37 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
     <article class="card tier">
       <div class="when">4–6 שבועות</div>
       <h3>חידוד אחרון</h3>
-      <p>מתאים אם כבר עשיתם מבחן אבחון והציון קרוב ליעד (פער של עד כ-&#8288;50 נקודות), או אם אתם ניגשים שוב ורק סוגרים חורים. הדגש: סימולציות מלאות, ניהול זמן וניתוח טעויות.</p>
+      <p>מתאים אם אתם כבר מכירים את החומר, או ניגשים שוב ורק סוגרים חורים. הדגש: סימולציות מלאות, ניהול זמן וניתוח טעויות.</p>
     </article>
     <article class="card tier">
       <div class="when">2–3 חודשים</div>
       <h3>המסלול הסטנדרטי</h3>
-      <p>מתאים לרוב האנשים: פער של 50–150 נקודות מהיעד, עם 5–10 שעות למידה בשבוע. מספיק זמן ללמוד את כל סוגי השאלות, לתרגל לפי תחומים ולעשות כמה סימולציות מלאות.</p>
+      <p>מתאים לרוב האנשים, עם למידה אינטנסיבית וקבועה. מספיק זמן ללמוד את כל סוגי השאלות, לתרגל לפי תחומים ולעשות כמה סימולציות מלאות.</p>
     </article>
     <article class="card tier">
       <div class="when">4–6 חודשים</div>
       <h3>בניית בסיס</h3>
-      <p>מתאים אם הפער גדול מ-&#8288;150 נקודות, אם האנגלית צריכה חיזוק משמעותי, או אם לא נגעתם במתמטיקה מאז התיכון. כאן לומדים גם את החומר עצמו, לא רק את הבחינה.</p>
+      <p>מתאים אם האנגלית צריכה חיזוק משמעותי, אם לא נגעתם במתמטיקה מאז התיכון, או אם השגרה שלכם עמוסה. כאן לומדים גם את החומר עצמו, לא רק את הבחינה.</p>
     </article>
   </div>
 
   <div class="panel" style="margin-top:18px">
     <h3>מתכנן למידה אישי</h3>
-    <p class="sub">הערכה גסה לפי הפער בין הציון הנוכחי ליעד. את הציון הנוכחי מגלים ממבחן אבחון אחד ב-&#8288;Bluebook — לא מניחוש.</p>
+    <p class="sub">בחרו מועד וכמה זמן ביום אתם יכולים להשקיע, וראו כמה למידה תספיקו עד הבחינה.</p>
     <div class="grid2">
       <div>
-        <label class="field"><span>ציון נוכחי (אבחון) <output id="cur-out">1200</output></span>
-          <input type="range" id="cur" aria-label="ציון נוכחי (אבחון)" min="400" max="1600" step="10" value="1200">
-        </label>
-        <label class="field"><span>ציון יעד <output id="goal-out">1400</output></span>
-          <input type="range" id="goal" aria-label="ציון יעד" min="400" max="1600" step="10" value="1400">
-        </label>
-        <label class="field">שעות למידה בשבוע
-          <select id="hours">
-            <option value="4">כ-4 שעות</option>
-            <option value="7" selected>כ-7 שעות</option>
-            <option value="10">כ-10 שעות</option>
-            <option value="15">כ-15 שעות</option>
+        <label class="field">מועד הבחינה
+          <select id="plan-date">
+            <option value="2027-03-07">7 במרץ 2027</option>
+            <option value="2027-05-02" selected>2 במאי 2027</option>
+            <option value="2027-06-06">6 ביוני 2027</option>
           </select>
+        </label>
+        <label class="field"><span>שעות למידה ביום <output id="perday-out">2</output></span>
+          <input type="range" id="perday" aria-label="שעות למידה ביום" min="0.5" max="8" step="0.5" value="2">
+        </label>
+        <label class="field"><span>ימי למידה בשבוע <output id="days-out">5</output></span>
+          <input type="range" id="days" aria-label="ימי למידה בשבוע" min="1" max="7" step="1" value="5">
         </label>
       </div>
       <div class="result show" id="plan-result" role="status" style="margin-top:0; align-self:start"></div>
@@ -2667,35 +2666,33 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
   renderConv();
 
   /* --- study planner --- */
-  var cur = document.getElementById("cur"), goal = document.getElementById("goal"),
-      hours = document.getElementById("hours"), plan = document.getElementById("plan-result");
-  function renderPlan(){
-    var c = +cur.value, g = +goal.value, h = +hours.value;
-    document.getElementById("cur-out").textContent = c;
-    document.getElementById("goal-out").textContent = g;
-    var gap = g - c, html;
-    if(gap <= 0){
-      html = "<b>אתם כבר ביעד.</b> אם הציון הזה ממבחן אבחון בתנאי בחינה, נשאר רק לשמור על הכושר: סימולציה אחת בשבועיים האחרונים, וזהו.";
-    } else {
-      var needHours = Math.max(20, Math.round(gap * 0.5));
-      var weeks = Math.max(3, Math.ceil(needHours / h));
-      var months = (weeks / 4.33);
-      var when = new Date(Date.now() + weeks * 7 * 24 * 3600 * 1000);
-      var whenStr = when.toLocaleDateString("he-IL", {day:"numeric", month:"long", year:"numeric"});
-      var pace = weeks <= 6 ? "זה קצב של חידוד אחרון — מתאים אם הבסיס כבר קיים."
-               : weeks <= 14 ? "זה המסלול הסטנדרטי של רוב הלומדים."
-               : "זה מסלול של בניית בסיס — שווה לשקול יותר שעות בשבוע, או יעד ביניים.";
-      html = "<b>פער של " + gap + " נקודות</b> ≈ כ-" + needHours + " שעות למידה ממוקדת.<br>" +
-             "בקצב של " + h + " שעות בשבוע: <b>כ-" + weeks + " שבועות</b>" +
-             (months >= 1.5 ? " (כ-" + months.toFixed(1).replace(".0","") + " חודשים)" : "") +
-             ", כלומר להיות מוכנים בסביבות <b>" + whenStr + "</b>.<br>" + pace +
-             "<br><span style=\"color:var(--muted)\">הערכה גסה — הקצב האמיתי מתבהר אחרי שבועיים-שלושה של למידה וסימולציה שנייה.</span>";
-    }
-    plan.innerHTML = html;
+  var planDate = document.getElementById("plan-date"), perDay = document.getElementById("perday"),
+      days = document.getElementById("days"), plan = document.getElementById("plan-result");
+  function daysUntil(iso){
+    var p = iso.split("-"), n = new Date();
+    return Math.round((Date.UTC(+p[0], p[1] - 1, +p[2]) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000);
   }
-  cur.addEventListener("input", renderPlan);
-  goal.addEventListener("input", renderPlan);
-  hours.addEventListener("change", renderPlan);
+  /* test dates that have passed drop out of the list by themselves */
+  Array.prototype.slice.call(planDate.options).forEach(function(o){
+    if(daysUntil(o.value) < 1) planDate.removeChild(o);
+  });
+  function renderPlan(){
+    var h = +perDay.value, d = +days.value;
+    document.getElementById("perday-out").textContent = h;
+    document.getElementById("days-out").textContent = d;
+    if(!planDate.options.length){
+      plan.innerHTML = "<b>המועדים הבאים יתעדכנו כאן בקרוב.</b> בינתיים אפשר להתחיל ללמוד. כמה שיותר מוקדם, יותר טוב.";
+      return;
+    }
+    var left = daysUntil(planDate.value), weeks = Math.floor(left / 7), total = Math.round(left / 7 * d * h);
+    var tip = left >= 56 ? "יש לכם לפחות חודשיים. התחילו כבר עכשיו, ותנו לזה מקום קבוע בשגרה."
+            : "נשארו פחות מחודשיים, אז כדאי להגביר את הקצב. אפשר להירשם גם למועד הבא, כדי שתהיה לכם עוד הזדמנות.";
+    plan.innerHTML = "<b>" + (weeks > 1 ? "עוד " + weeks + " שבועות" : weeks === 1 ? "עוד שבוע" : "עוד פחות משבוע") + " עד הבחינה.</b><br>" +
+      "בקצב הזה תספיקו <b>כ-\u2060" + total + " שעות למידה</b>.<br>" + tip;
+  }
+  planDate.addEventListener("change", renderPlan);
+  perDay.addEventListener("input", renderPlan);
+  days.addEventListener("input", renderPlan);
   renderPlan();
 
   /* --- SAT dictionary (math words): search, hide translations --- */
