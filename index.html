@@ -311,15 +311,7 @@ select,input[type=number]{
 .conv-out .stat{background:var(--band); border-radius:4px; padding:14px 8px}
 .conv-out .stat b{font-size:2rem; color:var(--royal)}
 
-/* universities: yes / no cards */
-.uni-legend{display:flex; flex-wrap:wrap; gap:10px 26px; margin:-10px 0 26px; font-weight:800; font-size:1.05rem}
-.uni-legend span{display:inline-flex; align-items:center; gap:9px}
-.uni-legend i{
-  width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
-  color:#ffffff; font-style:normal; font-size:.95rem; line-height:1;
-}
-.uni-legend i.yes{background:var(--mint)}
-.uni-legend i.no{background:#b3261e}
+/* universities */
 .uni-grid{display:grid; gap:14px}
 .uni{
   background:#ffffff; border:1px solid var(--line); border-top:4px solid var(--ink);
@@ -354,30 +346,15 @@ select,input[type=number]{
   position:absolute; width:1px; height:1px; margin:-1px; padding:0;
   overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
 }
-.yesno{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:4px}
-.yn{border-radius:var(--radius); padding:18px 20px}
-.yn.yes{background:#e7f4f0}
-.yn.no{background:#fdecea}
-.yn h4{display:flex; align-items:center; gap:10px; margin:0; font-size:1.2rem}
-.yn.yes h4{color:#005f55}
-.yn.no h4{color:#9c1c15}
-.yn .mark{
-  flex:0 0 auto; width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
-  color:#ffffff; font-size:1rem; font-weight:800; line-height:1;
-}
-.yn.yes .mark{background:var(--mint)}
-.yn.no .mark{background:#b3261e}
-.yn ul{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:10px}
-.yn li{position:relative; padding-inline-start:28px; font-size:.99rem; line-height:1.55}
-.yn li::before{position:absolute; inset-inline-start:2px; top:0; font-weight:800}
-.yn.yes li::before{content:"✓"; color:var(--mint)}
-.yn.no li::before{content:"✕"; color:#b3261e}
-/* the Amirnet line in each university: the line itself highlighted yellow */
-.yn li.amirnet{
-  background:#fff1a8; color:#3d2c00; border-radius:6px;
-  padding-block:7px; padding-inline-start:34px; padding-inline-end:12px;
-}
-.yn li.amirnet::before{top:7px; inset-inline-start:10px}
+.uni-points{margin:4px 0 0; padding:0 22px 0 0; list-style:disc; max-width:62em}
+.uni-points li{margin:0 0 12px; padding-right:4px; line-height:1.65}
+.uni-points li::marker{color:var(--deep)}
+.uni-points li.abroad,.uni-key span{background:#dff2f8; border-radius:6px}
+.uni-points li.abroad{padding:8px 10px; margin-inline-start:-6px}
+.uni-points li.star{padding:8px 10px; margin-inline-start:-6px; background:#fff3c2; border-radius:6px}
+.uni-key{margin:0 0 18px; line-height:1.7}
+#fold-conversion .note + .note{margin-top:12px}
+.uni-key span{display:inline-block; padding:2px 10px; margin-inline-end:6px; font-weight:700}
 .uni-source{margin-top:18px; padding-top:16px; border-top:1px solid var(--line)}
 .uni-source a{display:inline-flex; align-items:center; min-height:44px; text-decoration:none}
 .uni-source a:hover{text-decoration:underline; text-underline-offset:4px}
@@ -386,7 +363,6 @@ select,input[type=number]{
   .uni-toggle{min-height:68px; padding:17px 18px; gap:12px}
   .uni-name{font-size:1.45rem}
   .uni .fold-panel{padding:0 18px 20px}
-  .yesno{grid-template-columns:1fr}
 }
 
 /* exam structure */
@@ -685,7 +661,6 @@ button.prep-bubble{
 .fold-panel > .note{margin-top:0}
 .card .fold-toggle{margin-top:14px}
 @media (max-width:760px){.qmap-toggle{min-height:64px; padding:14px 24px; font-size:1.24rem}}
-.fold-panel .uni-legend{margin-top:0}
 .conv-intro{color:var(--muted); font-size:1.05rem; max-width:52em}
 
 /* topic sections with drawn icons (prep pages, tools page, first steps) */
@@ -1101,8 +1076,6 @@ table.compare a.compare-conv-link{background:#fff; border:1px solid var(--deep);
 #fold-fit .card+.card h3{color:#44566a}
 
 /* universities: one ruled list, no box inside a box */
-.uni-legend{margin:0 0 18px; font-size:1rem}
-.uni-legend i{width:24px; height:24px; font-size:.85rem}
 .uni-grid{gap:0; margin:0 -28px}
 .uni{border:0; border-top:1px solid var(--line); border-radius:0}
 .uni:last-child{border-bottom:1px solid var(--line)}
@@ -1112,13 +1085,6 @@ table.compare a.compare-conv-link{background:#fff; border:1px solid var(--deep);
 .uni-chev,.uni-toggle[aria-expanded="true"] .uni-chev{background:none; color:var(--deep)}
 .uni-toggle[aria-expanded="true"] .uni-name{color:var(--deep)}
 .uni .fold-panel{padding:4px 28px 26px}
-.yesno{gap:36px}
-.yn,.yn.yes,.yn.no{background:none; border-radius:0; padding:16px 0 0; border-top:3px solid var(--mint)}
-.yn.no{border-top-color:#b3261e}
-.yn .mark{width:26px; height:26px; font-size:.9rem}
-.yn li{font-size:1.04rem; line-height:1.6}
-.yn li.amirnet{background:#fff3c2; padding-block:9px}
-.yn li.amirnet::before{top:9px}
 .uni-source{margin-top:20px; padding-top:8px}
 .fold-panel .uni-grid + .note{margin-top:28px}
 
@@ -1242,7 +1208,7 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
   .quiz-progress{margin:-22px -18px 0; padding:14px 18px}
   .opts{grid-template-columns:1fr; gap:8px}
   .uni-grid{margin-inline:-18px} .uni-toggle{padding:14px 18px} .uni .fold-panel{padding:4px 18px 22px}
-  .uni-name{font-size:1.25rem} .yesno{gap:26px}
+  .uni-name{font-size:1.25rem}
   .conv-out{padding:4px 18px} .panel{padding:22px 18px}
   .tool-cards .topic-head,.step-cards .topic-head{padding:16px 18px 6px}
   .tool-cards .topic .fold-toggle,.step-cards .topic .fold-toggle{padding:8px 18px 12px; min-height:52px}
@@ -1482,7 +1448,7 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
     <div class="card">
       <h3>פסיכומטרי כנראה יתאים לכם אם…</h3>
       <ul class="ticks cross">
-        <li>אתם מכוונים לרפואה או לרפואת שיניים בתל אביב או באוניברסיטה העברית — שם SAT לא מתקבל.</li>
+        <li>אתם מכוונים לרפואה או לרפואת שיניים בתל אביב, בעברית או בבר-&#8288;אילן — שם SAT לא מתקבל.</li>
         <li>העברית שלכם חזקה מהאנגלית, במיוחד בקריאה מהירה.</li>
         <li>אתם רוצים את המסלול המוכר, עם קורסים וספרים בעברית בכל פינה.</li>
       </ul>
@@ -1512,10 +1478,7 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
   </button>
   <div class="fold-panel" id="fold-tracks" hidden>
 
-  <div class="uni-legend">
-    <span><i class="yes" aria-hidden="true">✓</i> מה כן</span>
-    <span><i class="no" aria-hidden="true">✕</i> מה לא</span>
-  </div>
+  <p class="uni-key"><span>תעודה מחו״ל</span> אם סיימתם תיכון בחו״ל, חפשו בכל אוניברסיטה את השורה המודגשת בתכלת.</p>
 
   <div class="uni-grid">
     <article class="uni">
@@ -1530,23 +1493,13 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
         </button>
       </h3>
       <div class="fold-panel" id="fold-uni-technion" hidden>
-      <div class="yesno">
-        <div class="yn yes">
-          <h4><span class="mark" aria-hidden="true">✓</span> מה כן</h4>
-          <ul>
-            <li><b>SAT מתקבל</b> ומומר לציון פסיכומטרי בנוסחה מפורסמת.</li>
-            <li>המשקל: <b>מתמטיקה 67%</b>, קריאה וכתיבה 33%.</li>
-            <li>יש כמה ציוני SAT תקפים, או גם פסיכומטרי? <b>נספר הגבוה</b> מביניהם.</li>
-            <li class="amirnet"><b>תחליף לאמירנט:</b> ציון הקריאה והכתיבה קובע את רמת האנגלית, פטור מ-&#8288;670 ומעלה.</li>
-          </ul>
-        </div>
-        <div class="yn no">
-          <h4><span class="mark" aria-hidden="true">✕</span> מה לא</h4>
-          <ul>
-            <li><b>לא 50/50:</b> האנגלית שווה רק שליש מההמרה — ציון מתמטיקה גבוה חשוב מציון הקריאה וכתיבה.</li>
-          </ul>
-        </div>
-      </div>
+      <ul class="uni-points">
+        <li><b>קבלה:</b> SAT מתקבל במקום פסיכומטרי.</li>
+        <li><b>המרה:</b> לפי נוסחה מפורסמת, מתמטיקה 67% וקריאה וכתיבה 33%. לכן כדאי להשקיע במיוחד במתמטיקה.</li>
+        <li><b>איזה ציון נספר:</b> הגבוה מבין כל ציוני ה-&#8288;SAT והפסיכומטרי שלכם. כל מועד נבדק בנפרד, בלי לשלב בין מועדים.</li>
+        <li><b>אנגלית:</b> צריך לפחות 520 בקריאה וכתיבה כדי להתקבל, ו-&#8288;600 למסלולי הרפואה. מ-&#8288;670 ומעלה יש פטור מאנגלית.</li>
+        <li class="abroad"><b>תעודה מחו״ל:</b> לכל סוג תעודה (כמו IB או AP) יש תנאים משלו. לבירור כותבים אל <a href="mailto:admissions@technion.ac.il">admissions@technion.ac.il</a>.</li>
+      </ul>
       <p class="uni-source"><a href="https://admissions.technion.ac.il/technion_psychometri" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר הטכניון (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
@@ -1556,32 +1509,21 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
         <button type="button" class="uni-toggle" aria-expanded="false" aria-controls="fold-uni-huji">
           <span class="uni-title">
             <span class="uni-name">האוניברסיטה העברית</span>
-            <span class="tag">שלוש נוסחאות · חוץ מרפואה</span>
+            <span class="tag">שלוש נוסחאות* · חוץ מרפואה</span>
             <span class="visually-hidden">— פרטי קבלה והמרה והמקור הרשמי</span>
           </span>
           <span class="uni-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span>
         </button>
       </h3>
       <div class="fold-panel" id="fold-uni-huji" hidden>
-      <div class="yesno">
-        <div class="yn yes">
-          <h4><span class="mark" aria-hidden="true">✓</span> מה כן</h4>
-          <ul>
-            <li><b>SAT מתקבל</b> ומומר באחת משלוש נוסחאות, לפי סוג החוג.</li>
-            <li><b>רב-&#8288;תחומי:</b> 50% מתמטיקה, 50% קריאה וכתיבה.</li>
-            <li><b>דגש כמותי:</b> מתמטיקה 67%. <b>דגש מילולי:</b> קריאה וכתיבה 67%.</li>
-            <li class="amirnet"><b>תחליף לאמירנט:</b> פטור מאנגלית מ-&#8288;670 ומעלה בקריאה וכתיבה.</li>
-          </ul>
-        </div>
-        <div class="yn no">
-          <h4><span class="mark" aria-hidden="true">✕</span> מה לא</h4>
-          <ul>
-            <li><b>לא לרפואה.</b></li>
-            <li><b>לא לרפואת שיניים.</b></li>
-            <li><b>לא לתוכניות מיוחדות</b> מסוימות.</li>
-          </ul>
-        </div>
-      </div>
+      <ul class="uni-points">
+        <li><b>קבלה:</b> SAT מתקבל לכל החוגים, חוץ מרפואה ומרפואת שיניים.</li>
+        <li><b>המרה:</b> אחת משלוש נוסחאות, לפי סוג החוג. רב-&#8288;תחומי: 50% לכל חלק. דגש כמותי: 67% מתמטיקה. דגש מילולי: 67% קריאה וכתיבה.</li>
+        <li class="star"><b>* בגרות ישראלית:</b> אם תעודת הבגרות שלכם ישראלית ולא מחו״ל, ייתכן שהאוניברסיטה העברית תוריד מעט מהציון המומר. ההורדה לא מפורסמת באתר שלהם, ולכן כדאי להתקשר אליהם ישירות ולהתייעץ לפני שמסתמכים על ההמרה.</li>
+        <li><b>איזה ציון נספר:</b> הגבוה ממועד אחד, בלי לשלב בין מועדים.</li>
+        <li><b>אנגלית:</b> ציון של 670 ומעלה בקריאה וכתיבה נותן פטור מאנגלית, במקום אמירנ״ט.</li>
+        <li class="abroad"><b>תעודה מחו״ל:</b> התנאים תלויים במדינה שבה סיימתם תיכון. בדקו את המדינה שלכם באתר האוניברסיטה.</li>
+      </ul>
       <p class="uni-source"><a href="https://info.huji.ac.il/reception-components/Psychometric" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר האוניברסיטה העברית (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
@@ -1598,24 +1540,12 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
         </button>
       </h3>
       <div class="fold-panel" id="fold-uni-tau" hidden>
-      <div class="yesno">
-        <div class="yn yes">
-          <h4><span class="mark" aria-hidden="true">✓</span> מה כן</h4>
-          <ul>
-            <li><b>SAT מתקבל לרוב המסלולים</b>.</li>
-            <li class="amirnet"><b>תחליף לאמירנט:</b> רמת האנגלית נקבעת לפי הקריאה והכתיבה (מ-&#8288;350 ומעלה), פטור מ-&#8288;670 ומעלה.</li>
-          </ul>
-        </div>
-        <div class="yn no">
-          <h4><span class="mark" aria-hidden="true">✕</span> מה לא</h4>
-          <ul>
-            <li><b>לא לרפואה.</b></li>
-            <li><b>לא לרפואת שיניים.</b></li>
-            <li><b>אין נוסחת המרה מפורסמת</b> — ההמרה אמורה להיות חלוקת הציון לשתיים עם ״קנס״ של בערך 5 נקודות. אבל הנוסחה לא פורסמה ויש לפנות אליהם ישירות עם הציון שלכם.</li>
-            <li>האוניברסיטה עצמה <b>ממליצה על הפסיכומטרי</b>.</li>
-          </ul>
-        </div>
-      </div>
+      <ul class="uni-points">
+        <li><b>קבלה:</b> SAT מתקבל בכל יחידות הלימוד, חוץ מרפואה ומרפואת שיניים. האוניברסיטה ממליצה להיבחן דווקא בפסיכומטרי, בגלל מגבלות בהמרת הציון.</li>
+        <li><b>המרה:</b> אין נוסחה מפורסמת. להערכתנו מחלקים את הציון לשתיים ומורידים בערך 5 נקודות. להמרה המדויקת מתקשרים ליחידה לשקילות תעודות: <a href="tel:036408317" dir="ltr">03-6408317</a>.</li>
+        <li><b>אנגלית:</b> ציון הקריאה והכתיבה (מ-&#8288;350 ומעלה) קובע את רמת האנגלית במקום אמירנ״ט, עם פטור מ-&#8288;670 ומעלה.</li>
+        <li class="abroad"><b>תעודה מארה״ב או מקנדה:</b> אפשר להתקבל עם ממוצע 3.0 לפחות ו-&#8288;SAT של 1340 ומעלה. לישראלים ששהו בחו״ל עד שלוש שנים מספיק 1250. המסלול הזה לא מתאים לרפואה, להנדסה, למשפטים, לאדריכלות, למדעי המוח ולתוכניות למצטיינים.</li>
+      </ul>
       <p class="uni-source"><a href="https://go.tau.ac.il/he/ba/sat" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת תל אביב (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
@@ -1625,30 +1555,19 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
         <button type="button" class="uni-toggle" aria-expanded="false" aria-controls="fold-uni-bgu">
           <span class="uni-title">
             <span class="uni-name">אוניברסיטת בן-&#8288;גוריון</span>
-            <span class="tag">גם לרפואה — מ-&#8288;1360</span>
+            <span class="tag">רפואה: לברר מולם</span>
             <span class="visually-hidden">— פרטי קבלה והמרה והמקור הרשמי</span>
           </span>
           <span class="uni-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span>
         </button>
       </h3>
       <div class="fold-panel" id="fold-uni-bgu" hidden>
-      <div class="yesno">
-        <div class="yn yes">
-          <h4><span class="mark" aria-hidden="true">✓</span> מה כן</h4>
-          <ul>
-            <li><b>SAT מתקבל</b> ומומר לפי שני החלקים.</li>
-            <li><b>נספר הגבוה</b> מבין הציונים שלכם.</li>
-            <li><b>לרפואה:</b> SAT מתקבל רק מציון <b>1360 ומעלה</b> (מקביל לפסיכומטרי 660).</li>
-          </ul>
-        </div>
-        <div class="yn no">
-          <h4><span class="mark" aria-hidden="true">✕</span> מה לא</h4>
-          <ul>
-            <li>אין חריגים לסף הרפואה — מתחת ל-&#8288;1360 לא ניגשים למיון לרפואה עם SAT.</li>
-            <li class="amirnet"><b>לא תחליף לאמירנט</b> ממועדי SAT מ-&#8288;1.1.2027 ואילך — צריך גם מבחן סיווג אנגלית של מאל״ו; רק SAT שנעשה לפני כן קובע את רמת האנגלית.</li>
-          </ul>
-        </div>
-      </div>
+      <ul class="uni-points">
+        <li><b>קבלה:</b> SAT מתקבל במקום פסיכומטרי, ומומר לפי שני החלקים. אם יש לכם את שניהם, נספר הגבוה.</li>
+        <li><b>רפואה:</b> הסף של 1360 (או 660 בפסיכומטרי) מפורסם רק למי שכבר לומד רפואה ורוצה להצטרף לשנים מתקדמות. לשנה א׳ מופיע באתר רק פסיכומטרי, אז בררו מול האוניברסיטה לפני שאתם מסתמכים על SAT.</li>
+        <li><b>אנגלית:</b> ציון הקריאה והכתיבה קובע את רמת האנגלית, עם פטור מ-&#8288;670 ומעלה. ייתכן שממועדי 2027 יידרש גם מבחן אמירנ״ט, ולכן כדאי לוודא מולם.</li>
+        <li class="abroad"><b>תעודה מחו״ל:</b> צריך להגיש תעודה מקורית או העתק מאושר, ותרגום נוטריוני אם היא לא באנגלית.</li>
+      </ul>
       <p class="uni-source"><a href="https://www.bgu.ac.il/en/study/content-pages/application-process" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת בן-גוריון (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
@@ -1665,21 +1584,12 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
         </button>
       </h3>
       <div class="fold-panel" id="fold-uni-biu" hidden>
-      <div class="yesno">
-        <div class="yn yes">
-          <h4><span class="mark" aria-hidden="true">✓</span> מה כן</h4>
-          <ul>
-            <li>מפרסמת <b>טבלת המרה</b> מ-&#8288;SAT לציון פסיכומטרי.</li>
-          </ul>
-        </div>
-        <div class="yn no">
-          <h4><span class="mark" aria-hidden="true">✕</span> מה לא</h4>
-          <ul>
-            <li>הטבלה מיועדת <b>בעיקר לבעלי תעודות מחו״ל</b> — אם יש לכם בגרות ישראלית, בדקו קודם שהחוג שלכם מקבל SAT.</li>
-            <li class="amirnet"><b>לא תחליף לאמירנט</b> — אין בבר-&#8288;אילן מסלול לרמת אנגלית דרך SAT.</li>
-          </ul>
-        </div>
-      </div>
+      <ul class="uni-points">
+        <li><b>קבלה:</b> אם יש לכם בגרות ישראלית, בדקו קודם שהחוג שלכם מקבל SAT. לרפואה SAT לא מתקבל.</li>
+        <li><b>המרה:</b> לפי טבלת המרה מפורסמת לציון פסיכומטרי.</li>
+        <li><b>אנגלית:</b> אי אפשר לקבוע את רמת האנגלית דרך SAT, והוא לא מחליף אמירנ״ט.</li>
+        <li class="abroad"><b>תעודה מחו״ל:</b> טבלת ההמרה מיועדת בעיקר לכם. התנאים משתנים לפי החוג ולפי המדינה שבה סיימתם תיכון.</li>
+      </ul>
       <p class="uni-source"><a href="https://www.biu.ac.il/page/9139" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת בר-אילן (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
@@ -1696,23 +1606,12 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
         </button>
       </h3>
       <div class="fold-panel" id="fold-uni-runi" hidden>
-      <div class="yesno">
-        <div class="yn yes">
-          <h4><span class="mark" aria-hidden="true">✓</span> מה כן</h4>
-          <ul>
-            <li>בבית הספר הבינלאומי, שבו לומדים באנגלית, <b>SAT אופציונלי</b>.</li>
-            <li>למדעי המחשב אפשר להגיש <b>SAT או ACT</b>.</li>
-          </ul>
-        </div>
-        <div class="yn no">
-          <h4><span class="mark" aria-hidden="true">✕</span> מה לא</h4>
-          <ul>
-            <li>במדעי המחשב SAT <b>לא אופציונלי</b> — הוא חובה (או ACT), ואי אפשר להתקבל בלי אחד מהם.</li>
-            <li>מדובר בבית הספר הבינלאומי — <b>לא בהכרח</b> בכל מסלולי רייכמן.</li>
-            <li class="amirnet"><b>לא פורסם כתחליף לאמירנט</b> — בבית הספר הבינלאומי הלימודים באנגלית.</li>
-          </ul>
-        </div>
-      </div>
+      <ul class="uni-points">
+        <li><b>קבלה:</b> ההנחיות כאן הן לבית הספר הבינלאומי, שבו לומדים באנגלית. ברוב המסלולים שלו SAT הוא אופציונלי. במסלולים אחרים ברייכמן בדקו מול האוניברסיטה.</li>
+        <li><b>מדעי המחשב:</b> לפי תקנון 2026–27 חובה להגיש SAT או ACT.</li>
+        <li><b>בגרות ישראלית:</b> צריך זכאות לבגרות. אפשר להגיש גם פסיכומטרי, אבל לא חייבים.</li>
+        <li class="abroad"><b>תעודה מחו״ל:</b> אם סיימתם תיכון בארה״ב וציוני המתמטיקה שלכם מתחת לסף, חובה להגיש SAT או ACT. ממדינות אחרות זה מומלץ מאוד.</li>
+      </ul>
       <p class="uni-source"><a href="https://www.runi.ac.il/media/3y4ldt2m/ba-application-and-admissions-regulations-2026-27-3.pdf" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת רייכמן (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
@@ -1729,25 +1628,14 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
         </button>
       </h3>
       <div class="fold-panel" id="fold-uni-haifa" hidden>
-      <div class="yesno">
-        <div class="yn yes">
-          <h4><span class="mark" aria-hidden="true">✓</span> מה כן</h4>
-          <ul>
-            <li><b>SAT מתקבל</b> ומומר בנוסחה מפורסמת.</li>
-            <li><b>רב-&#8288;תחומי:</b> 50/50. <b>דגש כמותי:</b> מתמטיקה 67%.</li>
-            <li>יש גם פסיכומטרי? <b>נספר הגבוה</b> מבין השניים.</li>
-            <li class="amirnet"><b>תחליף לאמירנט:</b> רמת האנגלית נקבעת לפי חלק הקריאה והכתיבה, פטור מ-&#8288;670 ומעלה.</li>
-          </ul>
-        </div>
-        <div class="yn no">
-          <h4><span class="mark" aria-hidden="true">✕</span> מה לא</h4>
-          <ul>
-            <li><b>לא תמיד 50/50:</b> במסלולים בדגש כמותי המתמטיקה שווה 67%.</li>
-            <li>ציון נמוך יותר <b>לא פוגע</b> בכם — נספר רק הגבוה.</li>
-          </ul>
-        </div>
-      </div>
-      <p class="uni-source"><a href="https://admissions.haifa.ac.il/faq/" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת חיפה (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
+      <ul class="uni-points">
+        <li><b>קבלה:</b> SAT מתקבל במקום פסיכומטרי. לרפואה כדאי לברר מול בית הספר לרפואה.</li>
+        <li><b>המרה:</b> לפי נוסחה מפורסמת. רב-&#8288;תחומי: 50% לכל חלק. דגש כמותי: 67% מתמטיקה.</li>
+        <li><b>איזה ציון נספר:</b> הגבוה ממועד אחד. אם יש לכם גם פסיכומטרי, נספר הגבוה מביניהם.</li>
+        <li><b>אנגלית:</b> ציון הקריאה והכתיבה קובע את רמת האנגלית במקום אמירנ״ט, עם פטור מ-&#8288;670 ומעלה.</li>
+        <li class="abroad"><b>תעודה מחו״ל:</b> התעודה מוכרת, אבל הציונים שבה לא נכנסים לחישוב. ההחלטה מתקבלת לפי הציון הפסיכומטרי בלבד.</li>
+      </ul>
+      <p class="uni-source"><a href="https://admissions.haifa.ac.il/sat-act/" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת חיפה (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
       </div>
     </article>
 
@@ -1764,7 +1652,9 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
   </button>
   <div class="fold-panel" id="fold-conversion" hidden>
     <p class="conv-intro">אין טבלת המרה ארצית אחת — כל מוסד ממיר בדרך שלו, ולכן אותו ציון SAT יכול להיות שווה קצת אחרת בכל מקום.</p>
-    <div class="note"><b>אוניברסיטת תל אביב:</b> אין נוסחת המרה מפורסמת. ההמרה אמורה להיות חלוקת הציון לשתיים עם ״קנס״ של בערך 5 נקודות, אבל זו נוסחה משוערת שלא פורסמה רשמית — יש לפנות לאוניברסיטה ישירות עם הציון שלכם.</div>
+    <div class="note"><b>* האוניברסיטה העברית:</b> אם תעודת הבגרות שלכם ישראלית ולא מחו״ל, ייתכן שהאוניברסיטה העברית תוריד מעט מהציון המומר. ההורדה לא מפורסמת באתר שלהם, ולכן כדאי להתקשר אליהם ישירות ולהתייעץ לפני שמסתמכים על ההמרה.</div>
+    <div class="note"><b>אוניברסיטת תל אביב:</b> אין נוסחת המרה מפורסמת. להערכתנו מחלקים את הציון לשתיים ומורידים בערך 5 נקודות. להמרה המדויקת מתקשרים ליחידה לשקילות תעודות: <a href="tel:036408317" dir="ltr">03-6408317</a>.</div>
+    <div class="note"><b>תעודה מחו״ל:</b> הנוסחאות ממירות רק את ציון ה-&#8288;SAT. לתעודת הסיום עצמה יש תנאים נפרדים בכל אוניברסיטה, והם מופיעים למעלה ב״מסלולים שבהם המבחן מתקבל״.</div>
     <div class="panel" style="margin-top:18px">
       <h3>מחשבון המרה: כמה הציון שלכם שווה בארץ?</h3>
       <p class="sub">הזיזו את המחוונים לפי הציון שלכם בכל חלק וראו את ההמרה לפי הנוסחאות המפורסמות. שימו לב כמה המשקל של המתמטיקה משנה את התוצאה.</p>
@@ -1779,9 +1669,9 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
         <p style="color:var(--muted)">ציון SAT כולל: <b id="total-out" style="color:var(--ink)">1370</b></p>
       </div>
       <div class="conv-out" style="grid-template-columns:1fr">
-        <div class="stat"><b id="conv-tech">700</b><span>הטכניון (67% מתמטיקה) · <a class="conv-source" href="https://admissions.technion.ac.il/technion_psychometri" target="_blank" rel="noopener" aria-label="המקור הרשמי להמרת הטכניון באתר הטכניון (נפתח בטאב חדש)">המקור הרשמי ↗</a></span></div>
-        <div class="stat"><b id="conv-general">685</b><span>רב-&#8288;תחומי 50/50 (העברית, חיפה)</span></div>
-        <div class="stat"><b id="conv-verbal">670</b><span>דגש מילולי (67% אנגלית)</span></div>
+        <div class="stat"><b id="conv-tech">700</b><span>הטכניון, ודגש כמותי בעברית* ובחיפה (67% מתמטיקה) · <a class="conv-source" href="https://admissions.technion.ac.il/technion_psychometri" target="_blank" rel="noopener" aria-label="המקור הרשמי להמרת הטכניון באתר הטכניון (נפתח בטאב חדש)">המקור הרשמי ↗</a></span></div>
+        <div class="stat"><b id="conv-general">685</b><span>רב-&#8288;תחומי 50/50 (העברית*, חיפה)</span></div>
+        <div class="stat"><b id="conv-verbal">670</b><span>דגש מילולי, 67% אנגלית (העברית*)</span></div>
       </div>
     </div>
     </div>
@@ -2735,7 +2625,7 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
         bd("eng", "רקע באנגלית", "ספרים וסרטונים באנגלית, קריאת טקסטים, שפת הקריאה החזקה ואוצר המילים — כ-52% מההכרעה, כי הבחינה כולה באנגלית.") +
         bd("other", "שאר השיקולים", "היעד, חיבור בעברית ופורמט הבחינה — משפיעים בשוליים, כ-11% מההכרעה.") +
       '</div>' +
-      (med ? '<div class="score-warn">שימו לב: לרפואה ולרפואת שיניים בתל אביב ובעברית SAT לא מתקבל — שם חובה פסיכומטרי, בלי קשר לציון כאן. אם אתם שוקלים גם לימודי רפואה בחו״ל, SAT חוזר לתמונה.</div>' : '') +
+      (med ? '<div class="score-warn">שימו לב: לרפואה בתל אביב, בעברית ובבר-אילן SAT לא מתקבל — שם חובה פסיכומטרי, בלי קשר לציון כאן. אם אתם שוקלים גם לימודי רפואה בחו״ל, SAT חוזר לתמונה.</div>' : '') +
       '<p class="score-next">' + next + '</p>';
     result.classList.add("show");
     if(window.siteTrack) window.siteTrack("quiz-finished", {result: verdict});
