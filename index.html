@@ -1224,9 +1224,9 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
 .formula-sheet img{border-radius:var(--radius)}
 
 /* where to study: three real destinations */
-#where .tools-jump,#where .prep-jump a{justify-content:space-between; text-align:right; padding:20px 28px; font-size:1.35rem}
-#where .tools-jump::after,#where .prep-jump a::after{content:"←"; font-size:1.6rem; line-height:1}
-#where .prep-jump a{min-height:150px; align-items:flex-end; font-size:1.7rem; color:#fff; background:var(--deep); border-color:var(--deep)}
+#where .tools-jump,#where .prep-jump a{position:relative; justify-content:center; align-items:center; text-align:center; padding:20px 64px; font-size:1.35rem}
+#where .tools-jump::after,#where .prep-jump a::after{content:"←"; position:absolute; left:24px; top:50%; transform:translateY(-50%); font-size:1.6rem; line-height:1}
+#where .prep-jump a{min-height:150px; font-size:1.7rem; color:#fff; background:var(--deep); border-color:var(--deep)}
 #where .prep-jump a.math{background:#006a8e; border-color:#006a8e}
 #where .prep-jump a:hover{background:#003a70; border-color:#003a70; color:#fff}
 #where .prep-jump a.math:hover{background:#00526e; border-color:#00526e}
@@ -1265,8 +1265,8 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
   .tool-cards .topic .fold-toggle,.step-cards .topic .fold-toggle{padding:8px 18px 12px; min-height:52px}
   .tool-cards .topic .fold-panel,.step-cards .topic .fold-panel{padding:20px 18px 24px}
   .qmap-cards{gap:30px}
-  #where .prep-jump a{min-height:104px; font-size:1.45rem; padding:18px 20px}
-  #where .tools-jump{padding:16px 20px}
+  #where .prep-jump a{min-height:104px; font-size:1.45rem; padding:18px 56px}
+  #where .tools-jump{padding:16px 56px}
   .topic-link{width:100%; justify-content:center; text-align:center}
 }
 @media print{.quiz-progress,table.compare thead{position:static}}
