@@ -351,6 +351,8 @@ select,input[type=number]{
 .uni-points li::marker{color:var(--deep)}
 .uni-points li.abroad,.uni-key span{background:#dff2f8; border-radius:6px}
 .uni-points li.abroad{padding:8px 10px; margin-inline-start:-6px}
+.uni-points li.no{padding:8px 10px; margin-inline-start:-6px; background:#fdecea; border-radius:6px}
+.uni-points li.no b:first-child{color:#9c1c15}
 .uni-points li.star{padding:8px 10px; margin-inline-start:-6px; background:#fff3c2; border-radius:6px}
 .uni-key{margin:0 0 18px; line-height:1.7}
 #fold-conversion .note + .note{margin-top:12px}
@@ -1495,8 +1497,9 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
       <div class="fold-panel" id="fold-uni-technion" hidden>
       <ul class="uni-points">
         <li><b>קבלה:</b> SAT מתקבל במקום פסיכומטרי.</li>
+        <li class="no"><b>✕ מה לא:</b> אי אפשר לשלב ציונים ממועדים שונים. כל מועד נבדק בנפרד.</li>
         <li><b>המרה:</b> לפי נוסחה מפורסמת, מתמטיקה 67% וקריאה וכתיבה 33%. לכן כדאי להשקיע במיוחד במתמטיקה.</li>
-        <li><b>איזה ציון נספר:</b> הגבוה מבין כל ציוני ה-&#8288;SAT והפסיכומטרי שלכם. כל מועד נבדק בנפרד, בלי לשלב בין מועדים.</li>
+        <li><b>איזה ציון נספר:</b> הגבוה מבין כל ציוני ה-&#8288;SAT והפסיכומטרי שלכם.</li>
         <li><b>אנגלית:</b> צריך לפחות 520 בקריאה וכתיבה כדי להתקבל, ו-&#8288;600 למסלולי הרפואה. מ-&#8288;670 ומעלה יש פטור מאנגלית.</li>
         <li class="abroad"><b>תעודה מחו״ל:</b> לכל סוג תעודה (כמו IB או AP) יש תנאים משלו. לבירור כותבים אל <a href="mailto:admissions@technion.ac.il">admissions@technion.ac.il</a>.</li>
       </ul>
@@ -1509,7 +1512,7 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
         <button type="button" class="uni-toggle" aria-expanded="false" aria-controls="fold-uni-huji">
           <span class="uni-title">
             <span class="uni-name">האוניברסיטה העברית</span>
-            <span class="tag">שלוש נוסחאות* · חוץ מרפואה</span>
+            <span class="tag">שלוש נוסחאות* · לא לרפואה</span>
             <span class="visually-hidden">— פרטי קבלה והמרה והמקור הרשמי</span>
           </span>
           <span class="uni-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span>
@@ -1517,10 +1520,11 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
       </h3>
       <div class="fold-panel" id="fold-uni-huji" hidden>
       <ul class="uni-points">
-        <li><b>קבלה:</b> SAT מתקבל לכל החוגים, חוץ מרפואה ומרפואת שיניים.</li>
+        <li><b>קבלה:</b> SAT מתקבל במקום פסיכומטרי ברוב החוגים.</li>
+        <li class="no"><b>✕ מה לא:</b> <b>אי אפשר להתקבל עם SAT לרפואה ולרפואת שיניים.</b> לשם חובה פסיכומטרי. גם אי אפשר לשלב ציונים ממועדים שונים.</li>
         <li><b>המרה:</b> אחת משלוש נוסחאות, לפי סוג החוג. רב-&#8288;תחומי: 50% לכל חלק. דגש כמותי: 67% מתמטיקה. דגש מילולי: 67% קריאה וכתיבה.</li>
         <li class="star"><b>* בגרות ישראלית:</b> אם תעודת הבגרות שלכם ישראלית ולא מחו״ל, ייתכן שהאוניברסיטה העברית תוריד מעט מהציון המומר. ההורדה לא מפורסמת באתר שלהם, ולכן כדאי להתקשר אליהם ישירות ולהתייעץ לפני שמסתמכים על ההמרה.</li>
-        <li><b>איזה ציון נספר:</b> הגבוה ממועד אחד, בלי לשלב בין מועדים.</li>
+        <li><b>איזה ציון נספר:</b> הגבוה ממועד אחד.</li>
         <li><b>אנגלית:</b> ציון של 670 ומעלה בקריאה וכתיבה נותן פטור מאנגלית, במקום אמירנ״ט.</li>
         <li class="abroad"><b>תעודה מחו״ל:</b> התנאים תלויים במדינה שבה סיימתם תיכון. בדקו את המדינה שלכם באתר האוניברסיטה.</li>
       </ul>
@@ -1533,7 +1537,7 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
         <button type="button" class="uni-toggle" aria-expanded="false" aria-controls="fold-uni-tau">
           <span class="uni-title">
             <span class="uni-name">אוניברסיטת תל אביב</span>
-            <span class="tag">חוץ מרפואה ורפואת שיניים</span>
+            <span class="tag">לא לרפואה ולרפואת שיניים</span>
             <span class="visually-hidden">— פרטי קבלה והמרה והמקור הרשמי</span>
           </span>
           <span class="uni-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span>
@@ -1541,7 +1545,8 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
       </h3>
       <div class="fold-panel" id="fold-uni-tau" hidden>
       <ul class="uni-points">
-        <li><b>קבלה:</b> SAT מתקבל בכל יחידות הלימוד, חוץ מרפואה ומרפואת שיניים. האוניברסיטה ממליצה להיבחן דווקא בפסיכומטרי, בגלל מגבלות בהמרת הציון.</li>
+        <li><b>קבלה:</b> SAT מתקבל במקום פסיכומטרי ברוב תחומי הלימוד. האוניברסיטה ממליצה להיבחן דווקא בפסיכומטרי, בגלל מגבלות בהמרת הציון.</li>
+        <li class="no"><b>✕ מה לא:</b> <b>אי אפשר להתקבל עם SAT לרפואה ולרפואת שיניים.</b> לשם חובה פסיכומטרי.</li>
         <li><b>המרה:</b> אין נוסחה מפורסמת. להערכתנו מחלקים את הציון לשתיים ומורידים בערך 5 נקודות. להמרה המדויקת מתקשרים ליחידה לשקילות תעודות: <a href="tel:036408317" dir="ltr">03-6408317</a>.</li>
         <li><b>אנגלית:</b> ציון הקריאה והכתיבה (מ-&#8288;350 ומעלה) קובע את רמת האנגלית במקום אמירנ״ט, עם פטור מ-&#8288;670 ומעלה.</li>
         <li class="abroad"><b>תעודה מארה״ב או מקנדה:</b> אפשר להתקבל עם ממוצע 3.0 לפחות ו-&#8288;SAT של 1340 ומעלה. לישראלים ששהו בחו״ל עד שלוש שנים מספיק 1250. המסלול הזה לא מתאים לרפואה, להנדסה, למשפטים, לאדריכלות, למדעי המוח ולתוכניות למצטיינים.</li>
@@ -1564,7 +1569,7 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
       <div class="fold-panel" id="fold-uni-bgu" hidden>
       <ul class="uni-points">
         <li><b>קבלה:</b> SAT מתקבל במקום פסיכומטרי, ומומר לפי שני החלקים. אם יש לכם את שניהם, נספר הגבוה.</li>
-        <li><b>רפואה:</b> הסף של 1360 (או 660 בפסיכומטרי) מפורסם רק למי שכבר לומד רפואה ורוצה להצטרף לשנים מתקדמות. לשנה א׳ מופיע באתר רק פסיכומטרי, אז בררו מול האוניברסיטה לפני שאתם מסתמכים על SAT.</li>
+        <li class="no"><b>✕ מה לא:</b> <b>רפואה לשנה א׳: לא מפורסם ש-&#8288;SAT מתקבל.</b> באתר מופיע רק פסיכומטרי, אז בררו מולם לפני שאתם מסתמכים על SAT. הסף של 1360 מפורסם רק למי שכבר לומד רפואה ורוצה להצטרף לשנים מתקדמות.</li>
         <li><b>אנגלית:</b> ציון הקריאה והכתיבה קובע את רמת האנגלית, עם פטור מ-&#8288;670 ומעלה. ייתכן שממועדי 2027 יידרש גם מבחן אמירנ״ט, ולכן כדאי לוודא מולם.</li>
         <li class="abroad"><b>תעודה מחו״ל:</b> צריך להגיש תעודה מקורית או העתק מאושר, ותרגום נוטריוני אם היא לא באנגלית.</li>
       </ul>
@@ -1585,9 +1590,9 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
       </h3>
       <div class="fold-panel" id="fold-uni-biu" hidden>
       <ul class="uni-points">
-        <li><b>קבלה:</b> אם יש לכם בגרות ישראלית, בדקו קודם שהחוג שלכם מקבל SAT. לרפואה SAT לא מתקבל.</li>
+        <li><b>קבלה:</b> אם יש לכם בגרות ישראלית, בדקו קודם שהחוג שלכם מקבל SAT.</li>
+        <li class="no"><b>✕ מה לא:</b> <b>אי אפשר להתקבל עם SAT לרפואה.</b> לשם חובה פסיכומטרי. SAT גם לא מחליף אמירנ״ט.</li>
         <li><b>המרה:</b> לפי טבלת המרה מפורסמת לציון פסיכומטרי.</li>
-        <li><b>אנגלית:</b> אי אפשר לקבוע את רמת האנגלית דרך SAT, והוא לא מחליף אמירנ״ט.</li>
         <li class="abroad"><b>תעודה מחו״ל:</b> טבלת ההמרה מיועדת בעיקר לכם. התנאים משתנים לפי החוג ולפי המדינה שבה סיימתם תיכון.</li>
       </ul>
       <p class="uni-source"><a href="https://www.biu.ac.il/page/9139" target="_blank" rel="noopener" aria-label="המקור הרשמי באתר אוניברסיטת בר-אילן (נפתח בטאב חדש)">המקור הרשמי באתר האוניברסיטה ↗</a></p>
@@ -1608,7 +1613,7 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
       <div class="fold-panel" id="fold-uni-runi" hidden>
       <ul class="uni-points">
         <li><b>קבלה:</b> ההנחיות כאן הן לבית הספר הבינלאומי, שבו לומדים באנגלית. ברוב המסלולים שלו SAT הוא אופציונלי. במסלולים אחרים ברייכמן בדקו מול האוניברסיטה.</li>
-        <li><b>מדעי המחשב:</b> לפי תקנון 2026–27 חובה להגיש SAT או ACT.</li>
+        <li class="no"><b>✕ מה לא:</b> <b>אי אפשר להתקבל למדעי המחשב בלי SAT או ACT</b>, לפי תקנון 2026–27.</li>
         <li><b>בגרות ישראלית:</b> צריך זכאות לבגרות. אפשר להגיש גם פסיכומטרי, אבל לא חייבים.</li>
         <li class="abroad"><b>תעודה מחו״ל:</b> אם סיימתם תיכון בארה״ב וציוני המתמטיקה שלכם מתחת לסף, חובה להגיש SAT או ACT. ממדינות אחרות זה מומלץ מאוד.</li>
       </ul>
@@ -1629,7 +1634,8 @@ select,input[type=number]{border:1px solid #7f93a8; border-radius:8px; font-weig
       </h3>
       <div class="fold-panel" id="fold-uni-haifa" hidden>
       <ul class="uni-points">
-        <li><b>קבלה:</b> SAT מתקבל במקום פסיכומטרי. לרפואה כדאי לברר מול בית הספר לרפואה.</li>
+        <li><b>קבלה:</b> SAT מתקבל במקום פסיכומטרי.</li>
+        <li class="no"><b>✕ מה לא:</b> <b>רפואה: לא מצאנו אישור ש-&#8288;SAT מתקבל.</b> בררו מול בית הספר לרפואה. גם אי אפשר לשלב ציונים ממועדים שונים.</li>
         <li><b>המרה:</b> לפי נוסחה מפורסמת. רב-&#8288;תחומי: 50% לכל חלק. דגש כמותי: 67% מתמטיקה.</li>
         <li><b>איזה ציון נספר:</b> הגבוה ממועד אחד. אם יש לכם גם פסיכומטרי, נספר הגבוה מביניהם.</li>
         <li><b>אנגלית:</b> ציון הקריאה והכתיבה קובע את רמת האנגלית במקום אמירנ״ט, עם פטור מ-&#8288;670 ומעלה.</li>
